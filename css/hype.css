@@ -32,7 +32,6 @@
 .hype-banner__body { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 14px 8px; }
 .hype-banner__eyebrow { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .hype-banner__date { color: var(--muted, #989795); font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hype-badge { flex: none; display: inline-block; padding: 0 7px; border-radius: 10px; background: var(--green, #81b64c); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; line-height: 20px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
 .hype-banner__t { font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--text, #fff); overflow-wrap: anywhere; }
 .hype-banner__s { color: var(--muted-2, #c3c2c1); font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hype-banner__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 2px; }
@@ -139,7 +138,6 @@ html.reduce-motion .hype-screen { transform: none !important; }
 .feat.is-noimg .feat__media { display: none; }
 .feat__body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 12px 16px 16px; }
 .feat__eyebrow { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; font-size: 12px; line-height: 16px; }
-.feat__new { flex: none; color: var(--green-h, #a3d160); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .feat__meta { color: var(--muted, #989795); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .feat__t { margin: 4px 0 0; font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: 0; overflow-wrap: anywhere; }
 .feat__s { margin: 6px 0 0; color: var(--muted-2, #c3c2c1); font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -179,7 +177,6 @@ html.reduce-motion .hype-screen { transform: none !important; }
 .feat__media::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; z-index: 1; background: linear-gradient(180deg, rgba(38, 36, 33, 0), rgba(38, 36, 33, 0.72) 55%, #262421 97%); pointer-events: none; }
 .feat__body { position: relative; z-index: 2; margin-top: -64px; padding: 0 16px 20px; }
 .feat__eyebrow { gap: 10px; font-size: 11px; line-height: 1; }
-.feat__new { padding: 5px 7px 4px; border-radius: 6px; background: #d8332a; color: #fff; font-weight: 800; letter-spacing: 0.09em; }
 .feat__fam { color: #f1a39d; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
 .feat__t { margin: 10px 0 0; max-width: 15ch; font-size: clamp(30px, 8.6vw, 46px); font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55); text-wrap: balance; }
 .feat__s { margin: 10px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.45; color: #cfcdca; -webkit-line-clamp: 2; }
@@ -215,3 +212,8 @@ html.reduce-motion .hype-screen { transform: none !important; }
 .hype-build__l { flex: 1; min-width: 0; color: #fff; font-weight: 700; }
 .hype-build__s { color: var(--muted, #989795); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 .hype-build__i.is-done .hype-build__s { color: var(--btn-pri, #81b64c); }
+
+/* NEW tag on the featured banner (owner 2026-11-28; replaces the "New mode" pill): top-left over the key art on phones,
+   top-right on wide screens where the copy sits over the art's left side */
+.feat > img.newtag.newtag.newtag--feat { left: 12px; top: 12px; z-index: 3; width: clamp(72px, 22vw, 112px); min-width: 0; max-width: none; }
+@media (min-width: 900px) { .feat > img.newtag.newtag.newtag--feat { left: auto; right: 16px; top: 16px; width: 120px; } }

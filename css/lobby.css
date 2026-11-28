@@ -157,7 +157,6 @@
 .newvid__playico svg { width: 15px; height: 15px; margin-left: 2px; fill: #fff; }
 .newvid__body { grid-area: body; min-width: 0; padding-right: 30px; }
 .newvid__eyebrow { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--green-h); font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.newvid__badge { flex: none; padding: 0 6px; border-radius: 10px; background: var(--green); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; line-height: 18px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
 .newvid__t { margin: 3px 0 0; font-size: 15.5px; font-weight: 600; line-height: 1.25; color: var(--muted-2); overflow-wrap: anywhere; }
 .newvid__t strong { color: var(--text); font-weight: 800; }
 .newvid__s { display: none; margin: 3px 0 0; color: var(--muted); font-size: 13px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -532,3 +531,12 @@
   .sort--kind svg { display: block !important; }
   .sort--kind select { position: absolute; inset: 0; width: 100%; max-width: none; opacity: 0; font-size: 16px; }
 }
+
+/* ---------- NEW tag (owner 2026-11-28, js/lobby/lobby.js L.newTag) ----------
+   The owner's badge (assets/ui/new-tag.svg, 366x160 incl. its drop shadow) in the top-left corner of the current new
+   mode's thumbnails (cards, feed rows, random pick, recommendation), and inline in eyebrows. Not a thumbnail: it never
+   fades/zooms with the art, never takes taps. */
+img.newtag.newtag.newtag { position: absolute; z-index: 4; left: 5px; top: 5px; right: auto; bottom: auto; width: 36%; min-width: 44px; max-width: 66px; height: auto;
+  opacity: 1; transform: none; transition: none; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.hero__media img.newtag.newtag.newtag { left: 10px; top: 10px; width: 22%; max-width: 104px; }
+img.newtag.newtag.newtag.newtag--inline { position: static; flex: none; width: auto; min-width: 0; max-width: none; height: 22px; margin: -2px 0; }

@@ -78,10 +78,12 @@
         ' sizes="(min-width: 900px) 900px, 100vw" width="1280" height="720" alt="" decoding="async"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>';
     }).join('');
     el.style.setProperty('--n', fr.length);
-    el.innerHTML =
+    /* NEW tag (owner 2026-11-28): the owner's badge in the banner's top-left corner replaces the old "New mode" pill; it sits
+       outside .feat__media so the art's fade/drift rules never touch it */
+    el.innerHTML = L.newTagImg('newtag--feat', f.eyebrow || 'New mode') +
       '<a class="feat__media" href="' + href + '" data-featured-play tabindex="-1" aria-hidden="true">' + frames + '</a>' +
       '<div class="feat__body">' +
-        '<p class="feat__eyebrow"><span class="feat__new">' + U.esc(f.eyebrow) + '</span>' + (f.family ? '<span class="feat__fam">' + U.esc(f.family) + '</span>' : '') + '</p>' +
+        (f.family ? '<p class="feat__eyebrow"><span class="feat__fam">' + U.esc(f.family) + '</span></p>' : '') +
         '<h2 class="feat__t" id="feat-t">' + U.esc(f.title) + '</h2>' +
         '<p class="feat__s">' + U.esc(f.teaser) + '</p>' +
         '<div class="feat__acts"><a class="btn btn--primary feat__play" href="' + href + '" data-featured-play>' + ICO_PLAY + '<span>Play now</span></a>' +
@@ -108,7 +110,7 @@
         '<span class="hype-banner__shade" aria-hidden="true"></span>' +
         (v.dur ? '<span class="hype-banner__dur">' + fmtDur(v.dur) + '</span>' : '') + '</span>' +
       '<span class="hype-banner__body">' +
-        '<span class="hype-banner__eyebrow"><span class="hype-badge">NEW</span><span class="hype-banner__date">Uploaded ' + U.esc(fmtDate(v.date)) + '</span></span>' +
+        '<span class="hype-banner__eyebrow">' + L.newTagImg('newtag--inline') + '<span class="hype-banner__date">Uploaded ' + U.esc(fmtDate(v.date)) + '</span></span>' +
         '<span class="hype-banner__t">' + t + '</span>' +
         (v.teaser ? '<span class="hype-banner__s">' + U.esc(v.teaser) + '</span>' : '') +
         '<span class="hype-banner__foot">' +
@@ -168,7 +170,7 @@
         '<div class="hype-screen__hero"><div class="hype-banner__stripe hype-screen__stripe" aria-hidden="true"><span></span></div>' +
           '<img src="' + thumb(v.id) + '" alt="Video thumbnail" width="960" height="540" decoding="async" onerror="if(this.src.indexOf(\'ytimg\')<0)this.src=\'' + ytThumb(v.id) + '\'">' +
           '<span class="hype-screen__flag">' + ICO_CONE + 'Under construction</span></div>' +
-        '<div class="hype-screen__eyebrow"><span class="hype-badge">NEW VIDEO</span><span>' + U.esc(fmtDate(v.date)) + (v.dur ? ' · ' + fmtDur(v.dur) : '') + '</span></div>' +
+        '<div class="hype-screen__eyebrow">' + L.newTagImg('newtag--inline', 'New video') + '<span>' + U.esc(fmtDate(v.date)) + (v.dur ? ' · ' + fmtDur(v.dur) : '') + '</span></div>' +
         '<h2 class="hype-screen__t" id="hype-screen-t">' + t + '</h2>' +
         '<div class="hype-screen__by"><img src="assets/avatars/iwantcheckmate.png" alt="" width="28" height="28"><span>iwantcheckmate</span></div>' +
         (v.teaser ? '<p class="hype-screen__teaser">' + U.esc(v.teaser) + '</p>' : '') +

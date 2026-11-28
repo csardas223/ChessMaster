@@ -44,7 +44,7 @@ html, body { background: #312e2b; }
 .lobby .mcard:active { transform: translateY(2px) scale(0.98) !important; }
 
 /* ---------- buttons: one system, see "BUTTON SYSTEM" at the end of this file ---------- */
-.feat__new, .hero__badge { background: #81b64c !important; box-shadow: 0 2px 0 #45753c; border-radius: 8px !important; font-family: var(--px); }
+.hero__badge { background: #81b64c !important; box-shadow: 0 2px 0 #45753c; border-radius: 8px !important; font-family: var(--px); }
 
 /* s6c: room under the button rows so the pressed-button edge is never cut by the card */
 .hero__acts, .rnd__acts, .feat__acts { padding-bottom: 4px; overflow: visible; }

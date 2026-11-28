@@ -137,11 +137,11 @@
       var q = e.target.closest('[data-quick]'); if (q) L.quick(q.dataset.quick);
     });
     /* pol-ui: thumbnails fade in over a skeleton; a blocked/missing thumbnail leaves the category placeholder */
-    $('lobby').addEventListener('load', function (e) { if (e.target.tagName === 'IMG') {
+    $('lobby').addEventListener('load', function (e) { if (e.target.tagName === 'IMG' && !e.target.classList.contains('newtag')) {   /* the NEW tag is not the thumbnail */
       /* hero: YouTube answers a missing maxresdefault with a 120x90 grey placeholder, so step down to the next source */
       if (e.target.dataset.fb && e.target.naturalWidth <= 120) { e.target.src = e.target.dataset.fb; e.target.removeAttribute('data-fb'); return; }
       e.target.classList.add('is-loaded'); var th = e.target.parentNode; if (th) th.classList.add('is-done'); } }, true);
-    $('lobby').addEventListener('error', function (e) { if (e.target.tagName === 'IMG') {
+    $('lobby').addEventListener('error', function (e) { if (e.target.tagName === 'IMG' && !e.target.classList.contains('newtag')) {
       if (e.target.dataset.fb) { e.target.src = e.target.dataset.fb; e.target.removeAttribute('data-fb'); return; }
       var th = e.target.parentNode; if (th) th.classList.add('is-done', 'is-missing'); e.target.remove(); } }, true);
   };
@@ -241,7 +241,7 @@
         '<img decoding="async" fetchpriority="high" src="' + loc + 'thumb.jpg" data-fb="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg" alt="">' +
         '<span class="newvid__playico" aria-hidden="true">' + ICO_PLAY + '</span></button>' +
       '<div class="newvid__body">' +
-        '<p class="newvid__eyebrow"><span class="newvid__badge">NEW</span>Playable now</p>' +
+        '<p class="newvid__eyebrow">' + L.newTagImg('newtag--inline') + 'Playable now</p>' +
         '<p class="newvid__t">New video: <strong>' + U.esc(name) + '</strong> is out</p>' +
         (teaser ? '<p class="newvid__s">' + U.esc(teaser) + '</p>' : '') +
       '</div>' +
@@ -330,7 +330,7 @@
       '<div class="hero__card" style="--fam:' + U.esc(f.accent) + '">' +
       '<button type="button" class="hero__media" data-open="' + U.esc(v.id) + '" aria-label="Play ' + U.esc(name) + '" style="--h:' + hue + '">' + PAWN.replace('vrow__ph', 'vrow__ph hero__ph') +
         (v.thumb ? '<img decoding="async" src="' + U.esc(v.thumb) + '" alt="">' : '<img decoding="async" src="' + yt + 'maxresdefault.jpg" data-fb="' + yt + 'hqdefault.jpg" alt="">') +
-        fchip(f, true) + (v.dur ? '<span class="vrow__dur">' + fmtDur(v.dur) + '</span>' : '') + '</button>' +
+        fchip(f, true) + L.newTag(v.id) + (v.dur ? '<span class="vrow__dur">' + fmtDur(v.dur) + '</span>' : '') + '</button>' +
       '<div class="hero__body">' +
         '<p class="hero__meta">' + (v.kind ? '<span class="tag">' + U.esc(v.kind) + '</span>' : '') + fmtViews(v.views) + ' views</p>' +
         '<h2 class="hero__t">' + U.esc(name) + '</h2>' +
@@ -378,7 +378,7 @@
     }
     var slot = el.querySelector('.rnd__slot');
     slot.innerHTML = '<button type="button" class="rnd__pick" data-open="' + U.esc(v.id) + '" style="--h:' + hue + '" aria-label="Play ' + U.esc(name) + '">' +
-      '<span class="rnd__th vrow__th">' + PAWN + '<img decoding="async" src="' + src + '" alt="">' + fchip(fam(v)) + '</span>' +
+      '<span class="rnd__th vrow__th">' + PAWN + '<img decoding="async" src="' + src + '" alt="">' + fchip(fam(v)) + L.newTag(v.id) + '</span>' +
       '<span class="rnd__body"><span class="rnd__eyebrow"><b style="color:' + U.esc(fam(v).accent) + '">' + U.esc(fam(v).label) + '</b>' + (v.kind && v.kind.toLowerCase() !== fam(v).label.toLowerCase() ? ' \u00b7 ' + U.esc(v.kind) : '') + '</span>' +
       '<span class="rnd__t">' + U.esc(name) + '</span></span></button>';
     el.querySelector('[data-rnd-play]').dataset.open = v.id;
@@ -389,9 +389,16 @@
     if (k === 'stockfish') return CM.app.openMode('stockfish');
     if (k === 'random') { var v = L.roll(); if (v) return CM.app.openVideo(v.id); }
   };
+  /* NEW tag (owner 2026-11-28 "use this as the 'new' tag"): assets/ui/new-tag.svg, recreated from the owner's badge, sits in
+     the top-left corner of every thumbnail of the current new mode = the mode pinned as FEATURED in js/lobby/hype.js
+     (L.featuredId; null while a newer coming-soon video holds the hero slot, so the tag goes away with it). The share
+     page's link-preview image gets the same tag from tools/new_tag_embeds.py. */
+  L.NEW_TAG = 'assets/ui/new-tag.svg';
+  L.newTagImg = function (cls, alt) { return '<img class="newtag' + (cls ? ' ' + cls : '') + '" src="' + L.NEW_TAG + '" alt="' + U.esc(alt || 'New') + '" width="366" height="160" decoding="async">'; };
+  L.newTag = function (id, cls) { return id && id === L.featuredId ? L.newTagImg(cls) : ''; };
   function row(v) {
     var hue = CAT_HUE[v.cat] != null ? CAT_HUE[v.cat] : 30;
-    return '<button type="button" class="vrow" data-open="' + U.esc(v.id) + '" style="--h:' + hue + '"><span class="vrow__th">' + PAWN + '<img loading="lazy" decoding="async" src="' + (v.thumb ? U.esc(v.thumb) : 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg') + '" alt="">' +
+    return '<button type="button" class="vrow" data-open="' + U.esc(v.id) + '" style="--h:' + hue + '"><span class="vrow__th">' + PAWN + '<img loading="lazy" decoding="async" src="' + (v.thumb ? U.esc(v.thumb) : 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg') + '" alt="">' + L.newTag(v.id) +
       (v.dur ? '<span class="vrow__dur">' + fmtDur(v.dur) + '</span>' : '') + '</span><span class="vrow__body"><span class="vrow__t">' + U.esc(v.title) + '</span>' +
       '<span class="vrow__m"><i class="catdot" aria-hidden="true"></i>' + (v.kind ? '<span class="tag">' + U.esc(v.kind) + '</span>' : '') + (v.site ? 'iwantcheckmate.com · no video yet' : fmtViews(v.views) + ' views' + (v.date ? ' · <span class="vrow__d">' + fmtDate(v.date) + '</span>' : '')) + '</span></span></button>';
   }
@@ -410,7 +417,7 @@
     var f = fam(v), sub = when || (v.kind && v.kind.toLowerCase() !== f.label.toLowerCase() ? v.kind : '');
     /* m4-home: family chip on the art (icon in the family accent), family label + type (or "2 h ago") above the name */
     return '<button type="button" class="mcard" data-open="' + U.esc(v.id) + '" style="--h:' + hue + ';--fam:' + U.esc(f.accent) + '" aria-label="' + U.esc(name) + '">' +
-      '<span class="mcard__th vrow__th">' + PAWN + '<img loading="lazy" decoding="async" src="' + src + '" alt="">' + fchip(f) + (v.thumb ? '' : v.dur ? '<span class="vrow__dur">' + fmtDur(v.dur) + '</span>' : '') + '</span>' +
+      '<span class="mcard__th vrow__th">' + PAWN + '<img loading="lazy" decoding="async" src="' + src + '" alt="">' + fchip(f) + L.newTag(v.id) + (v.thumb ? '' : v.dur ? '<span class="vrow__dur">' + fmtDur(v.dur) + '</span>' : '') + '</span>' +
       (when && / views/.test(when) ? '<span class="mcard__cat mcard__cat--views">' + U.esc(when) + '</span>'   /* s6c: Most watched line */
         : '<span class="mcard__cat"><b>' + U.esc(f.label) + '</b>' + (sub ? '<span> \u00b7 ' + U.esc(sub) + '</span>' : '') + '</span>') +
       '<span class="mcard__t">' + U.esc(name) + (v.dupN ? ' <span class="vrow__sub">\u00b7 ' + U.esc(v.dupN) + '</span>' : '') + '</span></button>';
