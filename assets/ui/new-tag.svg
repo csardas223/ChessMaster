@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 15 366 160" width="366" height="160" role="img" aria-label="New">
+  <title>NEW</title>
+  <!-- Chess Master "NEW" tag, recreated as vectors from the owner's reference badge (2026-11-28): stadium pill, burnt-orange
+       #DE6829 fill, white outline ~10.5% of the pill height, heavy geometric NEW (drawn as shapes, no font needed),
+       hard black drop shadow at 54% offset down-right. Coordinates are the reference screenshot's pixels. -->
+  <defs>
+    <filter id="nt-soft" x="-5%" y="-5%" width="110%" height="115%"><feGaussianBlur stdDeviation="0.7"/></filter>
+  </defs>
+  <rect x="62.3" y="28.05" width="350.1" height="143.05" rx="71.525" fill="#000" fill-opacity="0.545" filter="url(#nt-soft)"/>
+  <rect x="52" y="17.55" width="350.1" height="143.05" rx="71.525" fill="#fff"/>
+  <rect x="66.98" y="32.52" width="320.19" height="113.18" rx="56.59" fill="#de6829"/>
+  <g fill="#fff">
+    <path d="M112.4 52.2H131.4L165.2 95.4V52.2H184.2V124.2H165.6L131.4 80V124.2H112.4Z"/>
+    <path d="M196 52.2H237.1V68.2H214.8V80H235.9V96H214.8V107.9H237.1V124.2H196Z"/>
+    <path d="M240.7 52.2H260.4L272.8 98.1L287.6 52.2H302.8L316.7 97.8L330 52.2H349.8L326.8 124.2H308L295.2 82.2L281 124.2H261.7Z"/>
+  </g>
+</svg>
