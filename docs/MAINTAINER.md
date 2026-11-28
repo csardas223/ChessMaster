@@ -14,7 +14,10 @@ are in HANDOFF.md ("Owner's standing rules") and CONTRIBUTING.md. This file is t
      `research/modes/<id>.json` from `templates/new-mode/research.json`, build `data/modes/<id>.js` from
      `templates/new-mode/mode.js`, art through `templates/new-mode/ART_CHECKLIST.md`, phone QA from
      `templates/new-mode/qa_mode.py`. Flip each `build` part to true as it lands. When it is fully playable, point
-     `FEATURED` (js/lobby/hype.js) at it and drop `coming_soon`.
+     `FEATURED` (js/lobby/hype.js) at it and drop `coming_soon`, then run `python3 tools/new_tag_embeds.py` (every time
+     FEATURED changes: tags the new mode's link-preview image with the owner's NEW tag, untags the old one, rebuilds the
+     share pages; `npm test` fails if it was skipped). Platforms cache previews, so a link already posted keeps its old
+     picture; new posts of the share link get the new versioned image.
 2. **Video accuracy.** Pick a few rows from `research/accuracy_ledger.md`, oldest-checked first (never-checked rows are
    ordered by views). Compare rules, board, art, characters and pacing with the video; fix what differs; set the date
    and a short result on the row.
@@ -36,6 +39,15 @@ are in HANDOFF.md ("Owner's standing rules") and CONTRIBUTING.md. This file is t
 | 2026-11-26 | qa_battle3d --slow (desktop + phone) | PASS, 61 ok (taps on the 3D board fall back to tryMove in headless; fps is software GL, not a phone number) |
 
 Next in rotation: qa_fps3d, then qa_cine/cine.py on the horror ids, then qa_all.
+
+## NEW tag
+
+The owner's badge (2026-11-28), recreated as vectors: `assets/ui/new-tag.svg` (master, shapes only, no font) and
+`assets/ui/new-tag.png` (732x320 render). The new mode = the one pinned as `FEATURED`. In the lobby `L.newTag(id)`
+(js/lobby/lobby.js) puts it top-left on that mode's thumbnails and js/lobby/hype.js on the featured banner (top-left on
+phones, top-right from 900 px); it also replaces the old NEW pills on the new-video strip and the coming-soon banner.
+Link previews: `tools/new_tag_embeds.py` (above). Edit the tag only in the SVG, then re-render the PNG
+(headless Chromium at device scale 2, 366x160 viewport) and re-run new_tag_embeds.py.
 
 ## Templates
 

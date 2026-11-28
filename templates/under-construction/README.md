@@ -34,7 +34,12 @@ Update `build` in each commit that finishes a part. The banner shows "n of 6 bui
    `opponent`, `rating`, `date` = upload date, and the art: `assets/lobby/featured-<id>.jpg` (1280x720) and `-640.jpg`
    from the video's own YouTube thumbnail (maxresdefault), plus up to two gameplay stills as `frames` (maxres1/2).
    Archive the old featured art first if you replace a file (docs/promo-archive rule).
-3. `node tools/build-data.mjs`, run the checks, commit.
+3. **NEW tag on the link preview:** `python3 tools/new_tag_embeds.py` (always, whenever `FEATURED` changes). It puts the
+   owner's NEW tag (assets/ui/new-tag.svg/.png) in the top-left corner of the new mode's share-page image
+   (assets/og/new/<id>-new-<hash>.jpg, versioned so Discord/iMessage refetch), removes it from the previous new mode,
+   writes data/new_embed.json and re-runs tools/build-share.mjs. `npm test` (test/new-tag-embed.test.mjs) fails if you forget.
+   The lobby's NEW tag on the banner and the mode's thumbnails follows `FEATURED` by itself.
+4. `node tools/build-data.mjs`, run the checks, commit.
 
 ## Check
 
