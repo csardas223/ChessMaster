@@ -30,7 +30,9 @@ if not args.base:
         with socketserver.TCPServer(('127.0.0.1', args.port), functools.partial(Q, directory=ROOT)) as s: s.serve_forever()
     threading.Thread(target=serve, daemon=True).start(); time.sleep(0.4)
 base = args.base or f'http://127.0.0.1:{args.port}/index.html'
-fails, log, nav = [], [], [0]
+class _Log(list):   # print each step as it happens: the run takes ~3 min, so a caller's timeout used to leave no output at all
+    def append(self, x): print(x, flush=True); super().append(x)
+fails, log, nav = [], _Log(), [0]
 
 def ring(i, files=8):
     c, r = i % files, i // files; o = []
@@ -92,7 +94,9 @@ with sync_playwright() as p:
           avatar: g.opponent && g.opponent.avatar, light: g.spec.theme.light, dark: g.spec.theme.dark, pins: g.state.x.p956,
           status: (document.querySelector('.status, #status, .game-status') || {}).textContent || '' }; }""")
         log.append((size, 'start', info))
-        if info['opp'] != 'Stockfish' or info['rating'] != 3600: fails.append(f'{size}: opponent {info["opp"]} {info["rating"]}')
+        offline = pg.evaluate("!!(CM.gameUI.controller._engineNote)")   # engines blocked (sandbox / route abort): the bot is relabelled 'Built-in bot ~1500' by design
+        if not (info['opp'] == 'Stockfish' and info['rating'] == 3600) and not (offline and info['opp'] == 'Built-in bot'):
+            fails.append(f'{size}: opponent {info["opp"]} {info["rating"]}')
         if not info['pins'] or len(info['pins']) != 1: fails.append(f'{size}: start pinatas {info["pins"]}')
         s0 = pg.evaluate(SNAP); check_invariants(f'{size} start', s0)
         pg.screenshot(path=os.path.join(args.out, f'{size}_start.png'))
@@ -114,7 +118,8 @@ with sync_playwright() as p:
         pg.evaluate("() => { const c = CM.gameUI.controller.ctx; c.setX('p956', [c.sq('e4')]); c.refresh(); }")
         tap('e2'); tap('e4'); settle()
         sB = pg.evaluate(SNAP)
-        if e4 in sB['pins']: fails.append(f'{size} B: pinata stayed under the e4 pawn')
+        # a repositioned pinata may land next to the e4 pawn and bonk it; a new hidden pinata may then use the empty e4
+        if e4 in sB['pins'] and sB['b'][e4]: fails.append(f'{size} B: pinata stayed under the e4 pawn')
         check_invariants(f'{size} B', sB); log.append((size, 'B', {'pins': sB['pins']}))
 
         # C. the cheese: Qa1 + Ka8 through the a-pawn, pinata on b4, Black's only move a6-a5
@@ -166,5 +171,4 @@ with sync_playwright() as p:
         ctx.close()
     br.close()
 json.dump({'log': log, 'fails': fails}, open(os.path.join(args.out, 'qa.json'), 'w'), indent=1, default=str)
-for l in log: print(l)
 print('FAILS' if fails else 'PASS', fails)

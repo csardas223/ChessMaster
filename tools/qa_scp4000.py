@@ -49,7 +49,9 @@ if not args.base:
         with socketserver.TCPServer(('127.0.0.1', args.port), functools.partial(Q, directory=ROOT)) as s: s.serve_forever()
     threading.Thread(target=serve, daemon=True).start(); time.sleep(0.4)
 base = args.base or f'http://127.0.0.1:{args.port}/index.html'
-fails, log, nav = [], [], [0]
+class _Log(list):   # print each step as it happens: the run takes ~3 min, so a caller's timeout used to leave no output at all
+    def append(self, x): print(x, flush=True); super().append(x)
+fails, log, nav = [], _Log(), [0]
 
 def ring(name):
     f, r = ord(name[0]) - 97, int(name[1:]); o = []
@@ -202,5 +204,4 @@ with sync_playwright() as p:
         ctx.close()
     br.close()
 json.dump({'log': log, 'fails': fails}, open(os.path.join(args.out, 'qa.json'), 'w'), indent=1, default=str)
-for l in log: print(l)
 print('FAILS' if fails else 'PASS', fails)
