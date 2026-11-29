@@ -1,5 +1,17 @@
 [
 {
+"id": "Qkj02_53ZBk",
+"title": "Chinese Chess vs Regular Chess... on Chess.com?",
+"category": "Variants & Games",
+"creator": "iwantcheckmate",
+"date": "2026-11-29",
+"views": 3888,
+"dur": 1393,
+"coming_soon": true,
+"teaser": "Chess.com's Sovereigns variant: Black has a Xiangqi-and-Shogi-style army with a droppable Wazir, White has a king where the queen was, and a player wins by checking the enemy king seven times.",
+"build": {"rules": false, "board": false, "art": false, "characters": false, "sound": false, "qa": false}
+},
+{
 "id": "b2QHgQAQTp0",
 "title": "Chess, But SCP-4000 Steals Your Identity",
 "category": "Horror Chess",
