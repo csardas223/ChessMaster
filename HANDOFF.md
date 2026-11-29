@@ -284,13 +284,13 @@ iwantcheckmate.com (503 mode files, `data/modes/<youtubeId>.js`, index generated
 - **Commit and push often** (at least every ~15 min of work), with a RESUME line in `research/polish_report.md` under
   your section, so nothing lives only on one machine. Before you stop: commit, push, and update this file.
 
-### Checks before pushing (baseline on main acc3b76+, 2026-11-26)
+### Checks before pushing (baseline on main e85974ff, 2026-11-29)
 | check | expected |
 |---|---|
-| `npm test` | 13 pass |
+| `npm test` | 24 pass |
 | `npm run lint` | 0 errors (~90 warnings tolerated) |
-| `npm run sweep` | 503 ok, 0 failed (2 expected 1-legal-move warnings: Kzt9ItpGtYg, sO-lD2On610) |
-| `node qa/validate-modes.mjs` | 1 known error: `hZf3G9Pr1UU` missing `assets/pieces/staunton3d/*.png` |
+| `npm run sweep` | 513 ok, 0 failed (3 expected warnings: 1-legal-move Kzt9ItpGtYg + sO-lD2On610, 3Sr5lJbHKKU setup `root.style.removeProperty` in node) |
+| `node qa/validate-modes.mjs` | 0 errors (~160 warnings: missing titles / default opponent) |
 | `python3 tools/qa_ui.py` | 43/43 |
 | `python3 tools/qa_motion.py` | 14 ok (slide `mid_frames` checks are flaky under heavy CPU load: compare against main) |
 | feature QA | `tools/qa_mirror_badges.py --sf-dir DIR` (MirrorFish rank rule + badges), `node test/mirror-review.test.mjs` via npm test, `tools/qa_battle3d.py --slow`, `tools/qa_fps3d.py --only phone`, `tools/qa_cine/cine.py <ids>`, `tools/sfx/qa_sound.py` |

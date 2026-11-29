@@ -37,6 +37,7 @@ are in HANDOFF.md ("Owner's standing rules") and CONTRIBUTING.md. This file is t
 |---|---|---|
 | 2026-11-26 | qa_all 390+360 (earlier session) | 510/510 |
 | 2026-11-26 | qa_battle3d --slow (desktop + phone) | PASS, 61 ok (taps on the 3D board fall back to tryMove in headless; fps is software GL, not a phone number) |
+| 2026-11-29 | qa_all 390+360 | 1023/1024; Spell Chess hTTtJIdPVrc @360 overflowed 1 px once (scrollWidth 361), passed on rerun at both widths (flaky). One run stalled on patgvfwk5gA@360 past its 35 s timeout (harness, not the mode: it passed on resume) |
 
 Next in rotation: qa_fps3d, then qa_cine/cine.py on the horror ids, then qa_all.
 
