@@ -63,11 +63,18 @@ def expect(size, label, cond, detail=''):
     if not cond: fails.append(f'{size} {label} {detail}')
 
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--disable-gpu'])
+    launch = {'args': ['--disable-gpu']}
+    px = os.environ.get('HTTPS_PROXY') if args.base else None   # --base (live site): go through the sandbox proxy, if any
+    if px:
+        from urllib.parse import urlparse
+        u = urlparse(px if '://' in px else 'http://' + px)
+        launch['proxy'] = {'server': f'{u.scheme}://{u.hostname}:{u.port}', **({'username': u.username, 'password': u.password or ''} if u.username else {})}
+    b = p.chromium.launch(**launch)
+    site = re.escape(re.sub(r'^https?://', '', re.match(r'https?://[^/]+', base).group(0)))
     for size in args.sizes.split(','):
         w, h = map(int, size.split('x'))
-        ctx = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2.6, has_touch=True, is_mobile=True)
-        ctx.route(re.compile(r'https?://(?!127\.0\.0\.1|csardas223\.github\.io).*'), lambda r: r.abort())
+        ctx = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2.6, has_touch=True, is_mobile=True, ignore_https_errors=bool(px))
+        ctx.route(re.compile(r'https?://(?!' + site + r').*'), lambda r: r.abort())   # only the site itself (CDN engines, thumbnails off)
         pg = ctx.new_page(); errs = []
         pg.on('console', lambda m: m.type == 'error' and not NOISE.search(m.text) and errs.append(m.text[:200]))
         pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:200]))
