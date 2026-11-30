@@ -20,7 +20,7 @@
   function parseClock(c) {
     if (!c || c === 'none') return null;
     if (typeof c === 'string') { var m = /^(\d+)\+(\d+)$/.exec(c); return m ? { w: +m[1] * 60, b: +m[1] * 60, inc: +m[2] } : null; }
-    return { w: c.w || c.total || 600, b: c.b || c.total || 600, inc: c.inc || 0, bot: c.bot !== false };
+    return { w: c.w || c.total || 600, b: c.b || c.total || 600, inc: c.inc || 0, delay: c.delay || 0, bot: c.bot !== false };   /* delay (s): chess.com-style delay, the clock waits that long each turn before it runs (cm_sov) */
   }
 
   /* ---------- lifecycle ---------- */
@@ -353,7 +353,9 @@
     var hint = [m.castle ? { f: m.castle.rf, t: m.castle.rt } : null, { f: m.f, t: m.t, dragged: o.dragged }].filter(Boolean);
     if (m.slides) hint = m.slides.concat(hint);   /* s6-soko: extra pieces a move carries along (a pushed piece) slide too */
     if (m.drop) {   /* a drop glides in from its button in the hand (reserve) */
-      var hb = document.querySelector('#hand [data-drop="' + String(m.drop).replace(/"/g, '') + '"] img'), hr = hb && hb.getBoundingClientRect();
+      /* cm_sov: the bot's drop glides from its own bank chip when the mode shows one ([data-hand-of="<colour>"], Sovereigns) */
+      var dsel = '[data-drop="' + String(m.drop).replace(/"/g, '') + '"] img';
+      var hb = (mover !== this.human && document.querySelector('[data-hand-of="' + mover + '"] ' + dsel)) || document.querySelector('#hand ' + dsel), hr = hb && hb.getBoundingClientRect();
       if (hr && hr.width) hint.push({ f: -1, t: m.t, from: { x: hr.left + hr.width / 2, y: hr.top + hr.height / 2 } });
     }
     if (ret && typeof ret.then === 'function') {
@@ -476,7 +478,7 @@
     var oppP = this.V.multi && w !== 'd' && w !== this.human ? this.profile(w) : this.opponent;
     /* a mode with a line-up of opponents keeps going (seriesBar rotates the next one), so the button says so */
     var moreOpp = !!(ser && ser.opponents && ser.opponents.length > 1);
-    if (!handled) UI.showOver({ result: res, why: (msgs[res] || this.over.why), title: msgs[res + '_title'], newLabel: moreOpp ? 'Next game' : null, you: Object.assign({}, this.spec.player), opp: { name: oppP.name, avatar: oppP.avatar || defaultAvatar(oppP.name) } });
+    if (!handled) UI.showOver({ result: res, why: (msgs[res] || this.over.why), title: msgs[res + '_title'], newLabel: moreOpp ? 'Next game' : null, you: Object.assign({}, this.spec.player), opp: { name: oppP.name, avatar: oppP.avatar || defaultAvatar(oppP.name), flag: oppP.flag } });
     UI.vfx.refreshMask();
   };
   P.undo = function () {
@@ -492,20 +494,22 @@
   };
   P.flip = function () { this.userFlip = !this.userFlip; this.render({ instant: true }); UI.vfx.refreshMask(); };
   P.resign = function () { if (this.over) return; this.over = { w: this.botColor, why: 'you resigned' }; this.finish(); };
-  P._clockSpend = function (c) { var now = performance.now(); if (this.clock) { this.clock[c] -= now - this.clock.t; this.clock.t = now; } };
+  P._clockSpend = function (c) { var now = performance.now(); if (this.clock) { this.clock[c] -= this._clockUsed(now); this.clock.t = now; } };
+  /* time charged for the running turn: with a delay the first clockCfg.delay seconds of each turn are free (clock.t = turn start) */
+  P._clockUsed = function (now) { var e = now - this.clock.t, d = (this.clockCfg && this.clockCfg.delay || 0) * 1000; return d ? Math.max(0, e - d) : e; };
   P.tick = function () {
     if (this.events && !this.over) this.events.tick();
     if (this.hooks.onTick && !this.over) this.hooks.onTick(this.ctx, performance.now());
     if (this._dirty) { this._dirty = false; this.moves = this.V.legal(this.state); this.render(); }
     if (!this.clock || this.over) return;
     if (!this.clock.started) { this.clock.t = performance.now(); this._renderClocks(); return; }  /* pol-ui: waiting for the first move; hooks reading clock[c] - (now - t) see the full time */
-    var c = this.state.turn, left = this.clock[c] - (performance.now() - this.clock.t);
+    var c = this.state.turn, left = this.clock[c] - this._clockUsed(performance.now());
     if (left <= 0 && (c === this.human || this.clockCfg.bot)) { this.clock[c] = 0; this.over = { w: c === 'w' ? 'b' : 'w', why: (c === this.human ? 'you' : this.opponent.name) + ' ran out of time' }; this.finish(); return; }
     this._renderClocks();
   };
   P._renderClocks = function () {
     if (!this.clock) { UI.setClocks(null); return; }
-    var now = performance.now(), c = this.state.turn, live = function (x) { return this.clock[x] - (!this.over && c === x ? now - this.clock.t : 0); }.bind(this);
+    var now = performance.now(), c = this.state.turn, live = function (x) { return this.clock[x] - (!this.over && c === x ? this._clockUsed(now) : 0); }.bind(this);
     var flip = this.flipped(), top = flip ? 'w' : 'b';
     UI.setClocks({ top: live(top), bottom: live(top === 'w' ? 'b' : 'w'), running: this.over || !this.clock.started ? null : (c === top ? 'top' : 'bottom') });
   };
@@ -564,7 +568,7 @@
     var topC = twoWB ? (flip ? 'w' : 'b') : (humanTop ? this.human : this.botColor), botC = twoWB ? (flip ? 'b' : 'w') : (humanTop ? this.botColor : this.human);
     var topP = this.profile(topC), botP = this.profile(botC), self2 = this;
     var others = !V.multi ? [] : V.colors.filter(function (c) { return c !== self2.human && c !== self2.botColor; }).map(function (c) { var pr = self2.profile(c); return { name: pr.name, short: pr.name, avatar: pr.avatar, swatch: pr.swatch, active: st.turn === c && !self2.over, out: !!(st.out && st.out[c]) }; });
-    UI.setPlayers({ top: { name: topP.name, rating: topP.rating, avatar: topP.avatar || defaultAvatar(topP.name) }, bottom: { name: botP.name, rating: botP.rating, avatar: botP.avatar || defaultAvatar(botP.name) }, others: others });
+    UI.setPlayers({ top: { name: topP.name, rating: topP.rating, avatar: topP.avatar || defaultAvatar(topP.name), flag: topP.flag }, bottom: { name: botP.name, rating: botP.rating, avatar: botP.avatar || defaultAvatar(botP.name), flag: botP.flag }, others: others });   /* flag: p.flag (ISO-2, or false = none) reaches the avatar chip (cm_sov) */
     UI.setOpponentCard({ avatar: this.opponent.avatar || defaultAvatar(this.opponent.name), name: this.opponent.name, rating: this.opponent.rating, tagline: this.opponent.tagline || this.spec.description });
     var mat = function (list) { return list.reduce(function (a, x) { var d = V.def(x.t); return a + (d.royal ? 0 : Math.round(d.value / 100)); }, 0); };
     var imgs = function (list) { var o2 = 'PNBRQ'; return list.slice().sort(function (a, b) { return (o2.indexOf(a.t) + 10) % 15 - (o2.indexOf(b.t) + 10) % 15; }).map(function (x) { return self.pieceImage(x); }); };
