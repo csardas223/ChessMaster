@@ -11,6 +11,9 @@ strings the set together for a listen.
   `game-start`, `game-end`, `tenseconds`, `victory`, `defeat`, `draw`).
 - `tick.wav`, `jumpscare.wav`, `explosion.wav`: shared effects (16-bit stereo).
 - Mode-specific effects live in `assets/modes/<id>/<name>.wav`.
+- v9 per-mode sets (`assets/modes/<id>/<prefix>_<event>.mp3`, tools/sfx/modes_v9.py): every mode from 2026-11-21 on
+  has its own start, board cues, results and (horror) intro sting in its `sounds` map; see
+  templates/new-mode/SOUND_CHECKLIST.md and test/mode-sounds.test.mjs.
 
 Style (v4): modern cinematic / premium game-UI sound design. Big moments (game start / end, results, achievements,
 new rule page, portals, explosions...) get a riser or reverse whoosh into a crisp impact, a tuned sub boom and a warm

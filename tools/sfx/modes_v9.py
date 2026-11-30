@@ -1,0 +1,794 @@
+"""v9 (2026-11-29, Hark): a sound identity of its own for each featured-era mode.
+
+Owner (2026-11-29): "the last few modes you made, I noticed you kept using the same starting match sound and in
+general all the sounds. Fix that."
+
+Before v9 the newest modes (Sovereigns, SCP-4000, SCP-956) played the shared core set for everything, SCP-4975 and
+All-Consuming Darkness played the shared horror family start/capture, and every mode played the same move / check /
+castle / promote / result sounds. The horror cinema layer (js/fx/horror-cine.js) also put the same 'cine-hit' (the
+shared explosion) under every horror intro and the same jumpscare under every loss scare.
+
+v9 gives each featured-era mode (data/videos.json date >= FEATURED_ERA in test/mode-sounds.test.mjs) its own:
+game start (bespoke; the three that already had a unique one keep it), move-self, move-opponent, capture,
+move-check, castle, promote, victory, defeat, draw, and for the horror modes 'cine-hit' (the intro / key-capture
+sting) and, where the mode has a loss scare, 'jumpscare'. Mode ability sounds are kept.
+
+Rules (binding, same as v5-v8): modern cinematic; no bells, chimes, dings, glass, synth leads, chiptune or cartoon
+brass; CC0 sources from tools/sfx/sources only (nothing new added; provenance in tools/sfx/sources.md), Sonniss GDC
+and the Lichess sounds unused. Frequent cues stay crisp and short (<= ~0.4 s, UI_LUFS like the core set), starts and
+results sit at ST_LUFS like the v6 mode starts, cine-hit / jumpscare at the shared explosion / jumpscare level
+(they are played at reduced volume by horror-cine.js). True peak <= -1.5 dBTP via make_sfx.check + master().
+Build: python3 tools/sfx/make_v9.py [name ...]  ->  OUT[name] (mp3, 160 kbps)
+Gate:  python3 tools/sfx/v9_gate.py  (true peak, struck ring, near-duplicates vs every built sound)
+Nobody has listened to these yet (agents can't): the owner should judge them.
+"""
+import numpy as np
+from synth import SR, lp, hp, bp
+from samples import S, pitch, glide, rev, cut
+from cine import (smix, widen, pan, fade, trim, air, sub, subdrop, thump, click, shape, mbcomp, peq, shelf, sat,
+                  sweep_lp, plate, room, master, riser)
+from core import UI_LUFS, EV_LUFS, pad, transient, ui_hit, impact, body
+from events import clip, contour, LP, HP, BP, hall, drumhit, lead, gap, bpsweep, panmove
+from modes_v6 import noise, gate_stutter, creak, swell_rev, ST_LUFS
+
+HIT_LUFS = EV_LUFS          # cine-hit: played at 0.22-0.45 volume by horror-cine.js, like the explosion it replaces
+SCARE_LUFS = EV_LUFS        # jumpscare, like assets/sounds/jumpscare.wav
+
+
+# each mode's tonal signature, applied to its board cues and result stings so a mode's set reads as one family and
+# differs from every other set (and from the core set) by more than the near-duplicate spectrum margin (v9_gate.py)
+TONE = {
+    'sov': lambda x: shelf(shelf(peq(peq(x, 300, 4.0, 0.9), 2500, 4.0, 1.0), 6000, -6.0, 'high'), 90, -6.0, 'low'),  # lacquered wood, present
+    's4k': lambda x: shelf(peq(x, 400, 4.0, 0.8), 3000, -7.0, 'high'),                                            # soft, woody, dull
+    'pin': lambda x: shelf(shelf(peq(x, 700, 6.0, 0.8), 150, -6.0, 'low'), 5000, -6.0, 'high'),                    # hollow, boxy
+    'crk': lambda x: peq(peq(shelf(x, 6000, 6.0, 'high'), 300, -5.0, 0.8), 1000, -3.0, 0.9),                       # gritty, thin
+    'j11': lambda x: shelf(peq(peq(x, 1500, 3.0, 1.2), 4000, 6.0, 1.0), 250, -8.0, 'low'),                         # metallic, thin
+    'sl': lambda x: shelf(shelf(peq(x, 250, 6.0, 0.8), 3000, -4.0, 'high'), 60, -6.0, 'low'),                      # muffled, close
+    'dk': lambda x: shelf(peq(shelf(x, 70, 8.0, 'low'), 350, -6.0, 0.8), 700, -10.0, 'high'),                      # sub, black
+    'wd': lambda x: shelf(shelf(peq(x, 1000, 5.0, 0.7), 120, -3.0, 'low'), 8000, -3.0, 'high'),                    # floorboards
+}
+
+
+def _tone(x, depth=2):
+    import sys
+    name = sys._getframe(depth).f_code.co_name
+    f = TONE.get(name.split('_')[0])
+    return f(x) if f else x
+
+
+def cue(x, lufs=UI_LUFS, d=0.4):
+    return master(trim(_tone(x), d), lufs)
+
+
+def hit2(src, semis, f0, f1, low, weight=0.0, bright=0.0, airy=0.0, d=0.15, seed=0, wide=0.35):
+    return ui_hit(src, semis, f0, f1, weight, bright, airy, d, seed=seed, wide=wide, low=low)
+
+
+def castle_of(a, b, slide_src='k_card_shove_2', slide_db=-14, gap_s=0.13):
+    """two placements (king, then rook) with a short slide between them, built from the mode's own two move hits."""
+    slide = hp(lp(cut(S(slide_src), 0.14, 0.06), 6000), 400)
+    return smix((0, a), (0.03, pan(slide, 0.2), slide_db), (gap_s, b, -0.5))
+
+
+def result(chord, up, d, lpf, close, sections, gains, knock, tail=None, tail_db=-12, lufs=ST_LUFS, att=0.3, glide_=0.0,
+           seed=900, hall_=(0.22, 2.0, 4000), pad_db=-2):
+    """a result sting: the mode's own knock, then a bowed string chord (swell, never struck) and an optional texture."""
+    p = pad(chord, d, attack=att, lpf=lpf, close=close, width=1.0, gains=gains, section=sections, glide_=glide_)
+    p = contour(p, [(0, -24), (up, 0), (d * 0.75, -2), (d, -16)])
+    parts = [(0, knock), (0.12, p, pad_db)]
+    if tail is not None:
+        parts.append((0.05, tail, tail_db))
+    x = hall(smix(*parts), hall_[0], hall_[1], hall_[2], 0.02, 160, seed)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)))
+    return master(lead(x), lufs, 's', max_len=d + 0.5)
+
+
+# ======================================================================= Sovereigns (Qkj02_53ZBk): Chess.com Xiangqi
+# vs chess, a court of two kingdoms. Xiangqi discs are lacquered wooden discs: crisp clay-and-wood clacks on a tight
+# bright room; the big moments are ceremonial (a staff struck on a stone floor, timpani, a bowed open-fifth swell).
+def sov_disc(src='k_chip_lay_3', semis=-3, wood='k_wood_light_1', ws=0, f0=165, f1=82, low='sine', seed=0, bright=0.5):
+    d = smix((0, transient(src, semis, 300, 13000, 6, -8, 0.07)), (0.002, transient(wood, ws, 250, 12000, 5, -6, 0.09), -3),
+             (0, click(0.003, 4000, 15000, 300 + seed), -15))
+    x = smix((0, widen(d, 0.35)), (0.001, body(low, f0, f1, 0.14, 0.03), -12), (0.004, air(0.1, 9500, 4000, 0.03, 2500, 300 + seed), -21))
+    x = shelf(peq(x, 2400, 2.0, 0.9), 9000, bright, 'high')
+    return plate(x, 0.07, 0.35, 8000, 0.006, 300, 300 + seed)
+
+
+def sov_move_self():
+    return cue(sov_disc('k_chip_lay_3', -3, 'k_wood_light_1', 0, 165, 82, 'sine', 1), UI_LUFS, 0.3)
+
+
+def sov_move_opponent():
+    return cue(sov_disc('k_chip_lay_1', -5, 'k_wood_light_3', -2, 140, 70, 'felt', 2, -0.5), UI_LUFS - 0.5, 0.3)
+
+
+def sov_capture():
+    """the taking disc lands hard, the taken one skids off the board to one side."""
+    tr = smix((0, transient('k_chips_collide_2', -5, 400, 12000, 7, -6, 0.1)), (0.001, transient('k_wood_heavy_3', 2, 220, 11000, 6, -4, 0.14), -2),
+              (0, transient('k_punch_medium_0', 0, 150, 8000, 6, -6, 0.1), -7))
+    skid = pan(hp(lp(cut(S('k_card_slide_2'), 0.12, 0.05), 7000), 900), 0.55)
+    knock = pan(transient('k_chip_lay_1', 4, 900, 14000, 5, -8, 0.06), 0.6)
+    x = smix((0, widen(tr, 0.4)), (0.001, body('timp', d=0.28), -4), (0.03, skid, -12), (0.07, knock, -9),
+             (0, click(0.004, 3000, 14000, 303), -13))
+    x = plate(peq(x, 2600, 1.5, 0.9), 0.09, 0.45, 8000, 0.006, 300, 303)
+    return cue(x, UI_LUFS + 0.5, 0.38)
+
+
+def sov_move_check():
+    """the herald: a short timpani roll snapped off on a disc strike, with a bowed open fifth that cuts (no brass)."""
+    roll = contour(LP(clip('vs_timp_roll_hi', 0.2, 2), 2200), [(0, -16), (0.12, 0), (0.2, -30)])
+    strike = smix((0, transient('k_chip_lay_3', -6, 250, 11000, 7, -5, 0.1)), (0.001, transient('fs348243_punch', 1, 150, 7000, 6, -6, 0.1), -6))
+    fifth = shape(pad([50, 57, 62], 0.28, attack=0.015, lpf=3000, width=0.7, gains=[0, -2, -5]), 5.0, -2.0)
+    x = smix((0, roll, -6), (0.06, widen(strike, 0.4)), (0.061, body('timp', d=0.25), -4), (0.064, fifth, -8))
+    x = plate(shelf(x, 8000, -1.0, 'high'), 0.1, 0.5, 7000, 0.008, 250, 304)
+    return cue(x, UI_LUFS + 0.5, 0.42)
+
+
+def sov_castle():
+    return cue(castle_of(sov_disc('k_chip_lay_3', -2, 'k_wood_light_1', 0, 160, 80, 'sine', 5), sov_disc('k_chip_lay_1', -1, 'k_wood_light_0', 1, 150, 76, 'skin', 6), 'k_card_slide_2'), UI_LUFS, 0.4)
+
+
+def sov_promote():
+    """a disc set down and raised in rank: the strike, then a quick bowed rise on a fifth (swelled, not struck)."""
+    hit_ = sov_disc('k_chip_lay_3', -1, 'k_wood_light_0', 2, 175, 88, 'skin', 7, 1.0)
+    rise = contour(pad([57, 64, 69], 0.32, attack=0.06, lpf=4200, width=0.8, gains=[0, -2, -4], section=['cello', 'cello', 'viola']), [(0, -20), (0.14, 0), (0.32, -30)])
+    x = smix((0, hit_), (0.04, rise, -3))
+    return cue(plate(x, 0.08, 0.6, 7000, 0.01, 300, 307), UI_LUFS + 0.5, 0.5)
+
+
+def sov_staff(semis=-6, seed=0):
+    """a ceremonial staff struck on a stone floor."""
+    return smix((0, shape(clip('k_wood_heavy_1', 0.5, semis), 5, -2)), (0, LP(clip('fs743246_stone', 0.25, -4), 3000), -8),
+                (0, drumhit('v_bassdrum', 0, 0.8, 350), -5), (0, click(0.005, 2000, 11000, 310 + seed), -14))
+
+
+def sov_start():
+    """the court assembles: the herald's staff strikes the stone floor three times (slowing), a timpani roll swells,
+    and a bowed D open-fifth chord blooms into a major third under a wide hall. ~2.7 s."""
+    staffs = smix((0, pan(sov_staff(-6, 1), -0.25)), (0.42, pan(sov_staff(-6.5, 2), 0.2), -1), (0.9, sov_staff(-7.5, 3), 1))
+    roll = contour(LP(clip('vs_timp_roll_lo', 1.6, 0), 1400), [(0, -40), (0.6, -14), (1.15, -3), (1.3, -40)])
+    chord = pad([38, 45, 50, 57, 62, 66], 1.9, attack=0.35, lpf=3200, close=2400, width=1.1, gains=[0, -1, -2, -3, -5, -8],
+                section=['cello', 'cello', 'cello', 'cello', 'viola', 'viola'])
+    chord = contour(chord, [(0, -22), (0.4, -3), (0.9, 0), (1.5, -2), (1.9, -14)])
+    x = smix((0, staffs), (0.25, roll, -4), (1.25, chord, -3), (1.25, drumhit('vs_timpani_lo', 0, 1.4, 600, 4, -3), -4))
+    x = hall(x, 0.24, 2.2, 5000, 0.02, 180, 311)
+    x = mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0))
+    return master(lead(x), ST_LUFS, 's', max_len=2.9)
+
+
+def sov_victory():
+    return result([43, 50, 55, 59, 62, 67], 1.0, 2.2, 3600, 5200, ['cello', 'cello', 'cello', 'cello', 'viola', 'viola'],
+                  [0, -1, -2, -3, -4, -6], sov_staff(-5, 4), LP(clip('vs_timp_roll_hi', 1.2, 0), 2000), -9, att=0.25, seed=312)
+
+
+def sov_defeat():
+    return result([38, 45, 50, 53], 0.7, 2.4, 1500, 450, 'cello', [0, -2, -3, -5], LP(sov_staff(-9, 5), 1400),
+                  LP(clip('vs_bassdrum_rub', 2.0), 300), -12, lufs=ST_LUFS - 1, glide_=-2.0, seed=313)
+
+
+def sov_draw():
+    knocks = smix((0, pan(sov_disc('k_chip_lay_3', -4, 'k_wood_heavy_3', 0, 140, 70, 'skin', 8), -0.45)),
+                  (0.45, pan(sov_disc('k_chip_lay_3', -4, 'k_wood_heavy_3', 0, 140, 70, 'skin', 9), 0.45)))
+    return result([50, 62, 69], 1.0, 2.0, 3400, 2400, ['cello', 'viola', 'viola'], [0, -2, -4], knocks,
+                  lufs=ST_LUFS - 1, att=0.5, pad_db=-15, hall_=(0.1, 0.9, 5000), seed=314)
+
+
+# ======================================================================= SCP-4000 (b2QHgQAQTp0): the nameless rabbit
+# in the woods that steals identities. Soft padded footfalls, twigs, wind in the trees, whispery reversed breaths.
+def s4k_step(src='k_footstep_carpet_2', s=-2, twig='k_wood_light_0', ts=3, low='felt', f0=120, f1=64, seed=0, wind=-20):
+    tr = smix((0, transient(src, s, 160, 8000, 5, -6, 0.1)), (0.008, transient(twig, ts, 900, 12000, 6, -10, 0.04), -9))
+    gust = contour(BP(cut(S('fs146932_wind', onset=False), 0.25, 0.1), 800, 6000), [(0, -30), (0.03, 0), (0.25, -40)])
+    x = smix((0, widen(tr, 0.3)), (0.001, body(low, f0, f1, 0.14, 0.04), -8), (0.01, widen(gust, 0.8), wind))
+    return room(shelf(x, 7000, -2.5, 'high'), 0.1, 0.45, 400 + seed)
+
+
+def s4k_move_self():
+    return cue(s4k_step('k_footstep_carpet_2', -2, 'k_wood_light_0', 3, 'sine', 130, 66, 1), UI_LUFS, 0.32)
+
+
+def s4k_move_opponent():
+    return cue(s4k_step('k_soft_medium_1', -3, 'k_wood_light_4', 1, 'felt', 110, 58, 2), UI_LUFS - 0.5, 0.32)
+
+
+def s4k_capture():
+    """something small is taken in the undergrowth: a heavy padded thump, a fur-and-leaf rustle, a gust."""
+    tr = smix((0, transient('k_soft_heavy_0', -2, 120, 7000, 7, -5, 0.14)), (0, transient('k_punch_medium_0', -3, 150, 7000, 6, -6, 0.1), -5))
+    rustle = HP(cut(S('k_cloth_2'), 0.2, 0.08), 1200)
+    gust = contour(BP(cut(S('fs146932_wind', onset=False), 0.35, 0.15), 500, 5000), [(0, -30), (0.05, -2), (0.35, -40)])
+    x = smix((0, widen(tr, 0.4)), (0.001, body('felt', d=0.25), -4), (0.03, pan(widen(rustle, 0.6), -0.3), -9), (0.04, widen(gust, 0.9), -12))
+    return cue(room(shelf(x, 7000, -2, 'high'), 0.12, 0.5, 403), UI_LUFS + 0.5, 0.42)
+
+
+def s4k_move_check():
+    """it knows your name: a breath drawn in backwards into two low heartbeat thumps and a very low minor-second
+    cello pinch, cut off."""
+    breath = contour(HP(swell_rev('fs683101_whoosh', -4, 0.14), 1500), [(0, -24), (0.12, 0), (0.14, -40)])
+    beat = smix((0, thump(78, 46, 0.14, 0.05, 2.0)), (0, transient('v_framedrum_muted', -4, 120, 3000, 5, -4, 0.1), -4))
+    pinch = shape(pad([38, 39], 0.26, attack=0.015, lpf=1600, width=0.6), 5.0, -2.0)
+    x = smix((0, widen(breath, 0.8), -10), (0.1, beat), (0.27, beat, -4), (0.1, pinch, -9))
+    return cue(room(x, 0.12, 0.4, 404), UI_LUFS + 0.5, 0.45)
+
+
+def s4k_castle():
+    return cue(castle_of(s4k_step('k_footstep_carpet_2', -2, 'k_wood_light_0', 3, 'sine', 125, 64, 5), s4k_step('k_soft_medium_1', -1, 'k_wood_light_2', 2, 'felt', 115, 60, 6), 'k_cloth_4'), UI_LUFS, 0.4)
+
+
+def s4k_promote():
+    hit_ = s4k_step('k_footstep_carpet_2', 0, 'k_wood_light_0', 5, 'skin', 150, 80, 7, -16)
+    lift = contour(BP(swell_rev('fs60013_whoosh', 2, 0.25), 1500, 9000), [(0, -30), (0.2, 0), (0.25, -40)])
+    return cue(smix((0, hit_), (0.06, widen(lift, 0.9), -12)), UI_LUFS + 0.5, 0.42)
+
+
+def s4k_whisper(d=1.0, seed=0):
+    """breathy, syllable-like air (no voice): high-passed reversed whoosh chopped into irregular grains."""
+    w = HP(swell_rev('fs683101_whoosh', -2, d), 1800)
+    return gate_stutter(w, 7.0, 0.6, 0.45, 410 + seed, -26.0)
+
+
+def s4k_start():
+    """night in the woods: wind moves through the trees, a whisper passes from one ear to the other, one padded hop
+    lands close, and a low cello cluster settles in. ~2.5 s."""
+    wind = contour(BP(cut(S('fs146932_wind', onset=False), 2.5, 0.4), 250, 5000), [(0, -40), (0.6, -6), (1.6, -8), (2.5, -40)])
+    wh = panmove(s4k_whisper(1.1, 1), -0.7, 0.7)
+    hop = smix((0, transient('k_footstep_carpet_2', -4, 120, 6000, 6, -4, 0.14)), (0, thump(90, 50, 0.2, 0.06), -4))
+    cl = contour(pad([36, 43, 44], 1.4, attack=0.3, lpf=900, width=0.8, gains=[0, -2, -4]), [(0, -24), (0.4, -2), (1.4, -22)])
+    x = smix((0, widen(wind, 1.0), -4), (0.25, wh, -8), (1.15, hop, -2), (1.18, cl, -3))
+    x = hall(x, 0.2, 1.9, 3200, 0.03, 150, 411)
+    return master(lead(mbcomp(x)), ST_LUFS - 1, 's', max_len=2.6)
+
+
+def s4k_victory():
+    wind_out = contour(BP(cut(S('fs146932_wind', onset=False), 1.6, 0.5), 300, 4000), [(0, -6), (1.6, -40)])
+    return result([41, 53, 60, 65, 69], 1.1, 2.2, 2800, 4200, ['cello', 'cello', 'cello', 'viola', 'viola'], [0, -1, -2, -4, -6],
+                  s4k_step('k_soft_heavy_0', -2, 'k_wood_light_0', 2, 'felt', 110, 60, 8, -30), wind_out, -12, att=0.35, seed=412)
+
+
+def s4k_defeat():
+    return result([36, 43, 44, 48], 0.6, 2.4, 1300, 420, 'cello', [0, -2, -3, -6],
+                  smix((0, thump(70, 40, 0.3, 0.1)), (0, transient('k_soft_heavy_0', -6, 100, 4000, 5, -2, 0.2), -2)),
+                  s4k_whisper(1.6, 2), -10, lufs=ST_LUFS - 1, glide_=-2.0, seed=413)
+
+
+def s4k_draw():
+    two = smix((0, pan(s4k_step('k_soft_heavy_0', -3, 'k_wood_light_0', 1, 'felt', 110, 60, 9, -30), -0.45)),
+               (0.5, pan(s4k_step('k_soft_heavy_0', -3, 'k_wood_light_0', 1, 'felt', 110, 60, 10, -30), 0.45)))
+    return result([41, 48, 53], 1.0, 2.3, 1800, 1100, 'cello', [0, -2, -4], two,
+                  BP(cut(S('fs146932_wind', onset=False), 1.8, 0.6), 300, 3000), -14, lufs=ST_LUFS - 1, att=0.5, pad_db=-9, hall_=(0.14, 1.2, 3000), seed=414)
+
+
+def s4k_cine_hit():
+    """the dossier sting: a reversed breath sucked in, then a heavy padded blow and a gust through the trees."""
+    suck = contour(HP(swell_rev('fs683101_whoosh', -5, 0.3), 600), [(0, -30), (0.28, 0), (0.3, -40)])
+    blow = smix((0, transient('k_soft_heavy_0', -5, 80, 6000, 7, -3, 0.3)), (0, impact(0.2, -0.5, True, 415, 0.9), -4))
+    gust = contour(BP(cut(S('fs146932_wind', onset=False), 0.9, 0.4), 300, 5000), [(0, -20), (0.1, 0), (0.9, -40)])
+    x = smix((0, widen(suck, 0.7), -6), (0.3, blow), (0.31, sub(58, 40, 0.15, 1.0, 0.4), -8), (0.33, widen(gust, 1.0), -10))
+    return master(lead(hall(x, 0.18, 1.6, 3000, 0.02, 150, 415)), HIT_LUFS, 's', max_len=1.5)
+
+
+def s4k_jumpscare():
+    """it wears your face: a dry slap of air and fur, a choked gust and a low drop."""
+    stab = smix((0, transient('k_punch_heavy_1', -3, 120, 9000, 8, -2, 0.25)), (0, BP(noise(0.35, 600, 7000, 416), 600, 7000), -6),
+                (0, click(0.006, 1500, 9000, 416), -8))
+    stab = contour(stab, [(0, 0), (0.18, -3), (0.35, -40)])
+    gust = gate_stutter(BP(cut(S('fs146932_wind', onset=False), 0.8, 0.3), 400, 6000), 18, 0.55, 0.4, 417)
+    x = smix((0, widen(stab, 0.8)), (0.05, gust, -4), (0.0, subdrop(70, 34, 1.0, 0.5), -5))
+    return master(lead(hall(x, 0.12, 1.2, 3000, 0.01, 150, 416)), SCARE_LUFS, 's', max_len=1.3)
+
+
+# ======================================================================= SCP-956 (agJbUnr6PCQ): the Pinata. A party
+# gone wrong: papier-mache, crepe paper, a wooden bat; hollow knocks, never cartoonish (no squeaks, no toy sounds).
+def pin_tap(src='k_card_place_1', s=0, wood='k_wood_light_2', ws=1, low='sine', f0=170, f1=88, seed=0, crinkle=-15):
+    tr = smix((0, transient(src, s, 400, 12000, 6, -8, 0.06)), (0.002, transient(wood, ws, 250, 11000, 5, -6, 0.09), -2))
+    cr = HP(cut(S('k_card_fan_1'), 0.09, 0.04), 3000)
+    x = smix((0, widen(tr, 0.35)), (0.001, body(low, f0, f1, 0.13, 0.03), -10), (0.012, pan(cr, 0.25), crinkle))
+    x = BP(x, 140, 11000)
+    return room(peq(x, 900, 2.0, 1.0), 0.09, 0.32, 500 + seed)
+
+
+def pin_move_self():
+    return cue(pin_tap('k_card_place_1', 0, 'k_wood_light_2', 1, 'sine', 170, 88, 1), UI_LUFS, 0.3)
+
+
+def pin_move_opponent():
+    return cue(pin_tap('k_card_slide_2', -2, 'k_wood_light_4', -2, 'felt', 140, 72, 2, -18), UI_LUFS - 0.5, 0.3)
+
+
+def pin_hollow(semis=-3, seed=0):
+    """a hollow papier-mache knock: a heavy wooden hit band-passed into a boxy, hollow body."""
+    return BP(smix((0, transient('k_wood_heavy_1', semis, 200, 8000, 7, -4, 0.2)), (0, transient('k_punch_medium_0', semis, 150, 7000, 6, -6, 0.1), -5)), 180, 3200)
+
+
+def pin_capture():
+    """the bat connects: a hollow papier-mache crack and a burst of crepe paper."""
+    paper = HP(cut(S('k_book_flip_1'), 0.22, 0.1), 1500)
+    x = smix((0, widen(pin_hollow(-3, 3), 0.4)), (0, click(0.004, 2500, 13000, 503), -12), (0.001, body('timp', d=0.25), -6),
+             (0.02, pan(widen(paper, 0.7), 0.3), -9))
+    return cue(room(peq(x, 600, 2.5, 1.0), 0.12, 0.4, 503), UI_LUFS + 0.5, 0.4)
+
+
+def pin_move_check():
+    """knock, knock: two hollow bat taps on the board, the second lower, over a dark felt thump."""
+    a = pin_hollow(-4, 4)
+    b = pin_hollow(-7, 5)
+    x = smix((0, a), (0.13, b, -1), (0.13, thump(85, 50, 0.18, 0.06), -6), (0.13, LP(clip('vs_bassdrum_rub', 0.3, -2), 400), -10))
+    return cue(room(x, 0.12, 0.45, 504), UI_LUFS + 0.5, 0.42)
+
+
+def pin_castle():
+    return cue(castle_of(pin_tap('k_card_place_1', 0, 'k_wood_light_2', 1, 'sine', 165, 85, 5), pin_tap('k_card_place_1', 1, 'k_wood_light_0', 2, 'skin', 150, 78, 6), 'k_card_shove_2'), UI_LUFS, 0.4)
+
+
+def pin_promote():
+    hit_ = pin_tap('k_card_place_1', 2, 'k_wood_light_0', 3, 'skin', 180, 92, 7, -12)
+    flutter = gate_stutter(HP(cut(S('k_book_flip_3'), 0.3, 0.12), 1500), 22, 0.55, 0.4, 507)
+    return cue(smix((0, hit_), (0.04, widen(flutter, 0.8), -12)), UI_LUFS + 0.5, 0.42)
+
+
+def pin_start():
+    """after the party: crepe paper stirs, the pinata's rope creaks as it turns, a wooden bat is dragged and tapped
+    three times on the floor, then a hollow thud and a dark low swell. ~2.5 s."""
+    rustle = contour(HP(cut(S('k_card_fan_1'), 0.6, 0.2), 1000), [(0, -30), (0.1, -4), (0.6, -40)])
+    rope = creak(0.9, -4, 520)
+    drag = contour(BP(cut(pitch(S('fs743246_stone'), -5), 0.5, 0.2), 300, 3000), [(0, -30), (0.15, -6), (0.5, -40)])
+    taps = smix((0, pin_hollow(-6, 6)), (0.3, pin_hollow(-6.5, 7), -2), (0.52, pin_hollow(-7, 8), -3))
+    low = contour(pad([38, 45, 46], 1.3, attack=0.3, lpf=900, width=0.8, gains=[0, -2, -5]), [(0, -24), (0.4, -2), (1.3, -22)])
+    thud = smix((0, pin_hollow(-10, 9)), (0, thump(70, 42, 0.3, 0.1), -3))
+    x = smix((0, widen(rustle, 0.7), -10), (0.15, pan(rope, -0.4), -8), (0.45, pan(drag, 0.3), -9), (0.6, taps, -4),
+             (1.3, thud, -1), (1.32, low, -3))
+    x = hall(x, 0.2, 1.8, 3500, 0.025, 160, 511)
+    return master(lead(mbcomp(x)), ST_LUFS - 1, 's', max_len=2.6)
+
+
+def pin_victory():
+    confetti = HP(cut(S('k_book_flip_2'), 0.4, 0.2), 1500)
+    return result([45, 52, 57, 61, 64], 1.0, 2.1, 3000, 4500, ['cello', 'cello', 'cello', 'cello', 'cello'], [0, -1, -2, -4, -5],
+                  pin_hollow(-4, 10), widen(confetti, 0.9), -12, att=0.3, seed=512)
+
+
+def pin_defeat():
+    return result([40, 47, 48, 52], 0.6, 2.3, 1400, 420, 'cello', [0, -2, -4, -6], smix((0, pin_hollow(-11, 11)), (0, thump(65, 38, 0.3, 0.1), -3)),
+                  creak(1.6, -8, 513), -12, lufs=ST_LUFS - 1, glide_=-2.0, seed=513)
+
+
+def pin_draw():
+    two = smix((0, pan(pin_hollow(-6, 12), -0.45)), (0.5, pan(pin_hollow(-6, 13), 0.45)))
+    return result([45, 52, 57], 1.0, 2.2, 1900, 1200, 'cello', [0, -2, -4], two, lufs=ST_LUFS - 1, att=0.5, pad_db=-9, hall_=(0.14, 1.2, 3000), seed=514)
+
+
+def pin_cine_hit():
+    """the dossier sting: the bat comes down on papier-mache, paper bursts, a low body."""
+    paper = HP(cut(S('k_book_flip_2'), 0.5, 0.2), 1200)
+    x = smix((0, pin_hollow(-5, 14)), (0, impact(0.2, 0.0, True, 515, 0.9), -5), (0.01, widen(paper, 0.9), -9),
+             (0.0, sub(60, 42, 0.12, 1.0, 0.35), -8))
+    return master(lead(hall(x, 0.16, 1.4, 3500, 0.02, 150, 515)), HIT_LUFS, 's', max_len=1.3)
+
+
+def pin_jumpscare():
+    """the pinata swings in: a whoosh, a huge hollow crack and an explosion of paper, choked short."""
+    sw = BP(cut(S('fs60027_swosh'), 0.18, 0.03), 400, 8000)
+    crack = smix((0, pin_hollow(-2, 15)), (0, transient('k_punch_heavy_1', -2, 150, 9000, 8, -2, 0.2), -2), (0, click(0.006, 1500, 10000, 516), -8))
+    paper = gate_stutter(HP(cut(S('k_book_flip_1'), 0.6, 0.2), 1200), 20, 0.6, 0.4, 516)
+    x = smix((0, widen(sw, 0.6), -4), (0.15, widen(crack, 0.6)), (0.16, widen(paper, 0.9), -5), (0.15, subdrop(66, 34, 0.9, 0.45), -5))
+    return master(lead(hall(x, 0.1, 1.0, 3500, 0.01, 150, 516)), SCARE_LUFS, 's', max_len=1.2)
+
+
+# ======================================================================= SCP-4975 (HuZlhHnES7M): it is trying to crack
+# you. Stone and fired clay (not glass): taps on stone, fractures, grit and debris trickling.
+def crk_tap(s=3, wood='k_wood_light_1', ws=0, low='sine', f0=180, f1=90, seed=0, grit=-17):
+    tr = smix((0, transient('fs743246_stone', s, 400, 12000, 7, -8, 0.06)), (0.002, transient(wood, ws, 300, 11000, 5, -6, 0.08), -4))
+    gr = HP(cut(S('fs569746_gravel', onset=False), 0.1, 0.05), 2500)
+    x = smix((0, widen(tr, 0.35)), (0.001, body(low, f0, f1, 0.13, 0.03), -17), (0.01, pan(gr, -0.2), grit + 3))
+    return room(peq(x, 3500, 2.0, 1.0), 0.08, 0.3, 600 + seed)
+
+
+def crk_move_self():
+    return cue(crk_tap(3, 'k_wood_light_1', 0, 'sine', 180, 90, 1), UI_LUFS, 0.3)
+
+
+def crk_move_opponent():
+    return cue(crk_tap(-1, 'k_wood_light_3', -3, 'felt', 145, 72, 2, -19), UI_LUFS - 0.5, 0.3)
+
+
+def crk_crack(s=0, d=0.18, seed=0):
+    return smix((0, transient('fs743232_carve', s, 500, 12000, 8, -4, d)), (0, transient('k_mining_4', s - 2, 300, 10000, 6, -6, 0.1), -4),
+                (0, click(0.004, 2500, 13000, 610 + seed), -12))
+
+
+def crk_capture():
+    """the piece cracks apart: a dry fracture, the low body of the stone, a trickle of debris."""
+    deb = contour(HP(cut(S('fs560510_debris_b', onset=False), 0.3, 0.15), 1200), [(0, -30), (0.03, -4), (0.3, -40)])
+    x = smix((0, widen(crk_crack(0, 0.2, 3), 0.4)), (0.001, body('timp', d=0.25), -13), (0.04, pan(widen(deb, 0.7), 0.3), -7))
+    return cue(room(x, 0.1, 0.4, 603), UI_LUFS + 0.5, 0.42)
+
+
+def crk_move_check():
+    """a hairline crack runs under your king: a sharp split, a short stone groan, a dark skin thump."""
+    groan = contour(BP(cut(pitch(S('fs743246_stone'), -9), 0.3, 0.12), 350, 2600), [(0, -20), (0.06, 0), (0.3, -40)])
+    x = smix((0, widen(crk_crack(3, 0.12, 4), 0.4)), (0.001, thump(260, 150, 0.1, 0.03), -10), (0.03, groan, -5))
+    x = shelf(x, 120, -8.0, 'low')
+    return cue(room(x, 0.11, 0.4, 604), UI_LUFS + 0.5, 0.4)
+
+
+def crk_castle():
+    return cue(castle_of(crk_tap(3, 'k_wood_light_1', 0, 'sine', 175, 88, 5), crk_tap(4, 'k_wood_light_0', 1, 'skin', 160, 80, 6), 'fs569746_gravel', -4), UI_LUFS, 0.4)
+
+
+def crk_promote():
+    hit_ = crk_tap(5, 'k_wood_light_0', 2, 'skin', 190, 95, 7, -14)
+    dust = contour(HP(cut(S('fs569746_gravel', onset=False), 0.3, 0.12), 3000), [(0, -30), (0.05, -4), (0.3, -40)])
+    return cue(smix((0, hit_), (0.03, widen(dust, 0.8), -9)), UI_LUFS + 0.5, 0.42)
+
+
+def crk_start():
+    """the stone wakes: a slow structural groan, cracks spreading faster and faster across it, then one deep split
+    with debris raining down and a low swell. ~2.5 s."""
+    groan = creak(1.4, -11, 620)
+    cracks = smix(*[(t, pan(crk_crack(-2 + i * 0.6, 0.1, 20 + i), (i % 3 - 1) * 0.5), -14 + i * 1.5)
+                    for i, t in enumerate([0.25, 0.6, 0.85, 1.02, 1.13, 1.2])])
+    split = smix((0, crk_crack(-5, 0.3, 30)), (0, impact(0.4, -0.3, True, 621, 1.0), -4), (0, subdrop(56, 34, 1.2, 0.6), -6))
+    deb = contour(HP(cut(S('fs560510_debris_a', onset=False), 1.0, 0.4), 700), [(0, -30), (0.05, -4), (1.0, -40)])
+    low = contour(pad([36, 43], 1.2, attack=0.3, lpf=800, width=0.7), [(0, -24), (0.4, -4), (1.2, -24)])
+    x = smix((0, groan, -6), (0, cracks), (1.32, split, -1), (1.36, widen(deb, 0.9), -9), (1.4, low, -6))
+    x = hall(x, 0.2, 1.8, 3500, 0.02, 150, 622)
+    return master(lead(mbcomp(gap(x, 1.32, 0.04))), ST_LUFS - 1, 's', max_len=2.6)
+
+
+def crk_victory():
+    dust = HP(cut(S('fs569746_gravel', onset=False), 1.2, 0.5), 2500)
+    return result([52, 59, 64, 68, 71, 76], 1.0, 2.2, 4500, 6500, ['cello', 'cello', 'cello', 'viola', 'viola', 'violin'], [0, -1, -2, -3, -4, -6],
+                  crk_tap(0, 'k_wood_heavy_3', 0, 'timp', 150, 75, 8, -14), widen(dust, 0.9), -14, seed=623)
+
+
+def crk_defeat():
+    deb = HP(cut(S('fs560510_debris_b', onset=False), 1.2, 0.5), 800)
+    return result([36, 43, 44, 48], 0.6, 2.3, 1300, 400, 'cello', [0, -2, -3, -6], smix((0, crk_crack(-6, 0.3, 9)), (0, thump(68, 38, 0.3, 0.1), -3)),
+                  widen(deb, 0.9), -10, lufs=ST_LUFS - 1, glide_=-2.0, seed=624)
+
+
+def crk_draw():
+    two = smix((0, pan(crk_tap(-2, 'k_wood_heavy_3', 0, 'skin', 140, 70, 10), -0.45)), (0.5, pan(crk_tap(-2, 'k_wood_heavy_3', 0, 'skin', 140, 70, 11), 0.45)))
+    return result([40, 47, 52], 1.0, 2.0, 1900, 1200, 'cello', [0, -2, -4], two, lufs=ST_LUFS - 1, att=0.5, pad_db=-15, hall_=(0.1, 0.9, 5000), seed=625)
+
+
+def crk_cine_hit():
+    """the dossier sting: a deep stone split with a rain of grit."""
+    deb = HP(cut(S('fs560510_debris_a', onset=False), 0.7, 0.3), 800)
+    x = smix((0, crk_crack(-4, 0.3, 12)), (0.03, crk_crack(-1, 0.2, 16), -4), (0, LP(impact(0.0, 0.5, False, 626, 0.6), 6000), -9),
+             (0.03, widen(deb, 0.9), -5), (0, sub(55, 38, 0.12, 0.8, 0.3), -10))
+    x = peq(peq(x, 5000, 4.0, 0.8), 350, -3.0, 0.8)
+    return master(lead(hall(x, 0.16, 1.4, 3500, 0.02, 150, 626)), HIT_LUFS, 's', max_len=1.3)
+
+
+def crk_jumpscare():
+    """you crack: a violent multi-part fracture all at once, a burst of debris and a low drop, choked short."""
+    burst = smix((0, crk_crack(-1, 0.25, 13)), (0.02, crk_crack(1, 0.2, 14), -2), (0.05, crk_crack(-3, 0.25, 15), -3),
+                 (0, transient('k_punch_heavy_1', -2, 150, 9000, 8, -2, 0.2), -4))
+    deb = gate_stutter(HP(cut(S('fs560510_debris_a', onset=False), 0.7, 0.3), 700), 20, 0.6, 0.4, 627)
+    x = smix((0, widen(burst, 0.7)), (0.04, widen(deb, 0.9), -4), (0, subdrop(64, 32, 1.0, 0.5), -5))
+    return master(lead(hall(x, 0.1, 1.0, 3500, 0.01, 150, 627)), SCARE_LUFS, 's', max_len=1.2)
+
+
+# ======================================================================= Jupiter 2011 (Mg2Upjjo2yg): a spaceship hunt.
+# Start / victory / defeat already are its own (j11_start / j11_launch / j11_lost). Board: latches, metal decking,
+# a breath of pneumatic hiss; check is a hull clunk with two pressure pulses (no alarm tone).
+def j11_hit(src='k_metal_click', s=-2, wood='k_wood_light_2', ws=-2, low='sine', f0=140, f1=70, seed=0, hiss=-18):
+    tr = smix((0, transient(src, s, 500, 11000, 6, -10, 0.05)), (0.001, transient(wood, ws, 220, 10000, 5, -6, 0.09), -3))
+    hs = contour(HP(noise(0.09, 3500, 12000, 700 + seed), 3500), [(0, -30), (0.01, 0), (0.09, -40)])
+    x = smix((0, widen(tr, 0.35)), (0.001, body(low, f0 * 1.6, f1 * 1.6, 0.12, 0.025), -9), (0.02, widen(hs, 0.8), hiss))
+    return room(shelf(x, 3000, 1.0, 'high'), 0.07, 0.22, 700 + seed)
+
+
+def j11_move_self():
+    return cue(j11_hit('k_metal_click', -2, 'k_wood_light_2', -2, 'sine', 140, 70, 1, -13), UI_LUFS, 0.3)
+
+
+def j11_move_opponent():
+    return cue(j11_hit('k_metal_latch', -7, 'k_wood_light_4', -4, 'felt', 120, 62, 2, -20), UI_LUFS - 0.5, 0.3)
+
+
+def j11_capture():
+    """caught: a heavy latch slams on metal decking with a pressure hiss venting."""
+    tr = smix((0, transient('k_metal_latch', -4, 200, 10000, 7, -5, 0.15)), (0, transient('k_punch_heavy_1', -2, 120, 8000, 6, -5, 0.12), -4))
+    vent = contour(HP(noise(0.3, 2000, 12000, 703), 2000), [(0, -30), (0.02, -2), (0.3, -40)])
+    x = smix((0, widen(tr, 0.4)), (0.001, body('timp', d=0.25), -5), (0.03, widen(vent, 0.9), -13), (0, click(0.004, 3000, 13000, 703), -13))
+    return cue(room(x, 0.1, 0.3, 703), UI_LUFS + 0.5, 0.4)
+
+
+def j11_move_check():
+    """spotted: a hull clunk with two quick pressure pulses of filtered air (no alarm tone)."""
+    clunk = smix((0, transient('k_metal_latch', -8, 300, 9000, 7, -4, 0.15)), (0.001, body('skin', d=0.25), -10))
+    def pulse(seed):
+        return contour(BP(noise(0.08, 600, 5000, seed), 700, 4000), [(0, -30), (0.01, 0), (0.08, -40)])
+    x = smix((0, widen(clunk, 0.35)), (0.08, pulse(704), -6), (0.19, pulse(705), -8), (0.01, thump(190, 120, 0.12, 0.04), -9))
+    return cue(room(x, 0.1, 0.3, 704), UI_LUFS + 0.5, 0.4)
+
+
+def j11_castle():
+    return cue(castle_of(j11_hit('k_metal_click', -2, 'k_wood_light_2', -2, 'sine', 140, 70, 5, -10), j11_hit('k_metal_click', 0, 'k_wood_light_0', 0, 'felt', 130, 66, 6, -10), 'k_draw_knife_1', -5), UI_LUFS, 0.4)
+
+
+def j11_promote():
+    hit_ = j11_hit('k_metal_click', 1, 'k_wood_light_0', 1, 'skin', 160, 80, 7, -9)
+    servo = contour(BP(riser(0.25, 800, 5000, 1.5, -40, 0.6, 0.6, 0, 707), 600, 6000), [(0, -30), (0.2, 0), (0.25, -40)])
+    return cue(smix((0, hit_), (0.04, servo, -7)), UI_LUFS + 0.5, 0.4)
+
+
+def j11_draw():
+    two = smix((0, pan(j11_hit('k_soft_heavy_0', -4, 'k_soft_medium_1', 0, 'felt', 120, 60, 8, -8), -0.45)),
+               (0.5, pan(j11_hit('k_soft_heavy_0', -4, 'k_soft_medium_1', 0, 'felt', 120, 60, 9, -8), 0.45)))
+    hum = contour(LP(noise(2.0, 30, 300, 708), 180), [(0, -40), (0.5, -8), (1.6, -8), (2.0, -40)])
+    return result([38, 45, 50], 1.0, 2.2, 1800, 1100, 'cello', [0, -2, -4], two, hum, -6, lufs=ST_LUFS - 1, att=0.5, pad_db=-12, hall_=(0.14, 1.2, 3000), seed=708)
+
+
+# ======================================================================= SCP-2774 (JUlTxosCXuk): inside your head.
+# Start already its own (s2774_start). Board: muffled and close, as if heard from inside the skull; heartbeat check.
+def sl_tap(src='k_soft_medium_1', s=-1, wood='k_wood_light_2', ws=-4, low='sine', f0=110, f1=58, seed=0, lpf=3200):
+    tr = smix((0, transient(src, s, 140, 8000, 6, -6, 0.1)), (0.002, transient(wood, ws, 200, 9000, 5, -6, 0.08), -4))
+    x = smix((0, widen(tr, 0.2)), (0.001, body(low, f0, f1, 0.16, 0.045), -7))
+    x = LP(x, lpf)
+    return room(peq(x, 250, 2.0, 0.9), 0.14, 0.15, 800 + seed)
+
+
+def sl_move_self():
+    return cue(sl_tap('k_soft_medium_1', -1, 'k_wood_light_2', -4, 'sine', 110, 58, 1, 3400), UI_LUFS, 0.3)
+
+
+def sl_move_opponent():
+    return cue(sl_tap('k_soft_heavy_0', -3, 'k_wood_light_4', -6, 'felt', 95, 52, 2, 2600), UI_LUFS - 0.5, 0.3)
+
+
+def sl_capture():
+    """taken from inside: a short inward pull of air, then a heavy muffled thud close to the ear."""
+    pull = contour(LP(swell_rev('fs60013_whoosh', -8, 0.07), 3000), [(0, -24), (0.06, 0), (0.07, -40)])
+    thud = smix((0, transient('k_soft_heavy_0', -4, 90, 6000, 7, -4, 0.2)), (0, transient('k_punch_medium_0', -5, 100, 5000, 6, -6, 0.1), -5))
+    x = smix((0, widen(pull, 0.6), -8), (0.04, LP(thud, 3200)), (0.041, body('felt', d=0.28), -3), (0.041, thump(70, 42, 0.22, 0.07), -6))
+    return cue(room(x, 0.15, 0.18, 803), UI_LUFS + 0.5, 0.42)
+
+
+def sl_move_check():
+    """your pulse, heard from inside: lub-dub, low-passed, with a faint low cello pressure under it."""
+    def beat(f0, seed):
+        return LP(smix((0, thump(f0, f0 * 0.6, 0.14, 0.05, 2.2)), (0, transient('v_framedrum_muted', -6, 80, 2000, 5, -4, 0.1), -6)), 1500)
+    press = contour(pad([36, 37], 0.4, attack=0.06, lpf=700, width=0.5), [(0, -20), (0.15, 0), (0.4, -30)])
+    x = smix((0, beat(72, 804)), (0.17, beat(62, 805), -3), (0, press, -12))
+    return cue(room(x, 0.12, 0.15, 804), UI_LUFS + 0.5, 0.42)
+
+
+def sl_castle():
+    return cue(castle_of(sl_tap('k_soft_medium_1', -1, 'k_wood_light_2', -4, 'sine', 110, 58, 5), sl_tap('k_soft_medium_1', 0, 'k_wood_light_0', -3, 'skin', 105, 56, 6), 'k_cloth_3', -16), UI_LUFS, 0.4)
+
+
+def sl_promote():
+    hit_ = sl_tap('k_soft_medium_1', 1, 'k_wood_light_0', -2, 'skin', 125, 64, 7, 4000)
+    swell = contour(LP(swell_rev('fs683101_whoosh', -3, 0.3), 4500), [(0, -30), (0.25, 0), (0.3, -40)])
+    return cue(smix((0, hit_), (0.02, widen(swell, 0.7), -12)), UI_LUFS + 0.5, 0.42)
+
+
+def sl_victory():
+    clear = widen(air(1.2, 9000, 4000, 0.4, 3000, 812, 1.0), 1.0)
+    return result([41, 48, 53, 57, 60, 65], 1.1, 2.2, 1800, 5200, ['cello', 'cello', 'cello', 'cello', 'cello', 'viola'],
+                  [0, -1, -2, -3, -5, -7], LP(sl_tap('k_soft_heavy_0', -2, 'k_wood_heavy_3', 0, 'timp', 100, 55, 8, 3000), 3000),
+                  clear, -16, att=0.35, seed=812)
+
+
+def sl_defeat():
+    hb = smix(*[(i * 0.55, LP(thump(66 - i * 3, 40, 0.16, 0.05, 2.2), 900), -i * 3) for i in range(4)])
+    return result([36, 37, 43, 44], 0.5, 2.4, 900, 300, 'cello', [0, -2, -3, -6], LP(sl_tap('k_soft_heavy_0', -6, 'k_wood_heavy_3', -4, 'felt', 80, 45, 9, 1500), 1500),
+                  hb, -6, lufs=ST_LUFS - 1, glide_=-1.0, seed=813)
+
+
+def sl_draw():
+    two = smix((0, pan(sl_tap('k_soft_heavy_0', -3, 'k_wood_heavy_3', -2, 'skin', 95, 52, 10), -0.4)), (0.5, pan(sl_tap('k_soft_heavy_0', -3, 'k_wood_heavy_3', -2, 'skin', 95, 52, 11), 0.4)))
+    return result([36, 43, 48], 1.0, 2.2, 1300, 900, 'cello', [0, -2, -4], two, lufs=ST_LUFS - 1, att=0.5, pad_db=-9, hall_=(0.14, 1.2, 3000), seed=814)
+
+
+def sl_cine_hit():
+    """the dossier sting: pressure builds inside the head and releases on a heavy muffled blow."""
+    pr = contour(LP(swell_rev('fs60013_whoosh', -9, 0.35), 2500), [(0, -30), (0.33, 0), (0.35, -40)])
+    blow = LP(smix((0, transient('k_soft_heavy_0', -6, 70, 5000, 7, -3, 0.3)), (0, impact(0.3, -0.6, True, 815, 0.9), -4)), 3000)
+    x = smix((0, widen(pr, 0.5), -5), (0.35, blow), (0.35, sub(52, 36, 0.15, 1.1, 0.45), -7))
+    return master(lead(hall(x, 0.14, 1.4, 2500, 0.02, 150, 815)), HIT_LUFS, 's', max_len=1.5)
+
+
+def sl_jumpscare():
+    """it takes over: a snap inside the skull, a smear of broken static and a low drop."""
+    snap = smix((0, transient('k_punch_heavy_1', -4, 100, 7000, 8, -2, 0.2)), (0, click(0.006, 1200, 8000, 816), -6))
+    stat = gate_stutter(BP(noise(0.7, 500, 6000, 816), 500, 6000), 30, 0.5, 0.5, 817)
+    x = smix((0, widen(LP(snap, 5000), 0.6)), (0.02, widen(contour(stat, [(0, 0), (0.7, -30)]), 0.9), -3), (0, subdrop(62, 30, 1.0, 0.5), -8))
+    x = shelf(peq(x, 1500, 4.0, 0.8), 80, -3.0, 'low')
+    return master(lead(hall(x, 0.1, 1.0, 3000, 0.01, 150, 816)), SCARE_LUFS, 's', max_len=1.2)
+
+
+# ======================================================================= All-Consuming Darkness (BYg7rV53WrM): the
+# void. Start is its own dark_start.wav (built in v6, unwired by the 2026-11-26 site-accuracy pass; wired again here).
+# Board: dark and hollow, every placement sinks into a long low tail; the consume (capture) is swallowed.
+def dk_tap(src='k_wood_light_0', s=-5, low='sine', f0=100, f1=50, seed=0, lpf=2600, tail=-14):
+    tr = transient(src, s, 150, 9000, 6, -6, 0.1)
+    dark = contour(LP(noise(0.3, 30, 400, 900 + seed), 250), [(0, -30), (0.02, 0), (0.3, -40)])
+    x = smix((0, widen(LP(tr, lpf), 0.4)), (0.001, body(low, f0, f1, 0.18, 0.05), -7), (0.01, widen(dark, 0.9), tail))
+    return plate(x, 0.12, 0.9, 2500, 0.01, 150, 900 + seed)
+
+
+def dk_move_self():
+    return cue(dk_tap('k_wood_light_0', -5, 'sine', 100, 50, 1, 2800), UI_LUFS, 0.38)
+
+
+def dk_move_opponent():
+    return cue(dk_tap('k_wood_medium_0', -6, 'felt', 90, 46, 2, 2200), UI_LUFS - 0.5, 0.38)
+
+
+def dk_capture():
+    """swallowed: a soft heavy blow, and the sound is pulled down into the dark (a closing filter, a sub)."""
+    hit_ = smix((0, transient('k_soft_heavy_0', -6, 90, 7000, 7, -4, 0.18)), (0, transient('k_wood_heavy_3', -5, 150, 6000, 6, -6, 0.1), -4))
+    down = sweep_lp(widen(noise(0.35, 60, 4000, 903), 0.9), 3000, 120, 0.8)
+    down = contour(down, [(0, -30), (0.02, 0), (0.35, -40)])
+    x = smix((0, widen(hit_, 0.4)), (0.001, thump(80, 38, 0.3, 0.09), -5), (0.01, down, -10))
+    return cue(plate(x, 0.12, 0.9, 2500, 0.01, 150, 903), UI_LUFS + 0.5, 0.42)
+
+
+def dk_move_check():
+    """the dark leans in: a deep sub pulse under a muffled frame drum, then nothing."""
+    x = smix((0, LP(transient('v_framedrum_muted', -5, 80, 2500, 6, -4, 0.12), 2000)), (0, subdrop(64, 36, 0.4, 0.15), -4),
+             (0.02, contour(LP(swell_rev('fs60013_whoosh', -11, 0.3), 1200), [(0, -30), (0.25, -6), (0.3, -40)]), -10))
+    return cue(plate(x, 0.12, 0.9, 2200, 0.01, 150, 904), UI_LUFS + 0.5, 0.42)
+
+
+def dk_castle():
+    return cue(castle_of(dk_tap('k_wood_light_0', -5, 'sine', 100, 50, 5, 2800, -18), dk_tap('k_wood_light_0', -4, 'skin', 95, 48, 6, 2800), 'k_cloth_2', -16), UI_LUFS, 0.45)
+
+
+def dk_promote():
+    hit_ = dk_tap('k_wood_light_0', -3, 'skin', 115, 58, 7, 3400, -18)
+    glow = contour(BP(riser(0.3, 300, 3000, 1.6, -40, 0.7, 0.5, 0, 907), 200, 3500), [(0, -30), (0.25, 0), (0.3, -40)])
+    return cue(smix((0, hit_), (0.03, glow, -12)), UI_LUFS + 0.5, 0.45)
+
+
+def dk_victory():
+    dawn = widen(air(1.2, 10000, 5000, 0.5, 3500, 912, 1.0), 1.0)
+    return result([40, 47, 52, 59, 64], 1.3, 2.3, 1500, 5000, ['cello', 'cello', 'cello', 'cello', 'cello'], [0, -1, -2, -4, -6],
+                  dk_tap('k_wood_heavy_3', -4, 'timp', 100, 50, 8, 3500, -16), dawn, -14, att=0.45, seed=912)
+
+
+def dk_defeat():
+    return result([33, 40, 41], 0.5, 2.5, 700, 200, 'cello', [0, -2, -4], smix((0, subdrop(56, 28, 1.6, 0.8)), (0, LP(clip('vs_bassdrum_rub', 1.5, -5), 300), -2)),
+                  LP(noise(2.4, 30, 300, 913), 200), -6, lufs=ST_LUFS - 1, glide_=-3.0, seed=913)
+
+
+def dk_draw():
+    two = smix((0, pan(dk_tap('k_wood_heavy_3', -6, 'skin', 90, 46, 10, 2200), -0.45)), (0.5, pan(dk_tap('k_wood_heavy_3', -6, 'skin', 90, 46, 11, 2200), 0.45)))
+    return result([33, 40, 45], 1.0, 2.3, 1000, 700, 'cello', [0, -2, -4], two, lufs=ST_LUFS - 1, att=0.5, pad_db=-9, hall_=(0.14, 1.2, 3000), seed=914)
+
+
+def dk_cine_hit():
+    """the trailer sting: the dark breathes in and lands on a deep, swallowed boom."""
+    br = contour(LP(swell_rev('fs60013_whoosh', -12, 0.4), 1500), [(0, -30), (0.38, 0), (0.4, -40)])
+    boom = smix((0, LP(impact(0.5, -0.8, True, 915, 1.1), 2200)), (0, subdrop(58, 30, 1.3, 0.7), -2))
+    x = smix((0, widen(br, 0.7), -5), (0.4, boom))
+    return master(lead(hall(x, 0.2, 2.0, 1800, 0.03, 120, 915)), HIT_LUFS, 's', max_len=1.7)
+
+
+def dk_jumpscare():
+    """the void opens: a wide black roar of filtered noise and sub that slams in and closes."""
+    roar = contour(sweep_lp(widen(noise(1.0, 40, 6000, 916), 1.0), 5000, 150, 0.7), [(0, 0), (0.15, -2), (1.0, -40)])
+    slam = smix((0, transient('k_punch_heavy_1', -6, 80, 6000, 8, -2, 0.25)), (0, click(0.006, 800, 6000, 916), -8))
+    x = smix((0, widen(slam, 0.6)), (0, roar, -3), (0, subdrop(58, 26, 1.1, 0.6), -2))
+    return master(lead(hall(x, 0.14, 1.4, 2000, 0.01, 120, 916)), SCARE_LUFS, 's', max_len=1.3)
+
+
+# ======================================================================= Waldo (gHAmif0TenY): hide and seek in a
+# creaking house. Start is its own (waldo_start); its loss scare is its own (waldo_found = 'jumpscare').
+def wd_step(src='k_footstep_wood_1', s=1, wood='k_wood_light_1', ws=0, low='sine', f0=150, f1=74, seed=0, creak_db=None):
+    tr = smix((0, transient(src, s, 200, 10000, 6, -6, 0.09)), (0.002, transient(wood, ws, 250, 11000, 5, -6, 0.08), -5))
+    parts = [(0, widen(tr, 0.35)), (0.001, body(low, f0 * 1.4, f1 * 1.4, 0.13, 0.03), -10)]
+    if creak_db is not None:
+        parts.append((0.03, BP(cut(pitch(S('k_plank_1'), -3), 0.18, 0.08), 300, 4000), creak_db))
+    return room(smix(*parts), 0.1, 0.38, 1000 + seed)
+
+
+def wd_move_self():
+    return cue(wd_step('k_footstep_wood_1', 1, 'k_wood_light_1', 0, 'sine', 150, 74, 1), UI_LUFS, 0.3)
+
+
+def wd_move_opponent():
+    return cue(wd_step('k_footstep_wood_1', -2, 'k_wood_light_4', -2, 'felt', 125, 64, 2, -15), UI_LUFS - 0.5, 0.34)
+
+
+def wd_capture():
+    """found one: a door slammed short with a floorboard knock."""
+    door = shape(clip('k_door_close_1', 0.25, 0), 7, -6)
+    x = smix((0, widen(door, 0.4)), (0, transient('k_plank_3', 0, 200, 9000, 6, -6, 0.12), -4), (0.001, body('timp', d=0.25), -6),
+             (0, click(0.004, 2500, 12000, 1003), -13))
+    return cue(room(x, 0.12, 0.42, 1003), UI_LUFS + 0.5, 0.4)
+
+
+def wd_move_check():
+    """he's close: two quick running steps on boards and a creak, over a low skin thump."""
+    x = smix((0, wd_step('k_footstep_wood_1', 0, 'k_wood_light_2', 0, 'skin', 120, 62, 4)), (0.1, wd_step('k_footstep_wood_1', -1.5, 'k_wood_light_4', 0, 'skin', 110, 58, 5), -1),
+             (0.14, BP(cut(pitch(S('k_plank_1'), -5), 0.22, 0.1), 250, 3000), -6), (0.1, thump(78, 46, 0.2, 0.07), -7))
+    return cue(room(x, 0.1, 0.4, 1004), UI_LUFS + 0.5, 0.42)
+
+
+def wd_castle():
+    return cue(castle_of(wd_step('k_footstep_wood_1', 1, 'k_wood_light_1', 0, 'sine', 148, 74, 5), wd_step('k_footstep_wood_1', 2, 'k_wood_light_0', 1, 'skin', 140, 70, 6), 'k_plank_3', -16), UI_LUFS, 0.4)
+
+
+def wd_promote():
+    hit_ = wd_step('k_footstep_wood_1', 3, 'k_wood_light_0', 2, 'felt', 165, 84, 7, -9)
+    latch = transient('k_metal_latch', 2, 800, 10000, 5, -10, 0.05)
+    creak_up = BP(cut(pitch(S('k_plank_1'), 2), 0.2, 0.08), 400, 5000)
+    return cue(smix((0, hit_), (0.06, pan(latch, 0.3), -12), (0.08, creak_up, -7)), UI_LUFS + 0.5, 0.42)
+
+
+def wd_victory():
+    return result([43, 50, 55, 59, 62], 1.0, 2.1, 3000, 4500, ['cello', 'cello', 'cello', 'cello', 'viola'], [0, -1, -2, -4, -6],
+                  wd_step('k_footstep_wood_1', -1, 'k_wood_heavy_3', 0, 'timp', 130, 66, 8), seed=1012)
+
+
+def wd_defeat():
+    door = LP(clip('k_door_close_1', 0.6, -4), 2500)
+    steps = smix(*[(i * 0.16, pan(LP(transient('k_footstep_wood_1', -2, 200, 6000, 3, -4, 0.1), 3000), 0.5 - i * 0.25), -4 - i * 3) for i in range(4)])
+    return result([38, 45, 46, 50], 0.6, 2.3, 1400, 420, 'cello', [0, -2, -4, -6], door, steps, -6, lufs=ST_LUFS - 1, glide_=-2.0, seed=1013)
+
+
+def wd_draw():
+    two = smix((0, pan(wd_step('k_footstep_wood_1', -2, 'k_wood_heavy_3', 0, 'skin', 120, 60, 10), -0.45)), (0.5, pan(wd_step('k_footstep_wood_1', -2, 'k_wood_heavy_3', 0, 'skin', 120, 60, 11), 0.45)))
+    return result([43, 50, 55], 1.0, 2.2, 1900, 1200, 'cello', [0, -2, -4], two, lufs=ST_LUFS - 1, att=0.5, pad_db=-9, hall_=(0.14, 1.2, 3000), seed=1014)
+
+
+def wd_cine_hit():
+    """the trailer sting: a door slams somewhere in the house, a low boom rolls through the floor."""
+    door = shape(clip('k_door_close_1', 0.6, -3), 6, -3)
+    boards = BP(cut(pitch(S('k_plank_1'), -6), 0.5, 0.2), 200, 3000)
+    x = smix((0, widen(door, 0.5)), (0, transient('k_wood_heavy_3', -4, 150, 8000, 6, -3, 0.25), -4), (0.05, boards, -8),
+             (0, thump(150, 90, 0.2, 0.06), -10))
+    x = shelf(peq(x, 1200, 5.0, 0.9), 100, -6.0, 'low')
+    return master(lead(hall(x, 0.22, 1.6, 4000, 0.02, 150, 1015)), HIT_LUFS, 's', max_len=1.4)
+
+
+# ======================================================================= table
+SETS = {
+    # id: (asset dir, prefix, {event: recipe or existing file})
+    'Qkj02_53ZBk': ('Qkj02_53ZBk', 'sov', {
+        'game-start': sov_start, 'move-self': sov_move_self, 'move-opponent': sov_move_opponent, 'capture': sov_capture,
+        'move-check': sov_move_check, 'castle': sov_castle, 'promote': sov_promote, 'victory': sov_victory,
+        'defeat': sov_defeat, 'draw': sov_draw}),
+    'b2QHgQAQTp0': ('b2QHgQAQTp0', 's4k', {
+        'game-start': s4k_start, 'move-self': s4k_move_self, 'move-opponent': s4k_move_opponent, 'capture': s4k_capture,
+        'move-check': s4k_move_check, 'castle': s4k_castle, 'promote': s4k_promote, 'victory': s4k_victory,
+        'defeat': s4k_defeat, 'draw': s4k_draw, 'cine-hit': s4k_cine_hit, 'jumpscare': s4k_jumpscare}),
+    'agJbUnr6PCQ': ('agJbUnr6PCQ', 'pin', {
+        'game-start': pin_start, 'move-self': pin_move_self, 'move-opponent': pin_move_opponent, 'capture': pin_capture,
+        'move-check': pin_move_check, 'castle': pin_castle, 'promote': pin_promote, 'victory': pin_victory,
+        'defeat': pin_defeat, 'draw': pin_draw, 'cine-hit': pin_cine_hit, 'jumpscare': pin_jumpscare}),
+    'HuZlhHnES7M': ('icm-scp4975', 'crk', {
+        'game-start': crk_start, 'move-self': crk_move_self, 'move-opponent': crk_move_opponent, 'capture': crk_capture,
+        'move-check': crk_move_check, 'castle': crk_castle, 'promote': crk_promote, 'victory': crk_victory,
+        'defeat': crk_defeat, 'draw': crk_draw, 'cine-hit': crk_cine_hit, 'jumpscare': crk_jumpscare}),
+    'Mg2Upjjo2yg': ('Mg2Upjjo2yg', 'j11', {
+        'move-self': j11_move_self, 'move-opponent': j11_move_opponent, 'capture': j11_capture, 'move-check': j11_move_check,
+        'castle': j11_castle, 'promote': j11_promote, 'draw': j11_draw}),
+    'JUlTxosCXuk': ('JUlTxosCXuk', 's2774', {
+        'move-self': sl_move_self, 'move-opponent': sl_move_opponent, 'capture': sl_capture, 'move-check': sl_move_check,
+        'castle': sl_castle, 'promote': sl_promote, 'victory': sl_victory, 'defeat': sl_defeat, 'draw': sl_draw,
+        'cine-hit': sl_cine_hit, 'jumpscare': sl_jumpscare}),
+    'BYg7rV53WrM': ('BYg7rV53WrM', 'dark', {
+        'move-self': dk_move_self, 'move-opponent': dk_move_opponent, 'capture': dk_capture, 'move-check': dk_move_check,
+        'castle': dk_castle, 'promote': dk_promote, 'victory': dk_victory, 'defeat': dk_defeat, 'draw': dk_draw,
+        'cine-hit': dk_cine_hit, 'jumpscare': dk_jumpscare}),
+    'gHAmif0TenY': ('gHAmif0TenY', 'waldo', {
+        'move-self': wd_move_self, 'move-opponent': wd_move_opponent, 'capture': wd_capture, 'move-check': wd_move_check,
+        'castle': wd_castle, 'promote': wd_promote, 'victory': wd_victory, 'defeat': wd_defeat, 'draw': wd_draw,
+        'cine-hit': wd_cine_hit}),
+}
+
+SHORT = {'game-start': 'start', 'move-self': 'move', 'move-opponent': 'move_opp', 'capture': 'capture', 'move-check': 'check',
+         'castle': 'castle', 'promote': 'promote', 'victory': 'victory', 'defeat': 'defeat', 'draw': 'draw',
+         'cine-hit': 'cinehit', 'jumpscare': 'scare'}
+RECIPES, OUT, WIRE = {}, {}, {}
+for _id, (_dir, _pre, _ev) in SETS.items():
+    WIRE[_id] = {}
+    for _e, _fn in _ev.items():
+        _n = _pre + '_' + SHORT[_e]
+        RECIPES[_n] = _fn
+        OUT[_n] = 'assets/modes/%s/%s.mp3' % (_dir, _n)
+        WIRE[_id][_e] = OUT[_n]

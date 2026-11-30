@@ -89,6 +89,18 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
   - Freesound (freesound.org) users acidsnowflake, AmishRob, analogchill, AudioPapkin, Bidone, Briarheart02,
     crashoverride6, elonen, florianreichelt, Jofae, kintana24, LeMudCrab, michorvath, Mikes-MultiMedia, newagesoup,
     Nox_Sound, qubodup, rhapsodize, Sheyvan, SlavicMagic, spookymodem, tommccann, unfa, vlammenos: individual sounds marked CC0 1.0 (ids and links in tools/sfx/sources.md).
+- SFX v9 per-mode sound sets (2026-11-29, tools/sfx/modes_v9.py + make_v9.py, wired by wire_v9.py): assets/modes/Qkj02_53ZBk/sov_*.mp3
+  (Sovereigns), assets/modes/b2QHgQAQTp0/s4k_*.mp3 (SCP-4000), assets/modes/agJbUnr6PCQ/pin_*.mp3 (SCP-956),
+  assets/modes/icm-scp4975/crk_*.mp3 (SCP-4975), assets/modes/Mg2Upjjo2yg/j11_{move,move_opp,capture,check,castle,promote,draw}.mp3
+  (Jupiter 2011), assets/modes/JUlTxosCXuk/s2774_*.mp3 (SCP-2774), assets/modes/BYg7rV53WrM/dark_*.mp3 (All-Consuming
+  Darkness; its start is the existing v6 dark_start.wav) and assets/modes/gHAmif0TenY/waldo_*.mp3 (Waldo). Made for this
+  project, no new sources: the same CC0 1.0 clips listed in tools/sfx/sources.md (Kenney: wood light/medium/heavy,
+  chip lay / chips collide, card place / slide / shove / fan, book flip, cloth, footstep carpet / wood, door close,
+  plank, metal click / latch, draw knife, mining, punch, soft impacts; VCSL: bass drum, muted frame drum; VSCO 2 CE:
+  cello / viola / violin sustains, timpani hits and rolls, rubbed bass drum; Freesound CC0: fs146932 wind, fs348243
+  punch, fs408141 / fs430977 impacts, fs560510 debris, fs569746 gravel, fs60013 / fs683101 whooshes, fs60027 swosh,
+  fs743232 carve, fs743246 stone) plus our own filtered-noise / sine synthesis. Sonniss GDC and the Lichess set are
+  not used; no audio from the videos or the site. Nobody has listened to them yet (agents can't): the owner should judge them.
 - assets/sounds/lichess/*.mp3 (not used by the game): the Lichess "piano" sound set by Enigmahack, AGPLv3+,
   from lichess-org/lila `public/sound/piano`; see assets/sounds/README.md.
 - assets/pieces/staunton3d: original procedural renders (tools/g3d_staunton.py) for this project; no third-party art.

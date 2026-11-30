@@ -49,6 +49,10 @@ with sync_playwright() as p:
         except Exception as e:
             errs.append((mid, 'did not boot: ' + str(e)[:120])); continue
         pg.wait_for_timeout(900)
+        try:   # s6c: a directly opened mode waits on the "Tap to start" plate before its start sound (2026-11-29 fix: this check predated it)
+            pg.wait_for_selector('.tapstart', timeout=6000); pg.locator('.tapstart').first.click(); pg.wait_for_timeout(1500)
+        except Exception:
+            pass
         try:
             for n in ('e2', 'e4'):
                 xy = pg.evaluate(f'''(() => {{ const c = CM.gameUI.controller, g = c.V && (c.V.geo || c.V.g); if (!g || !g.parse) return null;
