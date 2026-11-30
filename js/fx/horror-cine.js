@@ -18,8 +18,9 @@
    js/fx/ability-fx.js); every element is .fx-tmp or a vfx.persist entry, so vfx.reset() (new game / leaving) clears
    it; prefers-reduced-motion drops shakes, zooms, flickers, grain motion, particles, glitches, typing / tracking / sheen
    title motion and slow motion: cards, captions, blinks and beats only fade (checked by icm_qa/rmcheck.py).
-   Sounds reuse the shipped set ('cine-hit' is the explosion bus at low volume) until fin-sfx designs dedicated stings:
-   CM.sound.register('cine-hit', <file>) swaps it everywhere. */
+   Sounds: 'cine-hit' defaults to the explosion bus at low volume; a mode's own `sounds['cine-hit']` (and 'jumpscare')
+   replaces it for that mode through CM.sound.scope (v9, tools/sfx/modes_v9.py: every horror mode from 2026-11-21 on has
+   its own, test/mode-sounds.test.mjs). CM.sound.register('cine-hit', <file>) still swaps the default everywhere. */
 (function () {
   'use strict';
   var CM = window.CM; if (!CM || !CM.VFX) return;

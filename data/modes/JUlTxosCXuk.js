@@ -22,7 +22,7 @@ CM.mode({
   setup: { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR', place: [{ type: 'S', color: 'n', at: 'b4' }] },
   bot: { engine: 'search', style: 'best', depth: 4, time_ms: 700 },
   params: { stepMs: 520, moveMs: 640 },
-  sounds: { 'game-start': 'assets/modes/JUlTxosCXuk/s2774_start.wav', 's2774_step': 'assets/modes/JUlTxosCXuk/s2774_step.wav', 's2774_seize': 'assets/modes/JUlTxosCXuk/s2774_seize.wav' },   /* v6 per-mode sound set (tools/sfx/modes_v6.py, wire_v6.py) */
+  sounds: { 'game-start': 'assets/modes/JUlTxosCXuk/s2774_start.wav', 's2774_step': 'assets/modes/JUlTxosCXuk/s2774_step.wav', 's2774_seize': 'assets/modes/JUlTxosCXuk/s2774_seize.wav', 'move-self': 'assets/modes/JUlTxosCXuk/s2774_move.mp3', 'move-opponent': 'assets/modes/JUlTxosCXuk/s2774_move_opp.mp3', 'capture': 'assets/modes/JUlTxosCXuk/s2774_capture.mp3', 'move-check': 'assets/modes/JUlTxosCXuk/s2774_check.mp3', 'castle': 'assets/modes/JUlTxosCXuk/s2774_castle.mp3', 'promote': 'assets/modes/JUlTxosCXuk/s2774_promote.mp3', 'victory': 'assets/modes/JUlTxosCXuk/s2774_victory.mp3', 'defeat': 'assets/modes/JUlTxosCXuk/s2774_defeat.mp3', 'draw': 'assets/modes/JUlTxosCXuk/s2774_draw.mp3', 'cine-hit': 'assets/modes/JUlTxosCXuk/s2774_cinehit.mp3', 'jumpscare': 'assets/modes/JUlTxosCXuk/s2774_scare.mp3' },   /* v6 per-mode sound set (tools/sfx/modes_v6.py, wire_v6.py) */
   messages: { win: 'you captured the Stockfish king' },
   hooks: {
     afterMove: function (ctx, m, info) {

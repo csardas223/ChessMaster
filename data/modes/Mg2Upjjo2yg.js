@@ -163,7 +163,7 @@
     rules: { check: 'none', castling: false, enPassant: false, drawPlies: 100000, stalemate: 'loss', promotion: { auto: 'Q' } },
     bot: { engine: 'search', style: 'best', depth: 1, time_ms: 120, min_ms: 380 },
     params: { keyMs: 420 },
-    sounds: { 'game-start': 'assets/modes/Mg2Upjjo2yg/j11_start.wav', 'victory': 'assets/modes/Mg2Upjjo2yg/j11_launch.wav', 'defeat': 'assets/modes/Mg2Upjjo2yg/j11_lost.wav', 'j11_key': 'assets/modes/Mg2Upjjo2yg/j11_key.wav', 'j11_catch': 'assets/modes/Mg2Upjjo2yg/j11_catch.wav', 'j11_spotted': 'assets/modes/Mg2Upjjo2yg/j11_spotted.wav' },   /* v6 per-mode sound set (tools/sfx/modes_v6.py, wire_v6.py) */
+    sounds: { 'game-start': 'assets/modes/Mg2Upjjo2yg/j11_start.wav', 'victory': 'assets/modes/Mg2Upjjo2yg/j11_launch.wav', 'defeat': 'assets/modes/Mg2Upjjo2yg/j11_lost.wav', 'j11_key': 'assets/modes/Mg2Upjjo2yg/j11_key.wav', 'j11_catch': 'assets/modes/Mg2Upjjo2yg/j11_catch.wav', 'j11_spotted': 'assets/modes/Mg2Upjjo2yg/j11_spotted.wav', 'move-self': 'assets/modes/Mg2Upjjo2yg/j11_move.mp3', 'move-opponent': 'assets/modes/Mg2Upjjo2yg/j11_move_opp.mp3', 'capture': 'assets/modes/Mg2Upjjo2yg/j11_capture.mp3', 'move-check': 'assets/modes/Mg2Upjjo2yg/j11_check.mp3', 'castle': 'assets/modes/Mg2Upjjo2yg/j11_castle.mp3', 'promote': 'assets/modes/Mg2Upjjo2yg/j11_promote.mp3', 'draw': 'assets/modes/Mg2Upjjo2yg/j11_draw.mp3' },   /* v6 per-mode sound set (tools/sfx/modes_v6.py, wire_v6.py) */
     messages: { win_title: 'Escape pod launched!', loss: 'the Keys caught every astronaut', loss_title: 'Mission failed' },
     hooks: {
       setup: function (ctx) {

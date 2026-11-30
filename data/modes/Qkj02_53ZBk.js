@@ -107,6 +107,7 @@
       win: [{ type: 'checkmate' }, { type: 'nchecks', n: LIVES }]
     },
     bot: { engine: 'search', elo: 1738, depth: 3, time_ms: 900, min_ms: 450 },
+    sounds: { 'game-start': 'assets/modes/Qkj02_53ZBk/sov_start.mp3', 'move-self': 'assets/modes/Qkj02_53ZBk/sov_move.mp3', 'move-opponent': 'assets/modes/Qkj02_53ZBk/sov_move_opp.mp3', 'capture': 'assets/modes/Qkj02_53ZBk/sov_capture.mp3', 'move-check': 'assets/modes/Qkj02_53ZBk/sov_check.mp3', 'castle': 'assets/modes/Qkj02_53ZBk/sov_castle.mp3', 'promote': 'assets/modes/Qkj02_53ZBk/sov_promote.mp3', 'victory': 'assets/modes/Qkj02_53ZBk/sov_victory.mp3', 'defeat': 'assets/modes/Qkj02_53ZBk/sov_defeat.mp3', 'draw': 'assets/modes/Qkj02_53ZBk/sov_draw.mp3' },   /* v9 per-mode sound set (tools/sfx/modes_v9.py, wire_v9.py) */
     clock: { w: 300, b: 300, inc: 0, delay: 10 },   /* 4:20 "5 minutes with 10 second delay" */
     messages: { win_title: 'GG' },
     hooks: {

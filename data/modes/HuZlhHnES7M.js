@@ -76,7 +76,7 @@
     pieces: { C75: { name: 'SCP-4975', moves: '', value: 0, blocker: true, capturable: false, img: IMG, neutralGlow: false } },
     setup: { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR', place: [{ type: 'C75', color: 'n', at: 'e4' }] },
     bot: { engine: 'search', style: 'best', depth: 4, time_ms: 700 },
-    sounds: { 'crack_crawl': 'assets/modes/icm-scp4975/crack_crawl.wav', 'crack_scan': 'assets/modes/icm-scp4975/crack_scan.wav', 'crack_shatter': 'assets/modes/icm-scp4975/crack_shatter.wav' },   /* v6 per-mode sound set (tools/sfx/modes_v6.py, wire_v6.py) */
+    sounds: { 'crack_crawl': 'assets/modes/icm-scp4975/crack_crawl.wav', 'crack_scan': 'assets/modes/icm-scp4975/crack_scan.wav', 'crack_shatter': 'assets/modes/icm-scp4975/crack_shatter.wav', 'game-start': 'assets/modes/icm-scp4975/crk_start.mp3', 'move-self': 'assets/modes/icm-scp4975/crk_move.mp3', 'move-opponent': 'assets/modes/icm-scp4975/crk_move_opp.mp3', 'capture': 'assets/modes/icm-scp4975/crk_capture.mp3', 'move-check': 'assets/modes/icm-scp4975/crk_check.mp3', 'castle': 'assets/modes/icm-scp4975/crk_castle.mp3', 'promote': 'assets/modes/icm-scp4975/crk_promote.mp3', 'victory': 'assets/modes/icm-scp4975/crk_victory.mp3', 'defeat': 'assets/modes/icm-scp4975/crk_defeat.mp3', 'draw': 'assets/modes/icm-scp4975/crk_draw.mp3', 'cine-hit': 'assets/modes/icm-scp4975/crk_cinehit.mp3', 'jumpscare': 'assets/modes/icm-scp4975/crk_scare.mp3' },   /* v6 per-mode sound set (tools/sfx/modes_v6.py, wire_v6.py) */
     hooks: {
       afterMove: function (ctx, m, info) { if (info.by !== 'bot' || ctx.over) return null; return crawl(ctx); },
       /* pieces in reach of the next scan (king distance 2 of SCP-4975) are in danger, cracked ones much more */

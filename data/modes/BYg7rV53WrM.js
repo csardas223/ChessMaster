@@ -83,6 +83,7 @@
     setup: { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR', place: [{ type: 'Dk', color: 'n', at: 'b4' }] },
     /* plain chess search, blind to the darkness like the video's (and the site's) Stockfish */
     bot: { engine: 'search', style: 'best', depth: 4, time_ms: 700 },
+    sounds: { 'game-start': 'assets/modes/BYg7rV53WrM/dark_start.wav', 'move-self': 'assets/modes/BYg7rV53WrM/dark_move.mp3', 'move-opponent': 'assets/modes/BYg7rV53WrM/dark_move_opp.mp3', 'capture': 'assets/modes/BYg7rV53WrM/dark_capture.mp3', 'move-check': 'assets/modes/BYg7rV53WrM/dark_check.mp3', 'castle': 'assets/modes/BYg7rV53WrM/dark_castle.mp3', 'promote': 'assets/modes/BYg7rV53WrM/dark_promote.mp3', 'victory': 'assets/modes/BYg7rV53WrM/dark_victory.mp3', 'defeat': 'assets/modes/BYg7rV53WrM/dark_defeat.mp3', 'draw': 'assets/modes/BYg7rV53WrM/dark_draw.mp3', 'cine-hit': 'assets/modes/BYg7rV53WrM/dark_cinehit.mp3', 'jumpscare': 'assets/modes/BYg7rV53WrM/dark_scare.mp3' },   /* v9 per-mode sound set (tools/sfx/modes_v9.py, wire_v9.py) */
     hooks: {
       afterMove: function (ctx, m, info) { if (info.by !== 'bot') return null; return grow(ctx); },
       decorate: function (ctx, sq, p) {

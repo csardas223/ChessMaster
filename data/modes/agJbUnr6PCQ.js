@@ -123,7 +123,7 @@
     setup: { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR' },
     rules: {},
     bot: { engine: 'auto', style: 'best', depth: 4, time_ms: 700 },   /* Stockfish when the position is standard (the video plays Fairy-Stockfish, 8:01), CM.Search otherwise; it never knows where the pinatas are */
-    sounds: { 'pinata_reveal': DIR + 'pinata_reveal.wav', 'pinata_bonk': DIR + 'pinata_bonk.wav' },   /* tools/sfx/modes_scp956.py, CC0 sources */
+    sounds: { 'pinata_reveal': DIR + 'pinata_reveal.wav', 'pinata_bonk': DIR + 'pinata_bonk.wav', 'game-start': 'assets/modes/agJbUnr6PCQ/pin_start.mp3', 'move-self': 'assets/modes/agJbUnr6PCQ/pin_move.mp3', 'move-opponent': 'assets/modes/agJbUnr6PCQ/pin_move_opp.mp3', 'capture': 'assets/modes/agJbUnr6PCQ/pin_capture.mp3', 'move-check': 'assets/modes/agJbUnr6PCQ/pin_check.mp3', 'castle': 'assets/modes/agJbUnr6PCQ/pin_castle.mp3', 'promote': 'assets/modes/agJbUnr6PCQ/pin_promote.mp3', 'victory': 'assets/modes/agJbUnr6PCQ/pin_victory.mp3', 'defeat': 'assets/modes/agJbUnr6PCQ/pin_defeat.mp3', 'draw': 'assets/modes/agJbUnr6PCQ/pin_draw.mp3', 'cine-hit': 'assets/modes/agJbUnr6PCQ/pin_cinehit.mp3', 'jumpscare': 'assets/modes/agJbUnr6PCQ/pin_scare.mp3' },   /* tools/sfx/modes_scp956.py, CC0 sources */
     hooks: {
       setup: function (ctx) {
         var opts = ctx.emptySquares(function (i) { return !pawnsNear(ctx, i).length; });

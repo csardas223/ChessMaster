@@ -135,7 +135,7 @@
     setup: { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR', place: [{ type: 'S40', color: 'n', at: 'e4' }] },
     rules: {},
     bot: { engine: 'search', style: 'best', depth: 4, time_ms: 700 },   /* the site runs Fairy-Stockfish at full strength for 1 s with the rabbit as a wall; it never plans for the rabbit's turn either */
-    sounds: { 's4000_hop': DIR + 's4000_hop.wav', 's4000_tremor': DIR + 's4000_tremor.wav', 's4000_swap': DIR + 's4000_swap.wav' },   /* tools/sfx/modes_scp4000.py, CC0 sources */
+    sounds: { 's4000_hop': DIR + 's4000_hop.wav', 's4000_tremor': DIR + 's4000_tremor.wav', 's4000_swap': DIR + 's4000_swap.wav', 'game-start': 'assets/modes/b2QHgQAQTp0/s4k_start.mp3', 'move-self': 'assets/modes/b2QHgQAQTp0/s4k_move.mp3', 'move-opponent': 'assets/modes/b2QHgQAQTp0/s4k_move_opp.mp3', 'capture': 'assets/modes/b2QHgQAQTp0/s4k_capture.mp3', 'move-check': 'assets/modes/b2QHgQAQTp0/s4k_check.mp3', 'castle': 'assets/modes/b2QHgQAQTp0/s4k_castle.mp3', 'promote': 'assets/modes/b2QHgQAQTp0/s4k_promote.mp3', 'victory': 'assets/modes/b2QHgQAQTp0/s4k_victory.mp3', 'defeat': 'assets/modes/b2QHgQAQTp0/s4k_defeat.mp3', 'draw': 'assets/modes/b2QHgQAQTp0/s4k_draw.mp3', 'cine-hit': 'assets/modes/b2QHgQAQTp0/s4k_cinehit.mp3', 'jumpscare': 'assets/modes/b2QHgQAQTp0/s4k_scare.mp3' },   /* tools/sfx/modes_scp4000.py, CC0 sources */
     hooks: {
       afterMove: function (ctx, m, info) { if (info.side !== 'b' || ctx.over) return null; return rabbitTurn(ctx); /* after Black's move only, as on the site */ },
       status: function (ctx) {
