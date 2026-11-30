@@ -1,0 +1,80 @@
+{
+ "id": "Qkj02_53ZBk",
+ "title": "Chinese Chess vs Regular Chess... on Chess.com?",
+ "creator": "iwantcheckmate",
+ "category": "Variants & Games",
+ "kind": "chess_variant",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=Qkj02_53ZBk",
+  "date": "2026-11-29",
+  "duration_s": 1393,
+  "views": 3888,
+  "views_as_of": "2026-11-29 22:40 ET",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "variant": {
+  "name": "Sovereigns",
+  "site": "Chess.com variants, https://www.chess.com/variants/sovereigns (the video description: 'Try this variant at https://www.chess.com/variants/sovereigns')",
+  "creator": "Dan-kyu_System (variants.world/posts/2057, 'Accepted Variant', based on Synochess)",
+  "rules_sources": [
+   "Chess.com Variants Wiki page 'Sovereigns' (wikitext incl. the variant's FEN4), research/ref/Qkj02_53ZBk/chesscom-variants-wiki-sovereigns.txt",
+   "variants.world/posts/2057 public header: 'Play for Mate', 'Stalemate loss', '7-check', '=BNR', promotion '10th' (14x14 FEN4 coordinates = rank 7 of the 8x8 board)",
+   "the video transcript (research/ref/Qkj02_53ZBk/transcript.md) and the YouTube stills maxres1-3 (research/ref/Qkj02_53ZBk/)"
+  ],
+  "fen4": "R-0,1,0,1-1,1,1,1-1,1,1,1-0,0,0,0-0-{'royal':('h4','','h11',''),'lives':(7,7,7,7),'setupPoints':(1,1,1,1),'setupComplete':(true,false,true,false),'pawnBaseRank':5,'wb':true,'dim':'8x8','bank':('','','yW','')}- ... rows: yR,yU,yY,yK,yK,yY,yU,yR / 8 / 1,yT,4,yT,1 / 1,yW,yW,2,yW,yW,1 / 8 / 8 / rP x8 / rR,rN,rB,rK,rK,rB,rN,rR (8x8 at files d-k, ranks 4-11 of the 14x14 grid)"
+ },
+ "summary": "Chess.com's Sovereigns variant. White has a normal chess army except that a second, non-royal king stands where the queen was; Black has an adapted Xiangqi-style army (Xiangqi horses, Alibabas, Dabbaba-riders, rooks, four Wazirs he calls 'Bob', two kings) plus one Wazir in the bank that can be dropped on Black's own half. A side loses when its royal king is checkmated or checked seven times, and a stalemated side loses. iwantcheckmate plays boing1234 (1738/1759) twice at 5 min + 10 s delay: game 1 as White (loses to checks), game 2 as Black with the variant pieces (wins by resignation at 22:18).",
+ "rules": [
+  "Setup White: a1 R, b1 N, c1 B, d1 non-royal king, e1 royal king, f1 B, g1 N, h1 R, pawns a2-h2 (FEN4 row rR,rN,rB,rK,rK,rB,rN,rR + royal h4 = e1; 0:06 'White has a king instead of a queen'; still maxres1 shows kings on d1 and e1, the e1 one wearing the royal marker and '7')",
+  "Setup Black: a8 R, b8 Xiangqi horse, c8 Alibaba, d8 non-royal king, e8 royal king, f8 Alibaba, g8 Xiangqi horse, h8 R; b6, g6 Dabbaba-riders; b5, c5, f5, g5 Wazirs (FEN4 rows; royal h11 = e8; 1:21 'five different bobs, one of them placeable')",
+  "Black's bank holds one Wazir; Black may drop it instead of moving, on any empty square of Black's half, ranks 5-8 (FEN4 'bank':('','','yW',''); wiki 'can be placed instead of move on first 4 ranks'; 0:57; 2:18 dropped on h6; 15:35 'I can only put Bob on my half of the board')",
+  "Captured pieces do not go to a hand: the bank only ever holds that one Wazir (FEN4 bank; wiki; no capture-drop is seen in the video)",
+  "Wazir ('Bob'): one square orthogonally (2:24 'Bob moves one square in any orthogonal direction')",
+  "Alibaba: leaps exactly two squares in any of the 8 directions, jumping (1:30 'two squares in any direction as a species of jump'; 5:14; 16:47 'only moves ... two squares as a jump in any direction')",
+  "Dabbaba-rider: leaps two squares orthogonally and may repeat the leap in the same direction, jumping the squares in between; it stops at the first occupied landing square (capturing it if it is an enemy) (1:43 'jump over because it moves two squares orthogonally as it jumps'; 5:10; 16:51 'it's the Daba rider that can do it for any distance'; 21:06 'repeats its movement pattern hypothetically infinitely'; 21:04 'still defending D4 cuz this jumps')",
+  "Xiangqi horse: a knight move that is blocked by a piece on the orthogonally adjacent square in the direction of its long leg; it cannot jump (3:09 'it can't jump over pieces ... could not move to E4 ... Bob is in the way'; 14:58; 17:32 'I can't even take that pawn because this is in the way')",
+  "Non-royal king: moves one square in any direction like a king, cannot be checked, may be captured like any piece (5:57 'this king that isn't actually a king because there's no such thing as checking this one'; 6:16; 8:19 he calls it the general)",
+  "Royal king: a normal chess king; checks count against it (0:06; still maxres1/maxres2: fleur-de-lis marker + lives number on the royal king only)",
+  "Win: checkmate the royal king, or put it in check 7 times; each side starts with 7 lives shown on its royal king and loses one per check (0:06 'win by putting the enemy king in check seven times'; 10:54 'he also only needs to check me six times'; 10:57 'checkmate ... would end the game as well'; FEN4 'lives':(7,...); wiki 'check them 7 times'; stills maxres2: 5 on White's king after two checks, 7 on Black's)",
+  "Stalemate: the stalemated side loses (12:09 'Stalemate is considered a win in this variant'; variants.world 'Stalemate loss'; wiki 'Stalemated player loses')",
+  "Promotion: a White pawn promotes on reaching rank 7, to a rook, bishop or knight (wiki 'Pawns promote to rook, bishop or knight on the 7th rank'; variants.world '=BNR' and '10th' = 8x8 rank 7; FEN4 pawnBaseRank 5). Black has no pawns. Not shown in the video",
+  "Castling: the royal king may castle with an unmoved rook as in chess (FEN4 castling flags 1,1,1,1 / 1,1,1,1; 1:43 'fianchetto the bishop and then maybe castling'). Queenside needs the non-royal king off d1 (d8 for Black) first",
+  "White moves first (FEN4 'R-', wiki 'Starting player White'); White pawns move as normal chess pawns, double step from rank 2",
+  "Time control in the video: 5 minutes with a 10-second delay (4:20-4:36); chess.com's default for the variant is 5+10 (wiki)"
+ ],
+ "numbers": {
+  "lives_each": 7,
+  "bank_wazirs_black": 1,
+  "drop_ranks_black": "5-8",
+  "promotion_rank_white": 7,
+  "promotion_choices": "R, B, N",
+  "clock": "5 min + 10 s delay",
+  "opponent_rating_game1": 1738,
+  "opponent_rating_game2": 1759,
+  "player_rating_game1": 1770,
+  "player_rating_game2": 1749
+ },
+ "win_condition": "checkmate the enemy royal king, or check it 7 times; stalemating the opponent also wins",
+ "rounds": "2 games vs boing1234: game 1 iwantcheckmate White (lost on checks, 12:17), game 2 iwantcheckmate Black (won, opponent resigned 22:18)",
+ "player_side": "white (game 1); black in game 2 (rematch, 12:28)",
+ "opponent": { "name": "boing1234", "rating": 1738, "avatar_description": "a blue/red spiral profile picture (stills maxres2/maxres3, 0:30 'Boing'); a chess.com user's own picture, not used: initials chip" },
+ "board": { "files": 8, "ranks": 8, "light": "#ebecd0", "dark": "#739552", "coords": true, "notes": "chess.com Green; stills maxres2/3 read #edf0d3 / #799e59 (video compression lifts both); in-square coordinates like chess.com" },
+ "art": [
+  { "what": "Alibaba, Dabbaba-rider, Xiangqi horse (white + black)", "frame": "maxres3 (Black at the bottom), maxresdefault", "source": "Chess.com variants client SVG templates (current theme), rendered by tools/sov_art.py", "file": "assets/img/fairy/{alibaba,dabbabarider,xiangqihorse}_{w,b}.png" },
+  { "what": "Wazir", "frame": "maxres3 rank 5", "source": "existing assets/img/fairy/wazir_*.png (same Chess.com template, pixel-identical render)", "file": "assets/img/fairy/wazir_{w,b}.png" },
+  { "what": "royal marker (fleur-de-lis disc) + lives number on the royal king", "frame": "maxres1 (e1 '7'), maxres2 (d4 '5', f7 '7'), maxres3 (f8 '5')", "source": "drawn for this project (ours), matched by eye to the frame; the number is text", "file": "assets/modes/Qkj02_53ZBk/royal-badge.svg" },
+  { "what": "standard pieces", "frame": "all stills", "source": "chess.com Neo = the site's default set (assets/pieces/neo)", "file": "assets/pieces/neo/" }
+ ],
+ "effects_and_pacing": [ "plain chess.com moves: pieces slide, the lives number on the checked king drops by one (stills)" ],
+ "sound": [ "none added: standard move / capture / check sounds" ],
+ "inferred": [
+  "Opponent engine: Chess Master's built-in search (a human in the video; Fairy-Stockfish has no Sovereigns preset)",
+  "Draw rules (50-move / repetition) are not stated anywhere; the site's standard 100-ply no-capture draw is kept, no repetition rule",
+  "Whether a drop may give check or mate is not stated; allowed (chess.com drops normally may)",
+  "Promotion picker order N, R, B (chess.com's usual order with the queen left out)",
+  "Opponent avatar: initials chip instead of the user's own profile picture"
+ ],
+ "transcript": "research/ref/Qkj02_53ZBk/transcript.md",
+ "frames": [ "research/ref/Qkj02_53ZBk/maxresdefault.jpg", "research/ref/Qkj02_53ZBk/maxres1.jpg", "research/ref/Qkj02_53ZBk/maxres2.jpg", "research/ref/Qkj02_53ZBk/maxres3.jpg" ]
+}

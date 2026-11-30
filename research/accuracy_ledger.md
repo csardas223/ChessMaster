@@ -438,6 +438,7 @@ HANDOFF or STATUS work (not necessarily a full check); everything else starts as
 | dztzDlPfqSI | Can I CONQUER Passant? | 2025-06-01 | 2026-11-26 | seeded from earlier audit |
 | zxRM5dD5b7w | Can I BEAT Chess Knightmare? | 2026-01-29 | 2026-11-26 | seeded from earlier audit |
 | 2er3r0JGeNg | Can I BEAT a 2000 ELO with 1 Pawn? | 2026-06-09 | 2026-11-26 | seeded from earlier audit |
+| Qkj02_53ZBk | Chinese Chess vs Regular Chess... on Chess.com? | 2026-11-29 | 2026-11-29 | BUILT from Chess.com's Sovereigns rules (Variants Wiki FEN4 + variants.world header) + full transcript + 4 stills: setup, 5 piece types, Wazir drop on ranks 5-8, 7 lives, stalemate loss, rank-7 =BNR promotion, 5+10 delay all sourced (research/modes/Qkj02_53ZBk.json); inferred: bot (built-in search), draw rules, drop-check allowed |
 | b2QHgQAQTp0 | Chess, But SCP-4000 Steals Your Identity | 2026-11-28 | 2026-11-28 | BUILT from the creator's own page iwantcheckmate.com/challenges/scp-4000 (rules, rabbit art, timings) + full transcript + 4 stills (no gameplay frames): every rule matches 0:01-12:58; nothing inferred except toasts/status line/sounds |
 | agJbUnr6PCQ | Chess, But SCP-956 Is After the Children | 2026-11-27 | 2026-11-27 | BUILT from the full transcript + 4 stills (no gameplay frames): rules match 0:01-9:37; inferred: spawn squares (hidden, never next to a pawn), cascade order, bat/knock staging |
 | HuZlhHnES7M | Chess, But SCP-4975 Is Trying to Crack You | 2026-11-26 | 2026-11-26 | seeded from earlier audit |
@@ -520,3 +521,29 @@ HANDOFF or STATUS work (not necessarily a full check); everything else starts as
 | zP9TzlgA-W0 | Can I MASTER Pawnbarian? | 2025-09-20 | 2026-11-26 | seeded from earlier audit |
 | icm-scaredfish | (app-only) |  | 2026-11-26 | seeded from earlier audit |
 | stockfish | (app-only) |  | 2026-11-26 | seeded from earlier audit |
+
+## Qkj02_53ZBk (Sovereigns), rule by rule (2026-11-29)
+
+Rules page: Chess.com Variants Wiki "Sovereigns" (FEN4 + text, copy in research/ref/Qkj02_53ZBk/chesscom-variants-wiki-sovereigns.txt),
+variants.world/posts/2057 (public header). Video times from research/ref/Qkj02_53ZBk/transcript.md. GUESS = not stated anywhere.
+
+| rule | as built | source |
+|---|---|---|
+| White army | R N B k K B N R + 8 pawns; d1 king not royal, e1 royal | FEN4 row + royal h4; 0:06; still maxres1 |
+| Black army | R H Y k K Y H R; Dabbaba-riders b6 g6; Wazirs b5 c5 f5 g5; e8 royal | FEN4 rows + royal h11; 1:21 |
+| Bank | Black has 1 Wazir, dropped instead of a move on an empty square of ranks 5-8; captures never go to a bank | FEN4 bank yW; wiki "first 4 ranks"; 0:57, 2:18, 15:35 |
+| Wazir ("Bob") | one square orthogonally | 2:24 |
+| Alibaba | leaps exactly 2 in any of 8 directions (DA) | 1:30, 5:14, 16:47 |
+| Dabbaba-rider | repeated 2-square orthogonal leaps, jumping the odd squares (DD) | 1:43, 5:10, 16:51, 21:06 |
+| Xiangqi horse | knight blocked on its first orthogonal step (nN) | 3:09, 14:58, 17:32 |
+| Non-royal king | king step, never in check, capturable | 5:57, 6:16, 8:19 |
+| Win | checkmate, or 7 checks on the royal king; lives counter on the king | 0:06, 10:54, 10:57; FEN4 lives 7; stills maxres1/2 |
+| Stalemate | stalemated side loses | 12:09; variants.world "Stalemate loss"; wiki |
+| Promotion | White pawn on rank 7 -> R, B or N | wiki; variants.world "=BNR", "10th" (14x14 coords); not shown in the video |
+| Castling | as in chess for the royal king | FEN4 castling flags 1,1,1,1; 1:43 |
+| Clock | 5 min + 10 s delay | 4:20-4:36 |
+| Opponent | boing1234 1738 (game 1, you White) / 1759 (game 2, you Black) | 0:26, 12:28; stills maxres2/3 |
+| Bot strength | built-in search, depth 3 | GUESS (a human in the video) |
+| Draws | 100-ply no-capture rule, no repetition rule | GUESS (not stated) |
+| Drop giving check | allowed | GUESS (not stated) |
+| Promotion picker order | N, R, B | GUESS |

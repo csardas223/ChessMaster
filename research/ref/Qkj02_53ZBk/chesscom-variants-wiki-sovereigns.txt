@@ -1,0 +1,54 @@
+Source: https://chess-variants.fandom.com/wiki/Sovereigns (MediaWiki API action=parse&prop=wikitext, read 2026-11-29 ~10:45 PM ET)
+
+{{Stub}}{{VariantInfo
+|board_image=Sovereigns.jpg
+|play_now=https://www.chess.com/variants/sovereigns
+|game_number=94321567
+|number_of_players=2
+|number_of_zombies=0
+|starting_player={{🎨|2P}} White
+|gamerules={{📜|Check|7}} {{📜|Promo|8th=T}} {{📜|Setup|39|6}} {{📜|Stale}}   
+|pieces_involved={{👑|King}} {{👑|Queen}} {{👑|Rook}} {{👑|Bishop}} {{👑|Knight}} {{👑|Pawn}} {{👑|Alibaba}} {{👑|Xiangqi Horse}} {{👑|Wazir}} {{👑|Dabbaba-Rider}}
+|default_time_control={{⏳|Blitz}} 5+10 [[Rating System|FFA]]
+|creator=@Dan-kyu_System
+|date_submitted=-
+|date_accepted=-}}
+
+'''Sovereigns''' is a Custom chess variant created by Dan-kyu_System. This variant based on Synochess. It was submitted on - and accepted on {{{date_accepted}}}. This variant features 2 human players and features two kings, two knights, two bishops, two rooks and eight pawns for white and two kings, two xiangqi horses, two alibabs, two dabbaba-riders, two rooks and four wazirs (+ one in bank) for black.
+
+==Objective==
+The goal is a checkmate opponent's royal king or check them 7 times. Stalemated player loses. White side has a standard chess army (expect queen that replaced with non-royal king), while black side have xiangqi army (xiangqi horses, alibabs, wazirs and dabbaba-riders e.g.). Despite the difference in armies, the forces of both sides are equal. White has an advantage in the strength of the pieces, while Black has mostly weaker pieces, but a more advantageous position (already developed pieces, wazirs defending each other, and more active pieces). Black has one wazir in the bank that can be placed instead of move on first 4 ranks. Pawns promote to rook, bishop or knight on the 7th rank.
+
+==Strategies==
+*<b>Name of Strategy</b>: How is the strategy done?
+* '''(Example) Taking advantage of checks:''' If one of your opponents is in check, take advantage of this by attacking that player's major pieces. That opponent will be forced to move out of check on their next turn, allowing you to capture the piece freely.
+
+==[[FEN4]]==
+{{FEN4
+|fen4=R-0,1,0,1-1,1,1,1-1,1,1,1-0,0,0,0-0-{'royal':('h4','','h11',''),'lives':(7,7,7,7),'setupPoints':(1,1,1,1),'setupComplete':(true,false,true,false),'pawnBaseRank':5,'wb':true,'dim':'8x8','bank':('','','yW','')}-
+x,x,x,x,x,x,x,x,x,x,x,x,x,x/
+x,x,x,x,x,x,x,x,x,x,x,x,x,x/
+x,x,x,x,x,x,x,x,x,x,x,x,x,x/
+x,x,x,yR,yU,yY,yK,yK,yY,yU,yR,x,x,x/
+x,x,x,8,x,x,x/
+x,x,x,1,yT,4,yT,1,x,x,x/
+x,x,x,1,yW,yW,2,yW,yW,1,x,x,x/
+x,x,x,8,x,x,x/
+x,x,x,8,x,x,x/
+x,x,x,rP,rP,rP,rP,rP,rP,rP,rP,x,x,x/
+x,x,x,rR,rN,rB,rK,rK,rB,rN,rR,x,x,x/
+x,x,x,x,x,x,x,x,x,x,x,x,x,x/
+x,x,x,x,x,x,x,x,x,x,x,x,x,x/
+x,x,x,x,x,x,x,x,x,x,x,x,x,x}}
+
+==Trivia==
+* What are some facts about this variant?
+
+==References==
+
+https://variants.world/posts/2057
+
+__FORCETOC__
+[[Category:Stubs]]
+[[Category:All Variants]]
+<references />{{Variants Footer}}
