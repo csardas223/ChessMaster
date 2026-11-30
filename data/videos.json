@@ -7,9 +7,7 @@
 "date": "2026-11-29",
 "views": 3888,
 "dur": 1393,
-"coming_soon": true,
-"teaser": "Chess.com's Sovereigns variant: Black has a Xiangqi-and-Shogi-style army with a droppable Wazir, White has a king where the queen was, and a player wins by checking the enemy king seven times.",
-"build": {"rules": false, "board": false, "art": false, "characters": false, "sound": false, "qa": false}
+"teaser": "Chess.com's Sovereigns: Black has a Xiangqi-style army with a Wazir to drop on its own half, White has a second, non-royal king where the queen was, and a king checked seven times loses."
 },
 {
 "id": "b2QHgQAQTp0",

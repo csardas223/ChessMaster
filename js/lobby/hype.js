@@ -22,18 +22,18 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: 'b2QHgQAQTp0',   /* SCP-4000 (video 2026-11-28); replaced SCP-956 (agJbUnr6PCQ, 2026-11-27; its art stays in assets/lobby/featured-agJbUnr6PCQ*) */
+    id: 'Qkj02_53ZBk',   /* Sovereigns (video 2026-11-29); replaced SCP-4000 (b2QHgQAQTp0, 2026-11-28; its art stays in assets/lobby/featured-b2QHgQAQTp0*) */
     eyebrow: 'New mode',
-    title: 'SCP-4000 steals your identity',   /* the video's title (oEmbed, RSS, watch page) */
-    teaser: 'After every Stockfish move a rabbit makes its own move, then swaps places with a piece next to it and steals the way that piece moves.',
-    meta: 'Horror · vs Stockfish 3600',
-    art: 'assets/lobby/featured-b2QHgQAQTp0.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-b2QHgQAQTp0-640.jpg',  /* 640x360 */
-    /* montage frames after the key art (the video's own stills, YouTube maxres1/2; source.notes) */
-    frames: [['assets/lobby/featured-b2QHgQAQTp0-f1.jpg', 'assets/lobby/featured-b2QHgQAQTp0-f1-640.jpg'],
-      ['assets/lobby/featured-b2QHgQAQTp0-f2.jpg', 'assets/lobby/featured-b2QHgQAQTp0-f2-640.jpg']],
-    family: 'Horror', opponent: 'Stockfish', rating: 3600,
-    date: '2026-11-28'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    title: 'Chinese Chess vs Regular Chess',   /* the video's title ("Chinese Chess vs Regular Chess... on Chess.com?") shortened for the hero, like SCP-4000's */
+    teaser: 'Chess.com\'s Sovereigns: a Xiangqi-style army with Alibabas, Dabbaba-riders, Xiangqi horses and a Wazir to drop, against chess with two kings. Seven checks and you lose.',
+    meta: 'Variant · vs boing1234 1738',
+    art: 'assets/lobby/featured-Qkj02_53ZBk.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-Qkj02_53ZBk-640.jpg',  /* 640x360 */
+    /* montage frames after the key art (the video's own stills, YouTube maxres2/3; source.notes) */
+    frames: [['assets/lobby/featured-Qkj02_53ZBk-f1.jpg', 'assets/lobby/featured-Qkj02_53ZBk-f1-640.jpg'],
+      ['assets/lobby/featured-Qkj02_53ZBk-f2.jpg', 'assets/lobby/featured-Qkj02_53ZBk-f2-640.jpg']],
+    family: 'Variant', opponent: 'boing1234', rating: 1738,
+    date: '2026-11-29'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
 
   H.config = FEATURED;
