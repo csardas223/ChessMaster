@@ -5,3 +5,8 @@ entries 111-146 (current theme), regex r"\[Ye\.(\w+)\]:'((?:\\'|[^'])*)'"; body 
 ___COLORCODE___ = #f9f9f9 (white) / #42413f (black), rendered 512x512 transparent in headless Chromium (omit_background).
 Identical to the per-mode copies m-art made earlier (nWEiDXSnEwc amazon, L_6xy4JxrKA grasshopper, n-sYPJVwaXs chancellor/camel/archbishop).
 s5-art 2026-11-26: hawk_w.png, hawk_b.png, elephant_w.png, elephant_b.png = chess.com's S-Chess (Seirawan) Hawk and Elephant, the inline SVG templates Ye.Hawk / Ye.SeirawanElephant of https://www.chess.com/r2/client-packages/variants/2026.11.4/variants.js rendered at 512 px (m-art method; neo white #f9f9f9 / black #42413f), moved here from assets/modes/TTimDDC4Cwc/ and shared by DGlqJG6kzn8, TTimDDC4Cwc, hk85bBLSi7Q, LjehdkzmCho. (c) Chess.com, copied because the videos show it (owner decision 2026-11-26 11:48 AM ET).
+cm_sov 2026-11-29: alibaba_w/_b.png, dabbabarider_w/_b.png, xiangqihorse_w/_b.png = chess.com's Alibaba, DabbabaRider and
+XiangqiHorse templates [Ye.Alibaba] / [Ye.DabbabaRider] / [Ye.XiangqiHorse] of https://www.chess.com/r2/client-packages/variants/2026.11.4/variants.js,
+current (4th) theme block, rendered 512x512 by tools/sov_art.py (m-art method, #f9f9f9 / #42413f). They match the video's
+pieces (Qkj02_53ZBk stills maxres3 + thumbnail). The Sovereigns Wazir is wazir_*.png above (pixel-identical render). (c) Chess.com,
+copied because the video shows it (owner decision 2026-11-26).

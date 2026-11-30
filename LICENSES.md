@@ -135,7 +135,7 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 
 ## s5-art (2026-11-26) third-party piece art (not covered by Apache-2.0)
 - `assets/modes/boaA9_TjXeU/{king,queen,archbishop,wildebeest}_g.png`: the chess.com variant sprites of that folder recoloured to the 4PC green (same source and terms as the red ones, see its `source.notes`); `ferz_r.png`: drawn for this project from the video frame (tools/art_thermo_ferz.py), MIT like the code.
-- `assets/img/fairy/*.png` (Amazon, Archbishop, Camel, Chancellor, Ferz, Grasshopper, Nightrider, Wazir, Hawk, Elephant) and `assets/modes/GuyllCIRcQI/{elephant,counselor,chariot}_*.png`: chess.com's own variant piece art (inline SVG templates of chess.com's variants client), (c) Chess.com, copied because the videos show it (owner decision 2026-11-26 11:48 AM ET); sources in each folder's `source.notes`.
+- `assets/img/fairy/*.png` (Amazon, Archbishop, Camel, Chancellor, Ferz, Grasshopper, Nightrider, Wazir, Hawk, Elephant, and since 2026-11-29 Alibaba, Dabbaba-rider, Xiangqi horse via tools/sov_art.py) and `assets/modes/GuyllCIRcQI/{elephant,counselor,chariot}_*.png`: chess.com's own variant piece art (inline SVG templates of chess.com's variants client), (c) Chess.com, copied because the videos show it (owner decision 2026-11-26 11:48 AM ET); sources in each folder's `source.notes`.
 - `assets/modes/Kzt9ItpGtYg/hero.png`, `hero_avatar.png`: Pawnbarian hero art from the game's official press kit (j4nw.com/pawnbarian/presskit), (c) Jan and Piotr Wojtecki (j4nw), fan use.
 - `assets/modes/4XV3SBMQgXE/mask.png`: SCP-035 mask = iwantcheckmate's own art from iwantcheckmate.com (Containment Breach), with the white bust re-traced from the video.
 - `assets/modes/vzNwF2BH8jg/impostor_w.png`: Among Us red crewmate (old design), (c) Innersloth, re-traced from the Among Us Wiki sprite, fan use as the video shows it.
@@ -170,6 +170,14 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 | assets/modes/b2QHgQAQTp0/scp4000.png | iwantcheckmate.com's own SCP-4000 rabbit, https://iwantcheckmate.com/challenges/scp-4000/rabbit.png (the creator's drawing, the same one the video "Chess, But SCP-4000 Steals Your Identity" shows), downscaled to 512 px; fan use, same basis as the SCP-4975 sprite. Concept: SCP-4000 "Taboo", https://scp-wiki.wikidot.com/scp-4000, CC BY-SA 3.0. |
 | assets/modes/b2QHgQAQTp0/thumb.jpg, assets/lobby/featured-b2QHgQAQTp0*.jpg | The video's own YouTube thumbnail and stills (i.ytimg.com/vi/b2QHgQAQTp0/maxresdefault.jpg, maxres1.jpg, maxres2.jpg), (c) iwantcheckmate, fan use like every other mode thumbnail. |
 | assets/modes/b2QHgQAQTp0/s4000_hop.wav, s4000_tremor.wav, s4000_swap.wav | Made for this project by tools/sfx/modes_scp4000.py from the CC0 1.0 clips in tools/sfx/sources/ (Kenney: footstep carpet, soft medium/heavy; Freesound fs446010 back-whoosh, fs462162 rubble; tools/sfx/sources.md) plus synthesised sub/noise. No audio from the video or the site. |
+
+## Sovereigns mode art (Qkj02_53ZBk, 2026-11-29)
+
+| File | Source / licence |
+|---|---|
+| assets/img/fairy/alibaba_w.png, alibaba_b.png, dabbabarider_w.png, dabbabarider_b.png, xiangqihorse_w.png, xiangqihorse_b.png | Chess.com's own variant piece art: the [Ye.Alibaba] / [Ye.DabbabaRider] / [Ye.XiangqiHorse] SVG templates of https://www.chess.com/r2/client-packages/variants/2026.11.4/variants.js (current theme), rendered 512 px by tools/sov_art.py. (c) Chess.com, copied because the video "Chinese Chess vs Regular Chess... on Chess.com?" shows these exact pieces (owner decision 2026-11-26). |
+| assets/modes/Qkj02_53ZBk/royal-badge.svg | Drawn for this project (ours, CC0 1.0): a fleur-de-lis disc matched by eye to the royal marker in the video's stills; not copied from Chess.com. |
+| assets/modes/Qkj02_53ZBk/thumb.jpg, assets/lobby/featured-Qkj02_53ZBk*.jpg, assets/og/new/Qkj02_53ZBk-new-*.jpg | The video's own YouTube thumbnail and stills (i.ytimg.com/vi/Qkj02_53ZBk/maxresdefault.jpg, maxres2.jpg, maxres3.jpg), (c) iwantcheckmate, fan use like every other mode thumbnail; the og image carries the owner's NEW tag. |
 
 ## NEW tag (owner design, 2026-11-28)
 

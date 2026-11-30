@@ -1,0 +1,11 @@
+Sovereigns (video Qkj02_53ZBk "Chinese Chess vs Regular Chess... on Chess.com?", 2026-11-29)
+
+thumb.jpg (640x360): the video's own YouTube thumbnail, https://i.ytimg.com/vi/Qkj02_53ZBk/maxresdefault.jpg, LANCZOS, q86.
+royal-badge.svg: drawn for this project (ours, CC0): cream disc #e6e6d0 with a #3d3d3a outline and a #454541 fleur-de-lis,
+  matched by eye to the royal marker Chess.com's variants board shows on each royal king (YouTube still maxres1: e1, disc
+  sampled #e4e6d0 / fleur #43443f; maxres2/maxres3). The lives digit over the king is text (Nunito ExtraBold), grey on the
+  white king and light on the black one, as in the stills.
+Fairy pieces: assets/img/fairy/alibaba_*, dabbabarider_*, xiangqihorse_* = Chess.com's own variant piece art
+  (tools/sov_art.py; assets/img/fairy/source.notes); wazir_* was already there (same template, pixel-identical).
+Standard pieces: the site's default Neo set (= chess.com Neo, the set the video shows).
+Board: #ebecd0 / #739552 chess.com Green (stills read #edf0d3 / #799e59 through video compression).
