@@ -12,7 +12,9 @@ are in HANDOFF.md ("Owner's standing rules") and CONTRIBUTING.md. This file is t
    - Variant video: add it as coming soon with the **under construction template** (`templates/under-construction/`),
      which puts it in the lobby's hero slot by itself. Research it from the video (transcript, thumbnail, frames) into
      `research/modes/<id>.json` from `templates/new-mode/research.json`, build `data/modes/<id>.js` from
-     `templates/new-mode/mode.js`, art through `templates/new-mode/ART_CHECKLIST.md`, phone QA from
+     `templates/new-mode/mode.js`, art through `templates/new-mode/ART_CHECKLIST.md`, its own sound set through
+     `templates/new-mode/SOUND_CHECKLIST.md` (a start of its own and themed move / capture / check / result sounds;
+     `test/mode-sounds.test.mjs` fails for a mode from 2026-11-21 on that shares them), phone QA from
      `templates/new-mode/qa_mode.py`. Flip each `build` part to true as it lands. When it is fully playable, point
      `FEATURED` (js/lobby/hype.js) at it and drop `coming_soon`, then run `python3 tools/new_tag_embeds.py` (every time
      FEATURED changes: tags the new mode's link-preview image with the owner's NEW tag, untags the old one, rebuilds the
@@ -40,6 +42,15 @@ are in HANDOFF.md ("Owner's standing rules") and CONTRIBUTING.md. This file is t
 | 2026-11-29 | qa_all 390+360 | 1023/1024; Spell Chess hTTtJIdPVrc @360 overflowed 1 px once (scrollWidth 361), passed on rerun at both widths (flaky). One run stalled on patgvfwk5gA@360 past its 35 s timeout (harness, not the mode: it passed on resume) |
 
 Next in rotation: qa_fps3d, then qa_cine/cine.py on the horror ids, then qa_all.
+
+## Sounds per mode
+
+Since v9 (2026-11-29, owner: the recent modes "kept using the same starting match sound and in general all the
+sounds") every mode from `FEATURED_ERA` = 2026-11-21 on has its own set in its `sounds` map: game start, move-self,
+move-opponent, capture, move-check, castle, promote, victory, defeat, draw, and for horror modes `cine-hit` (the
+horror-cine intro / key-capture sting, which otherwise is the shared explosion) and `jumpscare`. Built by
+`tools/sfx/modes_v9.py` + `make_v9.py`, wired by `wire_v9.py`, gated by `v9_gate.py`; `node tools/sfx/mode_sound_table.mjs`
+prints what each event resolves to. Older modes still use the core set / family sets (js/core/sound-sets.js).
 
 ## NEW tag
 
