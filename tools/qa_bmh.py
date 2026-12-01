@@ -12,6 +12,8 @@ real tap on the board; the game picker and the resign button are real taps too.
      bmh_brilliant.mp3 is requested, the HUD says Na4!!, the status line says the hunt is won, CM.store 'bmh.hunt'
      counts one more find; resigning then shows "Brilliant found" on the result card
   D. console clean (CDN noise ignored), no horizontal overflow at any step
+  L. lobby: FEATURED = this mode (hero title, Play link, NEW tag), every NEW tag on the page belongs to this mode, and the
+     Continue playing shelf shows it with the tag
 The grading needs an engine: --sf-dir serves local copies of the npm packages stockfish@18.0.8 / stockfish@19.0.1 for the
 unpkg URLs the game asks for (the sandbox cannot reach the CDN); without it the game uses Fairy-Stockfish, then the
 built-in search. --base runs against a deployed site (e.g. https://csardas223.github.io/ChessMaster/) via the sandbox proxy.
@@ -211,6 +213,34 @@ with sync_playwright() as p:
         pg.screenshot(path=os.path.join(args.out, f'{size}_C_over.png'))
         pg.evaluate('CM.bmh.qaFen = null')
         s = snap(); expect(size, 'D no overflow', s['sw'] <= w, str(s['sw']))
+
+        # ---------- L. lobby: FEATURED hero + NEW tag only on this mode ----------
+        pg.goto(root, timeout=30000); pg.wait_for_function('window.CM && CM.lobby && CM.lobby.featuredId !== undefined', timeout=30000); pg.wait_for_timeout(1500)
+        # the shelf is hidden until 2 entries (js/lobby/lobby.js L.renderRecent) and this fresh context has only played
+        # this mode: check playing recorded it, then add one older entry (another playable mode) and re-render
+        rec0 = pg.evaluate('''(() => { const r = CM.store.get('recent', []); const other = CM.lobby.list.find(v => v.remastered && v.id !== %r);
+          if (other && !r.some(x => x.id === other.id)) { r.push({ id: other.id, t: Date.now() - 3600e3 }); CM.store.set('recent', r); }
+          CM.lobby.renderRecent(); return r.map(x => x.id); })()''' % MODE)
+        expect(size, 'L playing recorded it first in recent', bool(rec0) and rec0[0] == MODE, str(rec0[:3]))
+        pg.wait_for_timeout(300)
+        lob = pg.evaluate('''(() => { const f = document.getElementById('featured'), tags = [...document.querySelectorAll('img.newtag')];
+          const own = (t) => { const o = t.closest('[data-open]'); return o ? o.getAttribute('data-open') : (t.closest('#featured') ? 'featured' : (t.closest('[href]') || {}).getAttribute ? t.closest('[href]').getAttribute('href') : null); };
+          const rec = document.getElementById('recent');
+          return { fid: CM.lobby.featuredId, shown: f && !f.hidden, title: f ? (f.querySelector('.feat__t') || {}).textContent : null,
+            href: f && f.querySelector('[data-featured-play]') ? f.querySelector('[data-featured-play]').getAttribute('href') : null,
+            bannerTag: !!(f && f.querySelector('img.newtag')), owners: tags.map(own),
+            recent: rec && !rec.hidden ? [...rec.querySelectorAll('[data-open]')].map(e => [e.getAttribute('data-open'), !!e.querySelector('img.newtag')]) : [],
+            sw: document.documentElement.scrollWidth }; })()''')
+        expect(size, 'L FEATURED = this mode, hero shown with its title', lob['fid'] == MODE and lob['shown'] and lob['title'] == "Chess, But It's BIG NEWS", str(lob)[:200])
+        expect(size, 'L hero Play opens the mode', (lob['href'] or '').endswith(MODE), str(lob['href']))
+        expect(size, 'L NEW tag on the hero', lob['bannerTag'])
+        expect(size, 'L every NEW tag belongs to this mode', all(o in (MODE, 'featured') or (o or '').endswith(MODE) for o in lob['owners']), str(lob['owners']))
+        mine = [r for r in lob['recent'] if r[0] == MODE]
+        expect(size, 'L Continue playing shows it with the NEW tag', bool(mine) and mine[0][1], str(lob['recent'][:4]))
+        expect(size, 'L no overflow', lob['sw'] <= w, str(lob['sw']))
+        pg.screenshot(path=os.path.join(args.out, f'{size}_L_lobby.png'))
+        pg.evaluate("document.getElementById('recent').scrollIntoView({ block: 'start' })"); pg.wait_for_timeout(500)
+        pg.screenshot(path=os.path.join(args.out, f'{size}_L_recent.png'))
         expect(size, 'D console clean', not errs, ' | '.join(errs[:5]))
         ctx.close()
     b.close()
