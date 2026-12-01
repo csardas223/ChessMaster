@@ -1,0 +1,109 @@
+{
+ "id": "3eP9gACPu-E",
+ "title": "Chess, But It's BIG NEWS",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "chess_challenge",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=3eP9gACPu-E",
+  "date": "2026-12-01",
+  "published": "2026-12-01 7:00 ET",
+  "duration_s": 521,
+  "views": 4122,
+  "views_as_of": "2026-12-01 (data/videos.json, commit 2986a802)",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "summary": "Regular chess on Chess.com at 3|0. The video was going to be a merch announcement, then the channel crossed 250,000 subscribers on his birthday (22); he celebrates by playing super aggressively to land one Brilliant move. Game 1 (Black, vs a London with the bishop retracted) he wins with mate on b2 but the review shows no brilliant; game 2 (White, his London vs ASBEL27 2079) he wins on time, again no brilliant. Ends with the merch shop (iwantcheckmate.shop).",
+ "rules": [
+  "Normal chess, standard start, Chess.com rules (still maxres1: standard position).",
+  "Goal of the video: play a Brilliant move (Chess.com's !! classification) 'to top it all off' (0:19, 0:42, 1:49 'farming this brilliant move').",
+  "Brilliant = needs a sacrifice: 1:56 'I don't think that's actually intrinsically a brilliant move', 2:00 'I probably need to sacrifice something', 3:05 'I didn't sacrifice anything'.",
+  "The brilliant can show up only in the game review after the game (3:02 'sometimes it doesn't tell you you got a brilliant until you do the game review'); ours grades live after each move (our choice, so the hunt has feedback).",
+  "Time control 3|0 (still maxres1: 3:00 on both clocks; 2:20 'so down on time', 6:32 'down to 30 seconds')."
+ ],
+ "numbers": {
+  "subscribers": "250,000 ('a quarter of a million', 0:02)",
+  "birthday": "22 (0:13)",
+  "his rating": "2038 before game 1 (maxres1), 2044 in game 2 (maxres2)",
+  "game 2 opponent": "ASBEL27 2079 (maxres2)",
+  "clock": "3:00 each, no increment (maxres1)",
+  "games": 2
+ },
+ "win_condition": "Hunt: a move graded Brilliant. Chess result as normal (checkmate, time, resignation, draws).",
+ "rounds": "2 games: game 1 Black (0:30), game 2 White (3:22-3:31).",
+ "games": [
+  {
+   "n": 1,
+   "player": "black",
+   "opening": "London with the bishop retracted (0:40); 1:49 'bishop to D3', 2:05 'Bishop C3 is going to grab that G7 pawn'",
+   "opponent": "not shown",
+   "result": "win, mate on b2 (2:54-2:57)",
+   "brilliant": "no (3:12)"
+  },
+  {
+   "n": 2,
+   "player": "white",
+   "opening": "his London: d4 Bf4 e3 Nf3 b3 (maxres2); Black ...c5 (3:31), ...Qb6 (3:42), ...Nc6 (3:51), ...d6 (3:57), ...e5 (4:09), ...g6 ...Bg7 (maxres2)",
+   "opponent": "ASBEL27 (2079), Venezuela flag, photo avatar (maxres2)",
+   "result": "win on time (7:32)",
+   "brilliant": "no (7:33 'NONE OF THOSE WERE BRILLIANT')"
+  }
+ ],
+ "player_side": "black (game 1) / white (game 2): Game picker in the Mode tab",
+ "opponent": {
+  "name": "ASBEL27 (game 2); game 1 not shown",
+  "rating": 2079,
+  "avatar_description": "maxres2: a small photo (76 px) and the Venezuela flag; game 1's card is not in any still (maxres1 shows Chess.com's 'Opponent' placeholder while seeking)"
+ },
+ "board": {
+  "files": 8,
+  "ranks": 8,
+  "light": "#ebecd0",
+  "dark": "#739552",
+  "coords": true,
+  "notes": "Chess.com Green with Neo pieces (stills maxres1, maxres2)"
+ },
+ "art": [
+  {
+   "what": "big !! disc over the board",
+   "frame": "still maxres1",
+   "source": "traced from the frame (Chess.com Brilliant icon)",
+   "file": "assets/modes/3eP9gACPu-E/brilliant-big.svg"
+  },
+  {
+   "what": "thumbnail",
+   "frame": "maxresdefault",
+   "source": "the video's YouTube thumbnail",
+   "file": "assets/modes/3eP9gACPu-E/thumb.jpg"
+  },
+  {
+   "what": "move-quality badges",
+   "frame": "-",
+   "source": "the site's MirrorFish badges (ours, CC0)",
+   "file": "assets/ui/move-quality/*.svg"
+  }
+ ],
+ "effects_and_pacing": [
+  "The !! disc pops over the board centre (maxres1); ours pops once for ~2.6 s when a move grades Brilliant, with a one-shot burst from the square (js/fx/ability-fx.js 'confetti').",
+  "Chess.com review squares/badges in the class colour (the site's MirrorFish look)."
+ ],
+ "sound": [
+  "game start, move, capture, check, castle, promote, win/loss/draw, Brilliant sting: tools/sfx/modes_v9.py set 'bmh' (CC0 sources, unheard); nothing from the video"
+ ],
+ "grading": "CM.mirrorReview.review (js/modes/g2_fish.js): chess.com Classification V2 expected-points model, Stockfish 18 lite at depth 16 (Fairy-Stockfish, then the built-in search if it cannot load); unchanged. Brilliant = best or excellent, a sound piece sacrifice, not losing after it, and not already completely winning (eb < 0.97).",
+ "inferred": [
+  "Game 1 opponent: name and rating never shown; we use Chess.com's 'Opponent' placeholder (maxres1) and Stockfish at ~2000 (his rating went 2038 -> 2044 after winning it).",
+  "Game 1 London move order: d4 Nf3 e3 Bd3 b3 Bb2 (the video only says 'London with the bishop retracted', 'bishop to D3', 'Bishop C3 ... G7').",
+  "Both bots are Stockfish (UCI_Elo) at the opponents' ratings, playing the video's opening first (bot.book, never a move the built-in search scores > 80 cp worse); the video's opponents are humans.",
+  "Grading is live after every move (the video's review comes after the game); badges show on your moves only; the bot's moves are graded in the background only for the Miss rule.",
+  "Celebration timing (~2.6 s pop) and the burst; ASBEL27's photo replaced by an initials chip (76 px source)."
+ ],
+ "transcript": "research/ref/3eP9gACPu-E/transcript.md",
+ "frames": [
+  "research/ref/3eP9gACPu-E/maxresdefault.jpg",
+  "research/ref/3eP9gACPu-E/maxres1.jpg",
+  "research/ref/3eP9gACPu-E/maxres2.jpg",
+  "research/ref/3eP9gACPu-E/maxres3.jpg"
+ ]
+}

@@ -438,6 +438,7 @@ HANDOFF or STATUS work (not necessarily a full check); everything else starts as
 | dztzDlPfqSI | Can I CONQUER Passant? | 2025-06-01 | 2026-11-26 | seeded from earlier audit |
 | zxRM5dD5b7w | Can I BEAT Chess Knightmare? | 2026-01-29 | 2026-11-26 | seeded from earlier audit |
 | 2er3r0JGeNg | Can I BEAT a 2000 ELO with 1 Pawn? | 2026-06-09 | 2026-11-26 | seeded from earlier audit |
+| 3eP9gACPu-E | Chess, But It's BIG NEWS | 2026-12-01 | 2026-12-01 | BUILT as Brilliant Move Hunt from the full transcript + 4 stills: normal chess 3+0, Chess.com Green + Neo, game 1 Black / game 2 White vs ASBEL27 2079 with the video's ...c5 ...Qb6 ...Nc6 ...d6 ...e5, live Brilliant grading (MirrorFish review, unchanged), !! disc traced from maxres1 (research/modes/3eP9gACPu-E.json); inferred: game 1 opponent + London order, Stockfish bots, live grading |
 | Qkj02_53ZBk | Chinese Chess vs Regular Chess... on Chess.com? | 2026-11-29 | 2026-11-29 | BUILT from Chess.com's Sovereigns rules (Variants Wiki FEN4 + variants.world header) + full transcript + 4 stills: setup, 5 piece types, Wazir drop on ranks 5-8, 7 lives, stalemate loss, rank-7 =BNR promotion, 5+10 delay all sourced (research/modes/Qkj02_53ZBk.json); inferred: bot (built-in search), draw rules, drop-check allowed |
 | b2QHgQAQTp0 | Chess, But SCP-4000 Steals Your Identity | 2026-11-28 | 2026-11-28 | BUILT from the creator's own page iwantcheckmate.com/challenges/scp-4000 (rules, rabbit art, timings) + full transcript + 4 stills (no gameplay frames): every rule matches 0:01-12:58; nothing inferred except toasts/status line/sounds |
 | agJbUnr6PCQ | Chess, But SCP-956 Is After the Children | 2026-11-27 | 2026-11-27 | BUILT from the full transcript + 4 stills (no gameplay frames): rules match 0:01-9:37; inferred: spawn squares (hidden, never next to a pawn), cascade order, bat/knock staging |
@@ -547,3 +548,24 @@ variants.world/posts/2057 (public header). Video times from research/ref/Qkj02_5
 | Draws | 100-ply no-capture rule, no repetition rule | GUESS (not stated) |
 | Drop giving check | allowed | GUESS (not stated) |
 | Promotion picker order | N, R, B | GUESS |
+
+
+## 3eP9gACPu-E (Brilliant Move Hunt), fact by fact (2026-12-01)
+
+Video times from research/ref/3eP9gACPu-E/transcript.md; stills research/ref/3eP9gACPu-E/. GUESS = not shown or stated.
+
+| fact | as built | source |
+|---|---|---|
+| Rules | normal chess, standard start | still maxres1; whole video |
+| Goal | play a Brilliant (!!) move; it needs a sacrifice | 0:19, 0:42, 1:49, 1:56-2:00, 3:05 |
+| Clock | 3 min, no increment | still maxres1 (3:00 / 3:00); 6:32 |
+| Board / pieces | Chess.com Green, Neo | stills maxres1, maxres2 |
+| Game 1 | you Black vs a London (bishop retracted) | 0:32, 0:40 |
+| Game 1 opponent | "Opponent", Stockfish ~2000 | GUESS (not shown; maxres1 placeholder) |
+| Game 1 London order | d4 Nf3 e3 Bd3 b3 Bb2 | GUESS (0:40 "bishop retracted", 1:49 "bishop to D3", 2:05 "Bishop C3 ... G7") |
+| Game 2 | you White (London) vs ASBEL27 2079, Venezuela flag | still maxres2; 3:22-3:31 |
+| Game 2 Black moves | ...c5 ...Qb6 ...Nc6 ...d6 ...e5 (...g6 ...Bg7) | 3:31, 3:42, 3:51, 3:57, 4:09; still maxres2 |
+| Grading | chess.com Classification V2 (MirrorFish review, Stockfish 18 depth 16), live after each move | ours (the video reviews after the game, 3:02-3:12) |
+| Celebration | !! disc pops over the board centre + burst from the square + Brilliant sting, once per game | disc: still maxres1; burst and timing GUESS |
+| Opponents' play | Stockfish at their rating after the book moves | GUESS (humans in the video) |
+| Player | iwantcheckmate's purple king avatar | stills maxres1/2 |
