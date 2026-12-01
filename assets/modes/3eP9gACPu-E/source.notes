@@ -1,0 +1,12 @@
+Brilliant Move Hunt (video 3eP9gACPu-E "Chess, But It's BIG NEWS", 2026-12-01)
+
+thumb.jpg (640x360): the video's own YouTube thumbnail, https://i.ytimg.com/vi/3eP9gACPu-E/maxresdefault.jpg, LANCZOS q88
+  (tools/bmh_art.py; the original is in research/ref/3eP9gACPu-E/).
+brilliant-big.svg: the big "!!" disc of YouTube still maxres1 (Chess.com's Brilliant icon as the video shows it over the
+  board), traced as flat shapes by tools/bmh_art.py: disc 419 px #33d4a2, bars 62 -> 54 px wide x 172 px with an 11 px
+  #1b6b50 base, dots 59 x 59 px. Checked side by side with the frame crop at 420 px.
+Move-quality badges on the board: assets/ui/move-quality/*.svg (ours, CC0, the MirrorFish set).
+Pieces: the site's default Neo set (= chess.com Neo, what the video shows). Board: chess.com Green #ebecd0 / #739552.
+Player avatar: iwantcheckmate's purple king (assets/modes/uUXev8TPVak/iwantcheckmate.png, as in the stills).
+ASBEL27 (game 2): no avatar file (his photo in still maxres2 is 76 px); initials chip + Venezuela flag as in the still.
+Sounds: bmh_*.mp3, tools/sfx/modes_v9.py set 'bmh' (CC0 sources, LICENSES.md). Unheard.
