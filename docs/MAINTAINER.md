@@ -52,6 +52,16 @@ horror-cine intro / key-capture sting, which otherwise is the shared explosion) 
 `tools/sfx/modes_v9.py` + `make_v9.py`, wired by `wire_v9.py`, gated by `v9_gate.py`; `node tools/sfx/mode_sound_table.mjs`
 prints what each event resolves to. Older modes still use the core set / family sets (js/core/sound-sets.js).
 
+## Reusable bits from recent modes
+
+- `bot.book` (js/bot/bot.js): a mode's opening line for its bot (`['c7c5', 'd8b6', ...]`), played while legal in the
+  first `bot.bookPlies` (16) plies unless the built-in search scores it > 250 cp worse; set per game in `hooks.setup`
+  (`ctx.spec.bot = Object.assign({}, ctx.spec.bot, { book })`). Used by the Brilliant Move Hunt (3eP9gACPu-E).
+- Live move grading in any standard-chess mode: load `js/modes/g2_fish.js` (`CM.util.loadScript`) and call
+  `CM.mirrorReview.review(V, stBefore, move, startState, prevMove, oppLoss)` without changing it (data/modes/3eP9gACPu-E.js).
+- One-shot `confetti` fx (js/fx/ability-fx.js): `ctx.fx({ type: 'confetti', at: sq, color, colors, count, radius })`.
+  (`burst` is game-fx.js's capture sparks; do not reuse the name.)
+
 ## NEW tag
 
 The owner's badge (2026-11-28), recreated as vectors: `assets/ui/new-tag.svg` (master, shapes only, no font) and

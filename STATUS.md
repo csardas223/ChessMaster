@@ -50,6 +50,13 @@ the board's own slide of the triggering move to land.
   200 ms; pink candidate markers, flash, smoke, vignette, toasts and v6 sounds removed; engine no longer sees the darkness.
 - Unchanged on purpose: Despair, He Knows You Are Alone, SCP-173, SCP-682, SCP-096 in the Fog.
 
+## Newest mode (2026-12-01)
+
+- **Brilliant Move Hunt** (`3eP9gACPu-E`, "Chess, But It's BIG NEWS"): FEATURED, NEW tag. Normal chess 3|0 vs Stockfish,
+  the video's two games in a picker, every move graded live with the MirrorFish review (chess.com Classification V2,
+  Stockfish 18 depth 16), a one-shot "!!" celebration on the first Brilliant. Facts and guesses:
+  `research/modes/3eP9gACPu-E.json`; QA `tools/qa_bmh.py`; sounds unheard.
+
 ## Known limitations
 
 - **The public demo is not published.** `https://csardas223.github.io/ChessMaster/` currently returns 404 until GitHub
