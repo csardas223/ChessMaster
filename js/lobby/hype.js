@@ -22,18 +22,18 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: 'Qkj02_53ZBk',   /* Sovereigns (video 2026-11-29); replaced SCP-4000 (b2QHgQAQTp0, 2026-11-28; its art stays in assets/lobby/featured-b2QHgQAQTp0*) */
+    id: '3eP9gACPu-E',   /* Brilliant Move Hunt (video 2026-12-01); replaced Sovereigns (Qkj02_53ZBk, 2026-11-29; its art stays in assets/lobby/featured-Qkj02_53ZBk*) */
     eyebrow: 'New mode',
-    title: 'Chinese Chess vs Regular Chess',   /* the video's title ("Chinese Chess vs Regular Chess... on Chess.com?") shortened for the hero, like SCP-4000's */
-    teaser: 'Chess.com\'s Sovereigns: a Xiangqi-style army with Alibabas, Dabbaba-riders, Xiangqi horses and a Wazir to drop, against chess with two kings. Seven checks and you lose.',
-    meta: 'Variant · vs boing1234 1738',
-    art: 'assets/lobby/featured-Qkj02_53ZBk.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-Qkj02_53ZBk-640.jpg',  /* 640x360 */
+    title: 'Chess, But It\'s BIG NEWS',   /* the video's title (oEmbed) */
+    teaser: '250K subscribers and a birthday, topped off with one Brilliant move: regular 3 | 0 chess against Stockfish, every move you play graded live.',
+    meta: 'Challenge · 3 | 0',
+    art: 'assets/lobby/featured-3eP9gACPu-E.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-3eP9gACPu-E-640.jpg',  /* 640x360 */
     /* montage frames after the key art (the video's own stills, YouTube maxres2/3; source.notes) */
-    frames: [['assets/lobby/featured-Qkj02_53ZBk-f1.jpg', 'assets/lobby/featured-Qkj02_53ZBk-f1-640.jpg'],
-      ['assets/lobby/featured-Qkj02_53ZBk-f2.jpg', 'assets/lobby/featured-Qkj02_53ZBk-f2-640.jpg']],
-    family: 'Variant', opponent: 'boing1234', rating: 1738,
-    date: '2026-11-29'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    frames: [['assets/lobby/featured-3eP9gACPu-E-f1.jpg', 'assets/lobby/featured-3eP9gACPu-E-f1-640.jpg'],
+      ['assets/lobby/featured-3eP9gACPu-E-f2.jpg', 'assets/lobby/featured-3eP9gACPu-E-f2-640.jpg']],
+    family: 'Challenge',   /* no 'vs' line: game 1's opponent is not shown in the video (the Mode tab picks game 1 or 2) */
+    date: '2026-12-01'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
 
   H.config = FEATURED;

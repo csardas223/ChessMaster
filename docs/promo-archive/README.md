@@ -88,3 +88,4 @@ When you replace or delete a promo image (docs/media, assets/og, assets/lobby, R
 | 2026-11-26 | 65ea64cf | `assets/modes/BYg7rV53WrM/thumb.jpg` (iwantcheckmate.com challenge card; lobby now uses the video's YouTube thumbnail) |
 | 2026-11-26 | 65ea64cf | `assets/modes/vPEVQgvjoL4/thumb.jpg` (iwantcheckmate.com challenge card; lobby now uses the video's YouTube thumbnail) |
 | 2026-11-29 | (cm_sov, archived from 3b09e8ae) | `assets/og/new/b2QHgQAQTp0-new-57cf9740.jpg` (SCP-4000's NEW-tagged link preview; untagged when Sovereigns became FEATURED; file in 2026-11-29_3b09e8ae/) |
+| 2026-12-01 | (cm_bmh, archived from 2986a802) | `assets/og/new/Qkj02_53ZBk-new-cc7327b4.jpg` (Sovereigns' NEW-tagged link preview; untagged when the Brilliant Move Hunt became FEATURED; file in 2026-12-01_2986a802/) |
