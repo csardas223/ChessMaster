@@ -272,6 +272,37 @@
     { duration: dur, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' }).then(function () { t.remove(); });
   };
 
+  /* confetti: { at, color (ring + square flash), colors (paper flecks), count, radius (squares), duration_ms } - one
+     celebration pulse from a square (the Brilliant Move Hunt's "!!" moment, 3eP9gACPu-E): the square flashes once
+     beneath the piece, one ring opens out to `radius` squares and fades, and `count` flat paper flecks are thrown out
+     once and drop as they fade. One-shot, nothing stays on the board. Reduced motion: the square flash only. */
+  P.fx_confetti = function (e, info) {
+    var at = this._resolve(e.at || 'to', info); if (typeof at !== 'number') return;
+    var self = this, dur = e.duration_ms || 1100, col = e.color || '#26c2a3', red = this.reduced();
+    var flash = this._tile(this._underLayer(), at, 'fx-abl-pulse', { background: col, opacity: 0 });
+    var jobs = [flash ? anim(flash, [{ opacity: 0 }, { opacity: 0.85, offset: 0.25 }, { opacity: 0 }], { duration: red ? 600 : dur * 0.8, easing: 'ease-out', fill: 'both' }).then(function () { flash.remove(); }) : null];
+    if (red) return Promise.all(jobs);
+    var host = this._tile(this.layer, at, 'fx-abl-confetti', { overflow: 'visible', zIndex: 4, pointerEvents: 'none' }); if (!host) return Promise.all(jobs);
+    var R = e.radius || 2.6, ring = document.createElement('div');
+    Object.assign(ring.style, { position: 'absolute', left: '50%', top: '50%', width: '100%', height: '100%', borderRadius: '50%', border: '4px solid ' + col, boxSizing: 'border-box', transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 });
+    host.appendChild(ring);
+    jobs.push(anim(ring, [{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { opacity: 1, offset: 0.12 }, { transform: 'translate(-50%,-50%) scale(' + (R * 2) + ')', opacity: 0 }],
+      { duration: dur * 0.75, easing: 'cubic-bezier(.15,.7,.35,1)', fill: 'both' }));
+    var cs = e.colors || [col, '#ffffff', '#8b3fd0'], n = e.count || 18;
+    for (var k = 0; k < n; k++) {
+      var a = (k / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.5, dist = (0.9 + Math.random() * 0.9) * R * 100, w = 9 + Math.random() * 7;
+      var f = document.createElement('i');
+      Object.assign(f.style, { position: 'absolute', left: '50%', top: '50%', width: w + '%', height: (w * 0.55) + '%', background: cs[k % cs.length], borderRadius: '2px', opacity: 0 });
+      host.appendChild(f);
+      var dx = Math.cos(a) * dist, dy = Math.sin(a) * dist, spin = (Math.random() - 0.5) * 720;
+      jobs.push(anim(f, [{ transform: 'translate(-50%,-50%) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(calc(-50% + ' + (dx * 0.8).toFixed(1) + '%),calc(-50% + ' + (dy * 0.8 - 40).toFixed(1) + '%)) rotate(' + (spin * 0.6).toFixed(0) + 'deg)', opacity: 1, offset: 0.55 },
+        { transform: 'translate(calc(-50% + ' + dx.toFixed(1) + '%),calc(-50% + ' + (dy + 60).toFixed(1) + '%)) rotate(' + spin.toFixed(0) + 'deg)', opacity: 0 }],
+      { duration: dur * (0.8 + Math.random() * 0.35), delay: Math.random() * 60, easing: 'cubic-bezier(.2,.75,.45,1)', fill: 'both' }));
+    }
+    return Promise.all(jobs).then(function () { host.remove(); void self; });
+  };
+
   /* a new game / rematch clears the under-the-pieces layer too */
   var baseReset = P.reset;
   P.reset = function () { baseReset.apply(this, arguments); this._ablEpoch = (this._ablEpoch || 0) + 1; var u = document.getElementById('board-abl'); if (u) u.innerHTML = ''; };

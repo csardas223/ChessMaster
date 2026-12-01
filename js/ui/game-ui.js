@@ -227,6 +227,8 @@
     pl: ['h', '#fff', '#dc143c'], id: ['h', '#ce1126', '#fff'], lt: ['h', '#fdb913', '#006a44', '#c1272d'], bg: ['h', '#fff', '#00966e', '#d62612']
   };
   var FLAG_KEYS = Object.keys(FLAGS);
+  /* flags given by p.flag only (not in the stable pick above, so existing personas keep theirs): Venezuela for ASBEL27 (3eP9gACPu-E, still maxres2) */
+  FLAGS.ve = ['h', '#ffcc00', '#00247d', '#cf142b'];
   function flagSvg(cc) {
     var f = FLAGS[cc]; if (!f) return '';
     var n = f.length - 1, r = '';

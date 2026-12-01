@@ -113,6 +113,22 @@
     }, function () { return null; });
   }
 
+  /* bmh (3eP9gACPu-E): cfg.book = ['c7c5', 'd8b6', ...] the opening the video's opponent played. During the first
+     cfg.bookPlies plies (default 16) the bot plays the first move of the list that is legal here, unless the built-in
+     search (depth 2) scores it more than 250 cp below its best move (a pawn offer like the video's ...c5 or ...Qb6 is fine, a hung piece is not). Else the engine. */
+  function bookMove(V, st, moves, cfg) {
+    if (!cfg.book || !cfg.book.length || st.ply >= (cfg.bookPlies || 16) || !V.fromUCI) return null;
+    var cand = null;
+    for (var i = 0; i < cfg.book.length && !cand; i++) cand = V.fromUCI(moves, cfg.book[i]) || null;
+    if (!cand) return null;
+    try {
+      var L = new CM.Search(V, {}).rank(st, { moves: moves, maxDepth: 2, timeMs: 120, noise: 0 });
+      var mine = L.filter(function (x) { return x.m === cand; })[0];
+      if (L.length && mine && L[0].v - mine.v > 250) return null;
+    } catch (e) { return null; }
+    return cand;
+  }
+
   /* choose(V, st, moves, botCfg) -> Promise<move> */
   function choose(V, st, moves, cfg, hooks, ctx) {
     cfg = cfg || {};
@@ -122,6 +138,8 @@
     /* a king left en prise (random-move modes, check-free colours) is always taken */
     var kc = moves.filter(function (m) { return m.cap && V.def(m.cap.t).royal && V.isEnemy(m.c, m.cap.c); });
     if (kc.length && cfg.style !== 'worst' && !(hooks && hooks.botPick)) return Promise.resolve(kc[0]);
+    var bk = bookMove(V, st, moves, cfg);
+    if (bk) { CM.bot.last = { engine: 'book' }; return Promise.resolve(bk); }
     var viaSearch = function () {
       var S = new CM.Search(V, {}), L = S.rank(st, { moves: moves, maxDepth: cfg.depth || 4, timeMs: cfg.time_ms || 650 });
       if (hooks && hooks.botPick) { var m = hooks.botPick(ctx, L); if (m) return m.m || m; }
@@ -186,5 +204,5 @@
     return Math.round(Math.max(lo, Math.min(hi, t)));
   }
 
-  CM.bot = { PACE: PACE, thinkMs: thinkMs, posesAsHuman: posesAsHuman, choose: choose, engineFor: engineFor, eloOf: eloOf, last: null, STYLES: STYLES, stockfishCompatible: stockfishCompatible, eloStrength: eloStrength, pickByStrength: pickByStrength };
+  CM.bot = { bookMove: bookMove, PACE: PACE, thinkMs: thinkMs, posesAsHuman: posesAsHuman, choose: choose, engineFor: engineFor, eloOf: eloOf, last: null, STYLES: STYLES, stockfishCompatible: stockfishCompatible, eloStrength: eloStrength, pickByStrength: pickByStrength };
 })();
