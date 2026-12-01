@@ -46,6 +46,7 @@ TONE = {
     'sl': lambda x: shelf(shelf(peq(x, 250, 6.0, 0.8), 3000, -4.0, 'high'), 60, -6.0, 'low'),                      # muffled, close
     'dk': lambda x: shelf(peq(shelf(x, 70, 8.0, 'low'), 350, -6.0, 0.8), 700, -10.0, 'high'),                      # sub, black
     'wd': lambda x: shelf(shelf(peq(x, 1000, 5.0, 0.7), 120, -3.0, 'low'), 8000, -3.0, 'high'),                    # floorboards
+    'bmh': lambda x: shelf(shelf(peq(peq(x, 3400, 6.5, 0.8), 450, -3.0, 0.8), 220, -8.0, 'low'), 9500, 4.0, 'high'),   # paper, bright, airy
 }
 
 
@@ -745,6 +746,124 @@ def wd_cine_hit():
     return master(lead(hall(x, 0.22, 1.6, 4000, 0.02, 150, 1015)), HIT_LUFS, 's', max_len=1.4)
 
 
+# ======================================================================= Brilliant Move Hunt (3eP9gACPu-E): "Chess, But
+# It's BIG NEWS" - an announcement on a birthday. A bright press room: crisp paper (a newspaper snapped open, cards set
+# down), camera shutter clicks, a burst of paper confetti; the big moments are a bowed major swell with violins on top
+# (swelled, never struck) over a timpani. Board cues stay Chess.com-crisp.
+def bmh_tap(src='k_card_place_1', s=0, paper='k_book_place_1', ps=2, low='sine', f0=170, f1=86, seed=0, airy=-20):
+    tr = smix((0, transient(src, s, 300, 13000, 6, -8, 0.07)), (0.002, transient(paper, ps, 250, 12000, 5, -6, 0.08), -5),
+              (0, click(0.003, 4500, 15000, 1100 + seed), -16))
+    x = smix((0, widen(tr, 0.35)), (0.001, body(low, f0, f1, 0.13, 0.03), -11), (0.004, air(0.1, 9500, 4000, 0.03, 2500, 1100 + seed), airy))
+    return room(x, 0.08, 0.32, 1100 + seed)
+
+
+def bmh_move_self():
+    return cue(bmh_tap('k_card_place_1', 0, 'k_book_place_1', 2, 'sine', 170, 86, 1), UI_LUFS, 0.3)
+
+
+def bmh_move_opponent():
+    return cue(bmh_tap('k_book_place_1', -2, 'k_card_place_1', -3, 'felt', 140, 72, 2, -24), UI_LUFS - 0.5, 0.3)
+
+
+def bmh_capture():
+    """a page slapped shut on the taken piece, a paper flick off to the side."""
+    tr = smix((0, transient('k_book_close', -1, 280, 12000, 7, -6, 0.12)), (0, transient('k_punch_medium_0', 1, 150, 8000, 6, -6, 0.1), -8))
+    flick = pan(hp(lp(cut(S('k_card_shove_2'), 0.12, 0.05), 8000), 1200), -0.5)
+    x = smix((0, widen(tr, 0.4)), (0.001, body('skin', 150, 74, 0.2, 0.04), -6), (0.1, flick, -3),
+             (0.1, transient('k_card_place_1', 5, 900, 15000, 6, -10, 0.05), -6), (0, click(0.004, 3500, 15000, 1103), -14))
+    return cue(room(x, 0.1, 0.4, 1103), UI_LUFS + 0.5, 0.38)
+
+
+def bmh_move_check():
+    """breaking news: two quick shutter clicks and a newspaper snapped open over a low frame-drum hit."""
+    shut = smix((0, transient('k_metal_click', 3, 900, 15000, 6, -10, 0.04)), (0.075, transient('k_metal_click', 1, 900, 15000, 6, -10, 0.04), -2))
+    snap = HP(cut(S('k_book_flip_1'), 0.18, 0.06), 600)
+    x = smix((0, widen(shut, 0.5), -3), (0.11, widen(snap, 0.6), -4), (0.11, transient('k_card_place_1', -4, 250, 11000, 7, -6, 0.08), -2),
+             (0.112, body('skin', 120, 62, 0.22, 0.05), -5))
+    return cue(room(x, 0.1, 0.42, 1104), UI_LUFS + 0.5, 0.42)
+
+
+def bmh_castle():
+    return cue(castle_of(bmh_tap('k_card_place_1', 0, 'k_book_place_1', 2, 'sine', 165, 84, 5), bmh_tap('k_book_place_1', 1, 'k_card_place_1', 2, 'skin', 150, 76, 6), 'k_card_slide_2', -15), UI_LUFS, 0.4)
+
+
+def bmh_promote():
+    """set down, then a quick bowed rise to a violin third (swelled in)."""
+    hit_ = bmh_tap('k_card_place_1', 2, 'k_book_place_1', 3, 'skin', 180, 92, 7, -18)
+    shut = transient('k_metal_click', 4, 900, 15000, 6, -10, 0.04)
+    rise = contour(pad([67, 72, 76], 0.5, attack=0.12, lpf=5200, width=0.8, gains=[-2, 0, -3], section=['viola', 'violin', 'violin']), [(0, -26), (0.3, 0), (0.5, -30)])
+    return cue(plate(smix((0, hit_), (0.12, pan(shut, 0.4), -8), (0.06, rise, -2)), 0.08, 0.6, 7500, 0.01, 300, 1107), UI_LUFS + 0.5, 0.6)
+
+
+def bmh_confetti(d=0.9, seed=0):
+    """a burst of paper confetti: card fan + cloth + paper flips, sprayed wide and falling off."""
+    a = HP(cut(S('k_card_fan_1'), d, 0.25), 900)
+    b = HP(cut(S('k_cloth_3'), d * 0.8, 0.2), 1500)
+    c = HP(cut(pitch(S('k_book_flip_2'), 3), d * 0.6, 0.15), 1200)
+    x = smix((0, pan(widen(a, 0.9), -0.3)), (0.03, pan(widen(b, 0.9), 0.35), -3), (0.06, widen(c, 1.0), -5))
+    return contour(x, [(0, 0), (d * 0.4, -4), (d, -30)])
+
+
+def bmh_start():
+    """the announcement: a newspaper is snapped open, three press-camera shutters fire around the room, a soft timpani
+    roll swells and a bowed G major chord (violins on top) blooms in a bright hall. ~2.5 s."""
+    snap = HP(cut(S('k_book_flip_3'), 0.3, 0.08), 500)
+    shots = smix(*[(t, pan(transient('k_metal_click', s_, 900, 15000, 6, -10, 0.05), p), g) for t, s_, p, g in
+                   ((0.32, 3, -0.6, 0), (0.47, 1, 0.55, -2), (0.66, 4, -0.1, -3))])
+    roll = contour(LP(clip('vs_timp_roll_lo', 1.4, 2), 1800), [(0, -40), (0.5, -14), (0.95, -4), (1.1, -40)])
+    chord = pad([43, 50, 55, 59, 62, 67, 71, 74], 1.7, attack=0.3, lpf=5200, close=3600, width=1.1, gains=[0, -1, -2, -3, -3, -4, -5, -7],
+                section=['cello', 'cello', 'cello', 'cello', 'cello', 'viola', 'violin', 'violin'])
+    chord = contour(chord, [(0, -22), (0.35, -3), (0.8, 0), (1.3, -2), (1.7, -14)])
+    x = smix((0, widen(snap, 0.6), -4), (0, transient('k_card_place_1', -3, 250, 11000, 7, -5, 0.08), -6), (0.3, shots, -6), (0.4, roll, -5),
+             (1.05, chord, -3), (1.05, drumhit('vs_timpani_lo', 2, 1.3, 700, 4, -3), -5), (1.08, bmh_confetti(0.8, 1), -16))
+    x = hall(x, 0.22, 2.0, 6500, 0.02, 200, 1111)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.7)
+
+
+def bmh_brilliant():
+    """the !! moment: a reversed air swell pulls in, a big soft hit (timpani + low skin + a paper slap), the confetti
+    bursts wide, and a bowed D major chord with violins swells over it. ~2.3 s; once per game."""
+    pull = contour(HP(swell_rev('fs446010_backwoosh', 2, 0.32), 900), [(0, -30), (0.28, 0), (0.32, -40)])
+    hit_ = smix((0, transient('k_book_close', -3, 200, 12000, 7, -4, 0.12)), (0, drumhit('vs_timpani_lo', 4, 1.0, 900, 4, -2), -2),
+                (0, thump(110, 58, 0.25, 0.08), -6), (0, click(0.005, 3000, 15000, 1120), -12))
+    chord = pad([50, 57, 62, 66, 69, 74, 78], 1.8, attack=0.12, lpf=6200, close=4200, width=1.2, gains=[-1, -2, -2, -3, -3, 0, -3],
+                section=['cello', 'cello', 'cello', 'viola', 'viola', 'violin', 'violin'])
+    chord = contour(chord, [(0, -14), (0.12, 0), (1.0, -2), (1.8, -16)])
+    x = smix((0, widen(pull, 0.8), -6), (0.32, widen(hit_, 0.4)), (0.34, bmh_confetti(1.0, 2), -7), (0.36, chord, -3))
+    x = hall(x, 0.24, 2.2, 7000, 0.02, 200, 1121)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.6)
+
+
+def bmh_victory():
+    """the win: a cheer of camera shutters around the room, the paper confetti falls, and a bowed G major chord with
+    violins swells late and wide (no struck tones)."""
+    shots = smix(*[(t, pan(transient('k_metal_click', s_, 900, 15000, 6, -10, 0.05), p), g) for t, s_, p, g in
+                   ((0.0, 4, -0.5, 0), (0.09, 2, 0.6, -1), (0.2, 5, -0.15, -2), (0.33, 3, 0.35, -4))])
+    chord = pad([43, 50, 55, 59, 62, 67, 71, 74], 1.9, attack=0.6, lpf=5600, close=3800, width=1.2, gains=[0, -1, -2, -3, -4, -4, -5, -7],
+                section=['cello', 'cello', 'cello', 'cello', 'cello', 'viola', 'violin', 'violin'])
+    chord = contour(chord, [(0, -34), (1.25, 0), (1.6, -3), (1.9, -18)])
+    x = smix((0, widen(shots, 0.5), -1), (0.36, bmh_tap('k_book_close', -2, 'k_card_place_1', 0, 'timp', 130, 66, 8), -2),
+             (0.4, bmh_confetti(1.3, 3), -8), (0.42, chord, -2))
+    x = hall(x, 0.24, 2.2, 6500, 0.02, 200, 1112)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def bmh_defeat():
+    fold = LP(cut(S('k_book_close'), 0.4, 0.1), 2200)
+    return result([38, 45, 50, 53], 0.7, 2.3, 1500, 450, 'cello', [0, -2, -3, -5], fold,
+                  LP(HP(cut(pitch(S('k_book_flip_2'), -4), 0.6, 0.3), 400), 2500), -14, lufs=ST_LUFS - 1, glide_=-2.0, seed=1113)
+
+
+def bmh_draw():
+    two = smix((0, pan(bmh_tap('k_card_place_1', -3, 'k_book_place_1', -1, 'skin', 130, 66, 10), -0.45)),
+               (0.45, pan(bmh_tap('k_card_place_1', -3, 'k_book_place_1', -1, 'skin', 130, 66, 11), 0.45)))
+    return result([55, 62, 67], 1.0, 2.0, 3800, 2600, ['cello', 'cello', 'violin'], [0, -2, -5], two,
+                  lufs=ST_LUFS - 1, att=0.5, pad_db=-12, hall_=(0.12, 1.0, 5000), seed=1114)
+
+
 # ======================================================================= table
 SETS = {
     # id: (asset dir, prefix, {event: recipe or existing file})
@@ -779,11 +898,15 @@ SETS = {
         'move-self': wd_move_self, 'move-opponent': wd_move_opponent, 'capture': wd_capture, 'move-check': wd_move_check,
         'castle': wd_castle, 'promote': wd_promote, 'victory': wd_victory, 'defeat': wd_defeat, 'draw': wd_draw,
         'cine-hit': wd_cine_hit}),
+    '3eP9gACPu-E': ('3eP9gACPu-E', 'bmh', {
+        'game-start': bmh_start, 'move-self': bmh_move_self, 'move-opponent': bmh_move_opponent, 'capture': bmh_capture,
+        'move-check': bmh_move_check, 'castle': bmh_castle, 'promote': bmh_promote, 'victory': bmh_victory,
+        'defeat': bmh_defeat, 'draw': bmh_draw, 'brilliant': bmh_brilliant}),
 }
 
 SHORT = {'game-start': 'start', 'move-self': 'move', 'move-opponent': 'move_opp', 'capture': 'capture', 'move-check': 'check',
          'castle': 'castle', 'promote': 'promote', 'victory': 'victory', 'defeat': 'defeat', 'draw': 'draw',
-         'cine-hit': 'cinehit', 'jumpscare': 'scare'}
+         'cine-hit': 'cinehit', 'jumpscare': 'scare', 'brilliant': 'brilliant'}
 RECIPES, OUT, WIRE = {}, {}, {}
 for _id, (_dir, _pre, _ev) in SETS.items():
     WIRE[_id] = {}

@@ -191,6 +191,15 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 | assets/modes/Qkj02_53ZBk/royal-badge.svg | Drawn for this project (ours, CC0 1.0): a fleur-de-lis disc matched by eye to the royal marker in the video's stills; not copied from Chess.com. |
 | assets/modes/Qkj02_53ZBk/thumb.jpg, assets/lobby/featured-Qkj02_53ZBk*.jpg, assets/og/new/Qkj02_53ZBk-new-*.jpg | The video's own YouTube thumbnail and stills (i.ytimg.com/vi/Qkj02_53ZBk/maxresdefault.jpg, maxres2.jpg, maxres3.jpg), (c) iwantcheckmate, fan use like every other mode thumbnail; the og image carries the owner's NEW tag. |
 
+## Brilliant Move Hunt (3eP9gACPu-E, "Chess, But It's BIG NEWS", 2026-12-01)
+
+| File | Source / licence |
+|---|---|
+| assets/modes/3eP9gACPu-E/brilliant-big.svg | Traced as flat shapes (tools/bmh_art.py) from the video's YouTube still maxres1 (i.ytimg.com/vi/3eP9gACPu-E/maxres1.jpg), where the big "!!" disc pops over the board: that disc is Chess.com's Brilliant move icon, (c) Chess.com, shown in the video; fan use (owner allows Chess.com art the videos show, 2026-11-26). Not redrawn: sizes and colours measured from the frame. |
+| assets/modes/3eP9gACPu-E/thumb.jpg, assets/lobby/featured-3eP9gACPu-E*.jpg | The video's own YouTube thumbnail and stills (i.ytimg.com/vi/3eP9gACPu-E/maxresdefault.jpg, maxres2.jpg, maxres3.jpg; copies in research/ref/3eP9gACPu-E/), (c) iwantcheckmate (maxres3 shows a community illustration signed by its artist), fan use like every other mode thumbnail. |
+| assets/modes/3eP9gACPu-E/bmh_*.mp3 | Made for this project by tools/sfx/modes_v9.py (set 'bmh') + make_v9.py from the CC0 1.0 clips already in tools/sfx/sources/ (Kenney: card place / shove / slide / fan, book place / close / flips, cloth, metal click, punch; VSCO 2 CE: cello / viola / violin sustains, timpani hit + roll; Freesound fs446010 back-whoosh; tools/sfx/sources.md) plus noise / sine layers; no new sources, no Sonniss, no Lichess, no audio from the video. Released CC0 1.0. Nobody has listened to them yet. |
+| js/fx/ability-fx.js `confetti` | Code-drawn ring + paper flecks (ours). |
+
 ## NEW tag (owner design, 2026-11-28)
 
 | File | Source / licence |
