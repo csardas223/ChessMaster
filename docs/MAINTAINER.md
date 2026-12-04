@@ -94,3 +94,4 @@ are added only after the owner approves the creator list.
 
 Ask at most one short question per daily report, only for decisions that are the owner's (taste, scope, new creators,
 anything destructive). Open ones are listed in HANDOFF.md "Questions still open with the owner".
+- 2026-12-04: Camel Chess shipped (Short); no heavy suite rotated; npm test 40/40, lint 0 errors, sweep, validate-modes 0 errors, qa_ui 43/43, qa_motion ok, qa_camel 390+360 pass locally; live verified by file hashes (the sandbox browser could not reach the live site; qa_camel --base is there for it).

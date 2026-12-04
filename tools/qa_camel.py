@@ -6,7 +6,7 @@ import os, json, time, threading, http.server, socketserver, functools, argparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODE = 'lbGTc1ZP9kI'
 ap = argparse.ArgumentParser(); ap.add_argument('--out', default='/tmp/qa_' + MODE); ap.add_argument('--rounds', type=int, default=6)
-ap.add_argument('--sizes', default='390x844,360x780'); ap.add_argument('--port', type=int, default=8870)
+ap.add_argument('--sizes', default='390x844,360x780'); ap.add_argument('--port', type=int, default=8870); ap.add_argument('--base', default='')   # --base https://csardas223.github.io/ChessMaster/ tests the live site
 args = ap.parse_args(); os.makedirs(args.out, exist_ok=True)
 NOISE = re.compile(r'407|ERR_TUNNEL|ERR_FAILED|net::|unpkg|jsdelivr|Failed to load resource|youtube|ytimg', re.I)
 TAPSTART = "() => { const t = document.querySelector('.tapstart'); if (t) { t.click(); return 'tap'; } if (!(CM.loader && CM.loader.isVisible && CM.loader.isVisible()) && !(CM.gameUI && CM.gameUI.waitingStart)) return 'none'; return false; }"
@@ -20,7 +20,8 @@ def serve():
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(('127.0.0.1', args.port), functools.partial(Q, directory=ROOT)) as s: s.serve_forever()
 threading.Thread(target=serve, daemon=True).start(); time.sleep(0.4)
-base = f'http://127.0.0.1:{args.port}/index.html'
+base = (args.base.rstrip('/') + '/index.html') if args.base else f'http://127.0.0.1:{args.port}/index.html'
+HOST = re.escape(args.base.split('/')[2]) if args.base else r'127\.0\.0\.1'
 fails, log = [], []
 
 CAM0 = {}
@@ -42,11 +43,11 @@ with sync_playwright() as p:
     for size in args.sizes.split(','):
         w, h = map(int, size.split('x'))
         ctx = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2.6, has_touch=True, is_mobile=True)
-        ctx.route(re.compile(r'https?://(?!127\.0\.0\.1).*'), lambda r: r.abort())
+        ctx.route(re.compile(r'https?://(?!' + HOST + r').*'), lambda r: r.abort())
         pg = ctx.new_page(); errs = []
         pg.on('console', lambda m: m.type == 'error' and not NOISE.search(m.text) and errs.append(m.text[:200]))
         pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:200]))
-        pg.goto(base + '#/play/' + MODE, timeout=20000)
+        pg.goto(base + '#/play/' + MODE, timeout=60000, wait_until='domcontentloaded')
         pg.wait_for_function('window.CM && CM.gameUI && CM.gameUI.controller && CM.gameUI.controller.state', timeout=30000)
         try: pg.wait_for_function(TAPSTART, timeout=30000)
         except Exception: pass
