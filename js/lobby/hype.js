@@ -22,18 +22,16 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: '3eP9gACPu-E',   /* Brilliant Move Hunt (video 2026-12-01); replaced Sovereigns (Qkj02_53ZBk, 2026-11-29; its art stays in assets/lobby/featured-Qkj02_53ZBk*) */
+    id: 'lbGTc1ZP9kI',   /* Camel Chess (Short 2026-12-04); replaced Brilliant Move Hunt (3eP9gACPu-E, 2026-12-01; its art stays in assets/lobby/featured-3eP9gACPu-E*) */
     eyebrow: 'New mode',
-    title: 'Chess, But It\'s BIG NEWS',   /* the video's title (oEmbed) */
-    teaser: '250K subscribers and a birthday, topped off with one Brilliant move: regular 3 | 0 chess against Stockfish, every move you play graded live.',
-    meta: 'Challenge · 3 | 0',
-    art: 'assets/lobby/featured-3eP9gACPu-E.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-3eP9gACPu-E-640.jpg',  /* 640x360 */
-    /* montage frames after the key art (the video's own stills, YouTube maxres2/3; source.notes) */
-    frames: [['assets/lobby/featured-3eP9gACPu-E-f1.jpg', 'assets/lobby/featured-3eP9gACPu-E-f1-640.jpg'],
-      ['assets/lobby/featured-3eP9gACPu-E-f2.jpg', 'assets/lobby/featured-3eP9gACPu-E-f2-640.jpg']],
-    family: 'Challenge',   /* no 'vs' line: game 1's opponent is not shown in the video (the Mode tab picks game 1 or 2) */
-    date: '2026-12-01'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    title: 'How Much is a Camel Worth?',   /* the video's title (RSS) */
+    teaser: 'A knight with a longer leap: the camel lands on one square colour only and cramps in crowds, but open boards free it. Every knight is a camel here.',
+    meta: 'Explainer · Short',
+    art: 'assets/lobby/featured-lbGTc1ZP9kI.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-lbGTc1ZP9kI-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-lbGTc1ZP9kI-f1.jpg', 'assets/lobby/featured-lbGTc1ZP9kI-f1-640.jpg']],
+    family: 'Explainer',
+    date: '2026-12-04'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
 
   H.config = FEATURED;

@@ -47,6 +47,7 @@ TONE = {
     'dk': lambda x: shelf(peq(shelf(x, 70, 8.0, 'low'), 350, -6.0, 0.8), 700, -10.0, 'high'),                      # sub, black
     'wd': lambda x: shelf(shelf(peq(x, 1000, 5.0, 0.7), 120, -3.0, 'low'), 8000, -3.0, 'high'),                    # floorboards
     'bmh': lambda x: shelf(shelf(peq(peq(x, 3400, 6.5, 0.8), 450, -3.0, 0.8), 220, -8.0, 'low'), 9500, 4.0, 'high'),   # paper, bright, airy
+    'cml': lambda x: shelf(shelf(peq(peq(x, 150, 8.0, 0.8), 1400, -6.0, 0.9), 3800, -11.0, 'high'), 60, -2.0, 'low'),     # dry, sandy, warm hide
 }
 
 
@@ -864,6 +865,103 @@ def bmh_draw():
                   lufs=ST_LUFS - 1, att=0.5, pad_db=-12, hall_=(0.12, 1.0, 5000), seed=1114)
 
 
+# ======================================================================= How Much is a Camel Worth? (lbGTc1ZP9kI): a
+# 23-second Short about the camel's value. Desert caravan: dry leather and hide, a muted frame drum, sand and cloth
+# on a gust of wind, an open cello fifth (bowed, never struck) for the big moments. No bells, no synth.
+def cml_tap(src='k_leather_drop', s=0, wood='k_wood_light_2', ws=-2, low='skin', f0=120, f1=62, seed=0, airy=-24):
+    tr = smix((0, transient(src, s, 200, 9000, 6, -8, 0.09)), (0.002, transient(wood, ws, 220, 8000, 5, -7, 0.08), -6),
+              (0, click(0.003, 2500, 9000, 1300 + seed), -17))
+    x = smix((0, widen(tr, 0.3)), (0.001, body(low, f0, f1, 0.16, 0.035), -9), (0.004, air(0.1, 5000, 2500, 0.03, 1800, 1300 + seed), airy))
+    return room(x, 0.07, 0.3, 1300 + seed)
+
+
+def cml_move_self():
+    return cue(cml_tap('v_framedrum_muted', -1, 'k_soft_heavy_0', 3, 'skin', 98, 52, 1), UI_LUFS, 0.3)
+
+
+def cml_move_opponent():
+    rustle = HP(cut(S('k_cloth_2'), 0.16, 0.08), 700)
+    return cue(smix((0, cml_tap('v_handdrum', 2, 'k_leather_drop', 3, 'felt', 130, 70, 2, -22)), (0.05, rustle, -1)), UI_LUFS - 0.5, 0.34)
+
+
+def cml_capture():
+    """a hoof-heavy thump on the taken piece, a little sand and cloth scattered off to one side."""
+    tr = smix((0, transient('k_leather_drop', -3, 180, 8500, 7, -6, 0.13)), (0, transient('k_punch_medium_0', -1, 140, 7000, 6, -6, 0.1), -7),
+              (0.001, transient('k_wood_heavy_1', 0, 200, 8000, 6, -8, 0.1), -5))
+    sand = pan(BP(cut(S('fs569746_gravel'), 0.3, 0.12), 1200, 6500), 0.5)
+    drag = pan(HP(LP(cut(S('k_cloth_4'), 0.2, 0.08), 5000), 500), -0.45)
+    x = smix((0, widen(tr, 0.35)), (0.001, body('skin', 115, 56, 0.24, 0.05), -4), (0.04, sand, 3), (0.08, drag, -3),
+             (0, click(0.004, 2500, 9000, 1303), -14))
+    return cue(room(x, 0.09, 0.4, 1303), UI_LUFS + 0.5, 0.4)
+
+
+def cml_move_check():
+    """the caravan horn-less warning: two close frame-drum beats over a short dry gust."""
+    beat1 = smix((0, transient('v_handdrum', -4, 300, 6000, 5, -4, 0.1)), (0, thump(110, 70, 0.12, 0.04), -14))
+    beat2 = smix((0, transient('v_handdrum', 0, 300, 6000, 5, -4, 0.1)), (0, thump(125, 76, 0.12, 0.04), -14))
+    gust = contour(BP(cut(S('fs146932_wind', onset=False), 0.3, 0.1), 600, 4500), [(0, -34), (0.12, -2), (0.3, -40)])
+    x = smix((0, widen(beat1, 0.4)), (0.12, widen(beat2, 0.5), 1), (0.26, widen(beat2, 0.5), -3), (0.05, gust, 4), (0.1, HP(cut(S('k_cloth_3'), 0.3, 0.1), 1500), -6))
+    return cue(room(x, 0.09, 0.4, 1304), UI_LUFS + 0.5, 0.6)
+
+
+def cml_castle():
+    return cue(castle_of(cml_tap('v_framedrum_muted', 1, 'k_soft_heavy_0', 2, 'skin', 92, 50, 5), cml_tap('v_handdrum', -2, 'k_leather_drop', -1, 'skin', 84, 46, 6), 'k_cloth_2', -14), UI_LUFS, 0.4)
+
+
+def cml_promote():
+    """set down, then a short bowed rise on an open fifth (cellos, a viola on top), swelled in."""
+    hit_ = cml_tap('k_leather_drop', 2, 'k_wood_light_1', 0, 'skin', 135, 70, 7, -22)
+    rise = contour(pad([55, 62, 67], 0.5, attack=0.14, lpf=3800, width=0.7, gains=[-1, 0, -3], section=['cello', 'cello', 'viola']), [(0, -26), (0.3, 0), (0.5, -30)])
+    return cue(plate(smix((0, hit_), (0.07, rise, -2)), 0.07, 0.55, 6500, 0.01, 300, 1307), UI_LUFS + 0.5, 0.6)
+
+
+def cml_wind(d, seed_off=0, lo=300, hi=3500):
+    return BP(cut(S('fs146932_wind', onset=False), d, d * 0.3), lo, hi)
+
+
+def cml_start():
+    """the caravan sets out: wind over sand, a muted frame drum walking two slow beats, a low open-fifth cello drone
+    swells in a dry hall, cloth and leather settle. ~2.5 s."""
+    wind = contour(cml_wind(2.1), [(0, -40), (0.5, -10), (1.3, -8), (2.1, -40)])
+    walk = smix(*[(t, pan(smix((0, transient('v_framedrum_muted', s_, 120, 3500, 5, -4, 0.12)), (0, thump(f0, f0 * 0.55, 0.2, 0.06), -5)), p), g)
+                  for t, s_, f0, p, g in ((0.35, -3, 92, -0.3, 0), (0.85, -1, 104, 0.3, -2))])
+    gear = smix((0, HP(cut(S('k_cloth_3'), 0.4, 0.1), 500), -6), (0.12, transient('k_leather_drop', -2, 200, 8000, 6, -8, 0.1), -8))
+    drone = pad([36, 43, 48, 55, 60, 64], 1.7, attack=0.4, lpf=3600, close=2800, width=1.0, gains=[0, -1, -2, -3, -4, -6],
+                section=['cello', 'cello', 'cello', 'cello', 'viola', 'viola'])
+    drone = contour(drone, [(0, -24), (0.45, -4), (0.9, 0), (1.4, -2), (1.7, -16)])
+    x = smix((0, widen(gear, 0.5), -3), (0, wind, -4), (0.1, walk, -4), (0.95, drone, -3), (0.95, drumhit('vs_timpani_lo', -2, 1.2, 500, 4, -3), -7))
+    x = hall(x, 0.2, 1.9, 3800, 0.02, 160, 1311)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.7)
+
+
+def cml_victory():
+    """the camel makes it across: the frame drum walks three beats, wind clears, a bowed open fifth rises wide."""
+    walk = smix(*[(t, pan(smix((0, transient('v_framedrum_muted', s_, 120, 3500, 5, -4, 0.1)), (0, thump(f0, f0 * 0.55, 0.2, 0.06), -5)), p), g)
+                  for t, s_, f0, p, g in ((0.0, -2, 100, -0.4, 0), (0.22, 0, 108, 0.4, -1), (0.46, 2, 118, 0.0, -2))])
+    chord = pad([36, 43, 48, 55, 60, 64, 67], 2.0, attack=0.6, lpf=4200, close=3000, width=1.2, gains=[0, -1, -2, -3, -3, -5, -6],
+                section=['cello', 'cello', 'cello', 'cello', 'viola', 'viola', 'violin'])
+    chord = contour(chord, [(0, -34), (1.3, 0), (1.7, -3), (2.0, -18)])
+    wind = contour(cml_wind(1.8), [(0, -34), (0.7, -14), (1.8, -40)])
+    x = smix((0, widen(walk, 0.4), -1), (0.2, wind, -4), (0.5, chord, -2))
+    x = hall(x, 0.22, 2.1, 4000, 0.02, 160, 1312)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def cml_defeat():
+    thud = LP(cut(S('k_leather_drop'), 0.4, 0.1), 1800)
+    return result([36, 43, 48, 51], 0.7, 2.3, 1400, 400, 'cello', [0, -2, -3, -5], thud,
+                  cml_wind(1.8), -12, lufs=ST_LUFS - 1, glide_=-2.0, seed=1313)
+
+
+def cml_draw():
+    two = smix((0, pan(cml_tap('k_leather_drop', -2, 'k_wood_light_2', -3, 'skin', 108, 56, 10), -0.4)),
+               (0.5, pan(cml_tap('k_soft_medium_1', -3, 'k_wood_light_4', -4, 'skin', 108, 56, 11), 0.4)))
+    return result([48, 55, 60], 1.0, 2.0, 3400, 2400, ['cello', 'cello', 'viola'], [0, -2, -5], two,
+                  lufs=ST_LUFS - 1, att=0.5, pad_db=-12, hall_=(0.12, 1.0, 4500), seed=1314)
+
+
 # ======================================================================= table
 SETS = {
     # id: (asset dir, prefix, {event: recipe or existing file})
@@ -902,6 +1000,10 @@ SETS = {
         'game-start': bmh_start, 'move-self': bmh_move_self, 'move-opponent': bmh_move_opponent, 'capture': bmh_capture,
         'move-check': bmh_move_check, 'castle': bmh_castle, 'promote': bmh_promote, 'victory': bmh_victory,
         'defeat': bmh_defeat, 'draw': bmh_draw, 'brilliant': bmh_brilliant}),
+    'lbGTc1ZP9kI': ('lbGTc1ZP9kI', 'cml', {
+        'game-start': cml_start, 'move-self': cml_move_self, 'move-opponent': cml_move_opponent, 'capture': cml_capture,
+        'move-check': cml_move_check, 'castle': cml_castle, 'promote': cml_promote, 'victory': cml_victory,
+        'defeat': cml_defeat, 'draw': cml_draw}),
 }
 
 SHORT = {'game-start': 'start', 'move-self': 'move', 'move-opponent': 'move_opp', 'capture': 'capture', 'move-check': 'check',

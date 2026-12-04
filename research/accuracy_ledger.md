@@ -7,6 +7,7 @@ HANDOFF or STATUS work (not necessarily a full check); everything else starts as
 
 | id | video | uploaded | last checked | result |
 |---|---|---|---|---|
+| lbGTc1ZP9kI | How Much is a Camel Worth? | 2026-12-04 | 2026-12-04 | OK: 23 s explainer, transcript 0:01-0:22 (cut off after 'So, so'); camel art identical to the video's (chess.com Camel); no game in the video, so knights-as-camels, bot and promotion are inferred (research/modes/lbGTc1ZP9kI.json) |
 | SG_N0fW1YO8 | Can I LOSE to DrawFish? | 2026-08-18 | 2026-11-26 | OK: transcript 0:01-12:01; DrawFish plays the move closest to 0.00, reversed goal, stalemate ending; video DrawFish is Stockfish, ours scores with the built-in search (same as mUmTeprNjzU) |
 | F5y72_MVsMA | How Many Pawns to BEAT Martin? | 2025-01-08 | 2026-11-26 | OK: transcript 0:02-13:15; K + one pawn (he picks the h-file, h4 first), same setup every round until a win |
 | AdbO98Fa7cY | How Many Bots Can I BEAT with 1 Queen? | 2026-08-27 | 2026-11-26 | OK: transcript; ladder Zach 1, Pepe 100, 150 bot, Martin 250, Juan 400 (lost, then won after retries), Noel 550 (lost); queen square d1 still inferred |

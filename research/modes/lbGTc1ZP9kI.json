@@ -1,0 +1,33 @@
+{
+ "id": "lbGTc1ZP9kI",
+ "title": "How Much is a Camel Worth?",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "explainer_short",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/shorts/lbGTc1ZP9kI",
+  "date": "2026-12-04",
+  "published": "2026-12-04 6:40 ET",
+  "duration_s": 23,
+  "views": 5881,
+  "views_as_of": "2026-12-04 (YouTube RSS feed)",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "summary": "23-second explainer Short in the 'How much is X worth?' series. You might think a camel is worth three points because it makes eight L-shaped jumps like a knight, but it can only ever land on squares of one colour (half the board is unreachable) and it is more cramped than a knight in crowded positions. In open positions it is less easily trapped and escapes corners thanks to its longer range. The transcript is cut off after '...So, so' (76 words total).",
+ "rules": [
+  "Camel = (3,1) leaper: eight jumps, jumping over pieces (0:01 'eight L shapes').",
+  "A camel always stays on one square colour (0:04).",
+  "Less mobile than a knight when cramped (0:09); harder to trap in open positions, escapes corners (0:15).",
+  "No game is played; the playable mode (inferred): normal chess with both knights of each side replaced by camels, standard checkmate, promotion to Q/camel/R/B."
+ ],
+ "board": { "files": 8, "ranks": 8, "light": "#f2dab7", "dark": "#b38a69", "notes": "Thumbnail and stills: tan/brown checker (same as the Grasshopper Short), a 5-file column in the middle of dark side panels; maxres2 shows a 5x5 cramped example, white camel on a1." },
+ "pieces": { "set": "chess.com variant art", "custom_pieces": [{ "name": "Camel", "symbol": "I", "moves": "C", "look": "camel head on a knight-style base, white fill with dark outline (identical to assets/img/fairy/camel_w.png)" }] },
+ "sources": [
+  "transcript via analyze_video (/workspace/web/downloads/How Much is a Camel Worth transcript.md)",
+  "thumbnail + maxres1/2/3 stills (research/ref/lbGTc1ZP9kI/)",
+  "art compared by eye to assets/img/fairy/camel_w.png (chess.com Camel): same drawing"
+ ],
+ "inferred": ["knights-as-camels setup", "bot strength (built-in search, depth 3)", "camel promotion", "the 5x5 maxres2 position is not played"],
+ "sound": "own set 'cml' (tools/sfx/modes_v9.py): desert caravan, frame drum, hide, sand, cello fifths; nobody has listened to it yet"
+}
