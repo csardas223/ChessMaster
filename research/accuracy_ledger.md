@@ -7,6 +7,7 @@ HANDOFF or STATUS work (not necessarily a full check); everything else starts as
 
 | id | video | uploaded | last checked | result |
 |---|---|---|---|---|
+| OMs99DNAEHg | Chess, But SCP-2852 is Everybody and Nobody at Once | 2026-12-05 | 2026-12-05 | BUILT FROM THE TRANSCRIPT ONLY (creator's page not published): rules checked against the 5 games; the per-square form table is INFERRED (only ~15 squares are named in the video; the rest are knights, as the narrator says); re-check the site daily (research/modes/OMs99DNAEHg.json) |
 | lbGTc1ZP9kI | How Much is a Camel Worth? | 2026-12-04 | 2026-12-04 | OK: 23 s explainer, transcript 0:01-0:22 (cut off after 'So, so'); camel art identical to the video's (chess.com Camel); no game in the video, so knights-as-camels, bot and promotion are inferred (research/modes/lbGTc1ZP9kI.json) |
 | SG_N0fW1YO8 | Can I LOSE to DrawFish? | 2026-08-18 | 2026-11-26 | OK: transcript 0:01-12:01; DrawFish plays the move closest to 0.00, reversed goal, stalemate ending; video DrawFish is Stockfish, ours scores with the built-in search (same as mUmTeprNjzU) |
 | F5y72_MVsMA | How Many Pawns to BEAT Martin? | 2025-01-08 | 2026-11-26 | OK: transcript 0:02-13:15; K + one pawn (he picks the h-file, h4 first), same setup every round until a win |

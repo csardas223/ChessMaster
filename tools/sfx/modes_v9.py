@@ -47,6 +47,7 @@ TONE = {
     'dk': lambda x: shelf(peq(shelf(x, 70, 8.0, 'low'), 350, -6.0, 0.8), 700, -10.0, 'high'),                      # sub, black
     'wd': lambda x: shelf(shelf(peq(x, 1000, 5.0, 0.7), 120, -3.0, 'low'), 8000, -3.0, 'high'),                    # floorboards
     'bmh': lambda x: shelf(shelf(peq(peq(x, 3400, 6.5, 0.8), 450, -3.0, 0.8), 220, -8.0, 'low'), 9500, 4.0, 'high'),   # paper, bright, airy
+    'jd': lambda x: shelf(shelf(peq(peq(x, 220, 3.0, 0.8), 2400, -4.5, 0.9), 5200, -9.0, 'high'), 55, -3.0, 'low'),      # flat, airless, beige room
     'cml': lambda x: shelf(shelf(peq(peq(x, 150, 8.0, 0.8), 1400, -6.0, 0.9), 3800, -11.0, 'high'), 60, -2.0, 'low'),     # dry, sandy, warm hide
 }
 
@@ -961,6 +962,145 @@ def cml_draw():
     return result([48, 55, 60], 1.0, 2.0, 3400, 2400, ['cello', 'cello', 'viola'], [0, -2, -5], two,
                   lufs=ST_LUFS - 1, att=0.5, pad_db=-12, hall_=(0.12, 1.0, 4500), seed=1314)
 
+# ======================================================================= SCP-2852 (OMs99DNAEHg): John Doe. A beige room
+# Mundane and wrong: carpet steps, a dull wood tap, room tone with a ventilation hum, an organ-pipe low C under a
+# bowed minor second that never resolves cleanly. Nothing ringing; the voice is a held breath (reversed air).
+def jd_tap(src='k_footstep_carpet_2', s=0, wood='k_wood_light_3', ws=-3, low='felt', f0=110, f1=60, seed=0, airy=-24):
+    tr = smix((0, transient(src, s, 160, 7000, 6, -6, 0.12)), (0.003, transient(wood, ws, 200, 6500, 5, -8, 0.08), -7),
+              (0, click(0.003, 2200, 7000, 1500 + seed), -18))
+    x = smix((0, widen(tr, 0.25)), (0.001, body(low, f0, f1, 0.15, 0.035), -8), (0.004, air(0.1, 4000, 2000, 0.03, 1500, 1500 + seed), airy))
+    return room(x, 0.08, 0.35, 1500 + seed)
+
+
+def jd_move_self():
+    return cue(jd_tap('k_footstep_carpet_2', -1, 'k_wood_light_3', -3, 'felt', 104, 56, 1), UI_LUFS, 0.3)
+
+
+def jd_move_opponent():
+    """the same step, answered a hair later by a second, quieter one a minor third lower: someone else in the room."""
+    a = jd_tap('k_footstep_carpet_0', 1, 'k_wood_light_4', -2, 'felt', 126, 66, 2, -22)
+    b = jd_tap('k_footstep_carpet_0', -2, 'k_wood_light_4', -5, 'felt', 98, 54, 3, -26)
+    return cue(smix((0, a), (0.055, b, -10)), UI_LUFS - 0.5, 0.34)
+
+
+def jd_capture():
+    """a dull, close thump on the taken piece, cloth dragged, a short low drop."""
+    tr = smix((0, transient('k_punch_medium_0', -4, 140, 5500, 7, -6, 0.13)), (0, transient('k_leather_drop', -2, 160, 6500, 6, -6, 0.1), -6),
+              (0.002, transient('k_wood_heavy_3', -1, 180, 6000, 6, -8, 0.1), -5))
+    drag = pan(HP(LP(cut(S('k_cloth_4'), 0.22, 0.08), 4200), 400), -0.4)
+    x = smix((0, widen(tr, 0.3)), (0.001, body('felt', 96, 48, 0.26, 0.05), -4), (0.07, drag, -3), (0, click(0.004, 2000, 7000, 1503), -15))
+    return cue(room(x, 0.09, 0.4, 1503), UI_LUFS + 0.5, 0.4)
+
+
+def jd_move_check():
+    """two soft low pulses, a breath drawn in."""
+    p1 = smix((0, transient('k_soft_heavy_0', -5, 90, 4500, 6, -3, 0.12)), (0, thump(84, 54, 0.14, 0.04), -8))
+    p2 = smix((0, transient('k_soft_heavy_0', -2, 90, 4500, 6, -3, 0.12)), (0, thump(96, 60, 0.14, 0.04), -8))
+    breath = contour(HP(swell_rev('fs683101_whoosh', -4, 0.3), 900), [(0, -34), (0.26, -6), (0.3, -40)])
+    x = smix((0, widen(p1, 0.4)), (0.13, widen(p2, 0.5), 1), (0.0, breath, -6))
+    return cue(room(x, 0.09, 0.4, 1504), UI_LUFS + 0.5, 0.6)
+
+
+def jd_castle():
+    return cue(castle_of(jd_tap('k_footstep_carpet_2', 1, 'k_wood_light_3', -2, 'felt', 90, 50, 5), jd_tap('k_footstep_carpet_0', -2, 'k_wood_light_4', -4, 'felt', 82, 46, 6), 'k_cloth_2', -14), UI_LUFS, 0.4)
+
+
+def jd_promote():
+    """set down, then a short bowed rise on a close pair of notes (a seventh that does not settle), swelled in."""
+    hit_ = jd_tap('k_footstep_carpet_2', 2, 'k_wood_light_2', 0, 'felt', 130, 68, 7, -22)
+    rise = contour(pad([55, 62, 66], 0.5, attack=0.14, lpf=3200, width=0.7, gains=[-1, 0, -3], section=['cello', 'cello', 'viola']), [(0, -26), (0.3, 0), (0.5, -30)])
+    return cue(plate(smix((0, hit_), (0.07, rise, -2)), 0.07, 0.55, 5500, 0.01, 300, 1507), UI_LUFS + 0.5, 0.6)
+
+
+def jd_hum(d):
+    """a ventilation / fluorescent hum: a low organ-pipe C and its fifth, filtered, with a thread of air."""
+    h = smix((0, LP(cut(S('v_organ_C2'), d, 0.2), 700)), (0, LP(cut(S('v_organ_C3'), d, 0.2), 500), -9))
+    return contour(h, [(0, -40), (0.5, -14), (d - 0.8, -14), (d, -40)])
+
+
+def jd_start():
+    """a beige room: the vent hum rises, three slow carpet steps cross it, a door shuts far away, and a bowed minor
+    second (two cellos a semitone apart) swells and does not settle. ~2.6 s."""
+    air_ = contour(BP(cut(S('fs146932_wind', onset=False), 2.4, 0.4), 200, 2500), [(0, -40), (0.5, -14), (1.6, -14), (2.4, -40)])
+    steps = smix(*[(t, pan(jd_tap('k_footstep_carpet_2', s_, 'k_wood_light_3', -3, 'felt', f0, f0 * 0.55, 20 + i, -26), p), g)
+                   for i, (t, s_, f0, p, g) in enumerate(((0.3, -3, 90, -0.3, 0), (0.78, -1, 98, 0.3, -2), (1.26, -2, 94, 0.0, -3)))])
+    door = LP(cut(S('k_door_close_1'), 0.5, 0.2), 1800)
+    cl = contour(pad([36, 37, 43, 48], 1.5, attack=0.45, lpf=1400, width=0.9, gains=[0, -1, -3, -5], section=['cello', 'cello', 'cello', 'viola']),
+                 [(0, -26), (0.5, -2), (1.0, 0), (1.5, -18)])
+    x = smix((0, jd_hum(2.5), -2), (0, widen(air_, 0.6), -7), (0.1, steps, -3), (1.55, door, -9), (1.05, cl, -3))
+    x = hall(x, 0.2, 1.8, 3000, 0.02, 160, 1511)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS - 1, 's', max_len=2.8)
+
+
+def jd_victory():
+    """somebody after all: steps walk out, the hum clears and a wide open chord rises on the cellos and violas."""
+    walk = smix(*[(t, pan(jd_tap('k_footstep_carpet_2', s_, 'k_wood_light_3', -2, 'felt', f0, f0 * 0.55, 30 + i, -26), p), g)
+                  for i, (t, s_, f0, p, g) in enumerate(((0.0, -2, 96, -0.4, 0), (0.24, 0, 104, 0.4, -1), (0.48, 1, 112, 0.0, -2)))])
+    chord = pad([36, 43, 48, 55, 60, 64, 67], 2.0, attack=0.6, lpf=3800, close=2800, width=1.2, gains=[0, -1, -2, -3, -3, -5, -6],
+                section=['cello', 'cello', 'cello', 'cello', 'viola', 'viola', 'violin'])
+    chord = contour(chord, [(0, -34), (1.3, 0), (1.7, -3), (2.0, -18)])
+    x = smix((0, widen(walk, 0.4), -1), (0.1, jd_hum(1.6), -9), (0.5, chord, -2))
+    x = hall(x, 0.22, 2.0, 3800, 0.02, 160, 1512)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def jd_defeat():
+    thud = LP(cut(S('k_soft_heavy_0'), 0.4, 0.1), 1500)
+    return result([36, 37, 48, 49], 0.7, 2.4, 1200, 380, 'cello', [0, -1, -3, -4], thud,
+                  BP(cut(S('fs146932_wind', onset=False), 1.8, 0.5), 200, 1800), -12, lufs=ST_LUFS - 1, glide_=-2.0, seed=1513)
+
+
+def jd_draw():
+    two = smix((0, pan(jd_tap('k_footstep_carpet_0', -4, 'k_wood_light_0', -3, 'felt', 86, 48, 10), -0.5)),
+               (0.62, pan(jd_tap('k_footstep_carpet_2', -2, 'k_wood_light_4', -5, 'felt', 118, 62, 11), 0.5)))
+    return result([43, 50, 55, 62], 1.2, 2.3, 2200, 1500, ['viola', 'cello', 'viola', 'violin'], [0, -3, -4, -8], two,
+                  jd_hum(1.8), -16, lufs=ST_LUFS - 1, att=0.7, pad_db=-12, hall_=(0.12, 1.0, 3600), seed=1514)
+
+
+def jd_cine_hit():
+    """the dossier sting: cloth pulled taut in reverse, a hollow wooden blow with a chest-deep body, a low organ drop."""
+    taut = contour(HP(swell_rev('k_cloth_3', -2, 0.34), 500), [(0, -30), (0.3, 0), (0.34, -40)])
+    blow = smix((0, transient('k_wood_heavy_3', -7, 90, 4800, 7, -3, 0.3)), (0, LP(cut(S('fs202092_chest'), 0.5, 0.1), 900), -3))
+    low = LP(cut(S('v_organ_C2'), 1.0, 0.2), 500)
+    x = smix((0, widen(taut, 0.8), -5), (0.33, blow), (0.34, sub(49, 34, 0.16, 1.0, 0.4), -8), (0.36, contour(low, [(0, -6), (1.0, -40)]), -10))
+    return master(lead(hall(x, 0.2, 1.7, 2500, 0.02, 150, 1518)), HIT_LUFS, 's', max_len=1.6)
+
+
+def jd_jumpscare():
+    """the face turns to you: a dry chest-deep slam, a held silence, a reversed rush that climbs and is cut off by a second knock."""
+    slam = smix((0, LP(cut(S('fs202092_chest'), 0.3, 0.1), 1400)), (0, transient('k_wood_heavy_1', -4, 110, 6500, 8, -2, 0.18), -3),
+                (0, click(0.006, 1400, 7000, 1519), -10))
+    slam = contour(slam, [(0, 0), (0.14, -6), (0.28, -40)])
+    rush = contour(BP(swell_rev('fs446010_backwoosh', -3, 0.55), 400, 6000), [(0, -34), (0.5, -2), (0.55, -40)])
+    knock = smix((0, transient('k_wood_heavy_3', -3, 120, 6000, 8, -2, 0.12)), (0, thump(70, 44, 0.16, 0.05), -4))
+    x = smix((0, widen(slam, 0.8)), (0, subdrop(46, 25, 0.7, 0.5), -8), (0.42, rush, -3), (0.96, widen(knock, 0.6), -2))
+    return master(lead(hall(x, 0.1, 0.8, 2600, 0.01, 150, 1519)), SCARE_LUFS, 's', max_len=1.5)
+
+
+def jd_step():
+    """it crosses the board: one soft carpet step and a rustle."""
+    x = smix((0, jd_tap('k_footstep_carpet_0', -2, 'k_wood_light_4', -5, 'felt', 90, 52, 40, -24)), (0.02, HP(cut(S('k_cloth_3'), 0.22, 0.08), 800), -9))
+    return cue(x, UI_LUFS - 0.5, 0.36)
+
+
+def jd_morph():
+    """it blends in: reversed cloth swelling, a low organ note that settles a fourth lower, nothing ringing."""
+    sw = contour(HP(swell_rev('k_cloth_2', -3, 0.5), 500), [(0, -34), (0.42, -4), (0.5, -40)])
+    low = contour(LP(cut(S('v_organ_C2'), 0.7, 0.1), 420), [(0, -40), (0.2, -10), (0.7, -40)])
+    x = smix((0, widen(sw, 0.5), -2), (0.1, low, -3))
+    return cue(room(x, 0.08, 0.4, 1520), UI_LUFS - 0.5, 0.7)
+
+
+def jd_take():
+    """it takes a piece: a heavy dull blow, wood on bone-dry cloth, gravel dragged, a low drop."""
+    tr = smix((0, transient('k_punch_heavy_1', -5, 110, 5000, 7, -5, 0.14)), (0.002, transient('k_wood_heavy_3', -2, 170, 5500, 6, -8, 0.1), -5))
+    gr = pan(BP(cut(S('fs569746_gravel'), 0.3, 0.12), 400, 3500), 0.4)
+    x = smix((0, widen(tr, 0.3)), (0.001, body('felt', 88, 44, 0.3, 0.06), -3), (0.05, gr, -2), (0, subdrop(60, 36, 0.6, 0.3), -9))
+    return cue(room(x, 0.1, 0.45, 1521), UI_LUFS + 1.0, 0.55)
+
+
 
 # ======================================================================= table
 SETS = {
@@ -1004,6 +1144,10 @@ SETS = {
         'game-start': cml_start, 'move-self': cml_move_self, 'move-opponent': cml_move_opponent, 'capture': cml_capture,
         'move-check': cml_move_check, 'castle': cml_castle, 'promote': cml_promote, 'victory': cml_victory,
         'defeat': cml_defeat, 'draw': cml_draw}),
+    'OMs99DNAEHg': ('OMs99DNAEHg', 'jd', {
+        'game-start': jd_start, 'move-self': jd_move_self, 'move-opponent': jd_move_opponent, 'capture': jd_capture,
+        'move-check': jd_move_check, 'castle': jd_castle, 'promote': jd_promote, 'victory': jd_victory,
+        'defeat': jd_defeat, 'draw': jd_draw, 'cine-hit': jd_cine_hit, 'jumpscare': jd_jumpscare}),
 }
 
 SHORT = {'game-start': 'start', 'move-self': 'move', 'move-opponent': 'move_opp', 'capture': 'capture', 'move-check': 'check',
@@ -1017,3 +1161,8 @@ for _id, (_dir, _pre, _ev) in SETS.items():
         RECIPES[_n] = _fn
         OUT[_n] = 'assets/modes/%s/%s.mp3' % (_dir, _n)
         WIRE[_id][_e] = OUT[_n]
+
+# John Doe's own cues (SCP-2852): extra files, wired by hand into the mode's sounds map (names jd_step/jd_morph/jd_take)
+for _n, _fn in (('jd_step', jd_step), ('jd_morph', jd_morph), ('jd_take', jd_take)):
+    RECIPES[_n] = _fn
+    OUT[_n] = 'assets/modes/OMs99DNAEHg/%s.mp3' % _n

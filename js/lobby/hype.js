@@ -22,16 +22,18 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: 'lbGTc1ZP9kI',   /* Camel Chess (Short 2026-12-04); replaced Brilliant Move Hunt (3eP9gACPu-E, 2026-12-01; its art stays in assets/lobby/featured-3eP9gACPu-E*) */
+    id: 'OMs99DNAEHg',   /* SCP-2852 (video 2026-12-05); replaced Camel Chess (lbGTc1ZP9kI, 2026-12-04; its art stays in assets/lobby/featured-lbGTc1ZP9kI*) */
     eyebrow: 'New mode',
-    title: 'How Much is a Camel Worth?',   /* the video's title (RSS) */
-    teaser: 'A knight with a longer leap: the camel lands on one square colour only and cramps in crowds, but open boards free it. Every knight is a camel here.',
-    meta: 'Explainer · Short',
-    art: 'assets/lobby/featured-lbGTc1ZP9kI.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-lbGTc1ZP9kI-640.jpg',  /* 640x360 */
-    frames: [['assets/lobby/featured-lbGTc1ZP9kI-f1.jpg', 'assets/lobby/featured-lbGTc1ZP9kI-f1-640.jpg']],
-    family: 'Explainer',
-    date: '2026-12-04'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    title: 'Chess, But SCP-2852 is Everybody and Nobody at Once',   /* the video's title (RSS) */
+    teaser: 'A John Doe on e4 cannot be captured. After each Stockfish move it wanders at random, takes anything it lands on, and becomes the piece most likely to stand on that square.',
+    meta: 'Horror Chess · vs Stockfish',
+    art: 'assets/lobby/featured-OMs99DNAEHg.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-OMs99DNAEHg-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-OMs99DNAEHg-f1.jpg', 'assets/lobby/featured-OMs99DNAEHg-f1-640.jpg'],
+      ['assets/lobby/featured-OMs99DNAEHg-f2.jpg', 'assets/lobby/featured-OMs99DNAEHg-f2-640.jpg']],
+    family: 'Horror Chess',
+    opponent: 'Stockfish', rating: 3600,
+    date: '2026-12-05'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
 
   H.config = FEATURED;

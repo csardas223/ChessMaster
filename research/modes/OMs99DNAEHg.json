@@ -1,0 +1,93 @@
+{
+ "id": "OMs99DNAEHg",
+ "title": "Chess, But SCP-2852 is Everybody and Nobody at Once",
+ "creator": "iwantcheckmate",
+ "category": "Horror Chess",
+ "kind": "chess_variant",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=OMs99DNAEHg",
+  "date": "2026-12-05",
+  "published": "2026-12-05 (channel RSS; the watch page title at 08:30 ET read 'is Taking Your Identity', probably a YouTube title test)",
+  "duration_s": 1618,
+  "views": 5055,
+  "views_as_of": "2026-12-05 ~08:45 ET (watch page)",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "site": {
+  "url": "https://iwantcheckmate.com/challenges/scp-2852/",
+  "read": "2026-12-05 ~08:40 ET: the home page's challenge list (main-B-durJcb.js) has no SCP-2852 entry; the URL serves the SPA shell only",
+  "status": "NOT PUBLISHED YET: the video says 'you can go play this yourself on iwantcheckmate.com'. Re-check each day; when it appears its game.js (form table, timings) replaces the inferred parts below."
+ },
+ "summary": "Standard chess, player White vs Stockfish (3600) Black, with a neutral 'John Doe' (SCP-2852) on e4. After each Stockfish move it makes a random move as the piece it currently is, may take any piece of either colour (kings too), and then becomes the 'most likely non-pawn piece to sit on' its new square, colour included. It cannot be captured and blocks lines. Five games: lost (John Doe took the king), lost (back-rank mate after it moved away), lost (mate by Stockfish + John Doe), lost (back rank mate while John Doe wandered, 15:41-19:30), won by mate (game 5, 19:33-26:23).",
+ "rules": [
+  "0:01-0:15 'SCP 2852 blends in by becoming the most likely non-pawn piece to sit on a given square, changing its form as it moves around the board.'",
+  "0:18-0:27 White = player, Black = engine, John Doe on e4, 'the most common non-pawn piece to sit on the E4 square is the knight'.",
+  "0:37-0:41 'the SCP does move around completely randomly'.",
+  "0:48 'the D2 and F2 pawn are both under attack' -> the e4 knight is black.",
+  "1:07-1:12 f2 -> white king ('the most common non-pawn piece to be on the F2 square is apparently a white king'); 1:17 'this king has eight different squares'.",
+  "1:31-1:39 e1 -> white king ('does not transform into anything else'), 'movement possibilities reduced to only five'.",
+  "2:14-2:18 it takes the bishop on f1 'remaining a white king'.",
+  "3:18 'the SCP is not capturable'; 3:24 'I get captured by the SCP, who decides to turn into a knight'.",
+  "4:42 b5 -> 'because now it's on the black side of the board, it turns into a black knight'; 5:30 c4 -> white knight; 5:31 'the color change is more so indicative of what the most likely piece to be on that square would be ... it can take absolutely anything'.",
+  "5:16-5:23 'it's possible to just take the black king on the next turn ... Take the king. Maybe ends the game.'",
+  "4:52, 6:43, 7:40 it blocks lines and moving away is a discovered attack ('a very special type of discovered attack'); 6:43 'John Doe moves out of the way, I win the king' (so the side to move may take the king).",
+  "8:33 it takes a black pawn (the fish's); 23:20 'it is just targeting its own pieces somehow'; 'wild goose ... chopping everybody's heads off'.",
+  "11:43 'it seems that most squares just turn into knights'.",
+  "12:43-12:46 'John Doe moves back, leaving us in mate'; 14:50-15:00 'checkmated by the SCP plus the engine'.",
+  "15:41 'queen to C2 turns it back into a queen'; 15:52 it turns into a rook skewering the back rank; 23:06 'turns into a king'; 23:16 e6 -> bishop; 23:21 a rook; 23:55 'a white bishop ... as long as I stay on dark squares it's literally impossible for me to get captured'.",
+  "19:33-26:23 game 5 won: the narrator mates with rook h8 after John Doe wandered off."
+ ],
+ "numbers": {
+  "start": "e4",
+  "start_form": "black knight",
+  "games": 5,
+  "opponent": "Stockfish (3600)",
+  "jd_per_round": 1
+ },
+ "win_condition": "Checkmate, or take a king: John Doe taking a king ends the game for that king's side (games 1 and 2); a discovered line it opens lets the side to move take the king.",
+ "player_side": "white",
+ "opponent": {
+  "name": "Stockfish",
+  "rating": 3600,
+  "avatar_description": "maxres2: 'Stockfish (3600)' with the trout avatar and a US flag; the player card is the purple king 'iwantcheckmate'"
+ },
+ "board": {
+  "files": 8,
+  "ranks": 8,
+  "light": "#f0d8b4",
+  "dark": "#b58763",
+  "coords": true,
+  "notes": "tile colours measured from maxresdefault (240,216,180 / 181,135,99); the gameplay still maxres2 shows chess.com-like tiles"
+ },
+ "art": [
+  {
+   "what": "John Doe bust (bald man, grey shirt, black open mouth)",
+   "frame": "maxresdefault, maxres1, maxres2 (right side, thumbnail)",
+   "source": "the video's own thumbnail, cut with the flat tile colours keyed out",
+   "file": "assets/modes/OMs99DNAEHg/john-doe.png, john-doe-face.png"
+  },
+  {
+   "what": "lobby thumb",
+   "frame": "maxresdefault",
+   "source": "the video's own YouTube thumbnail",
+   "file": "assets/modes/OMs99DNAEHg/thumb.jpg"
+  }
+ ],
+ "effects_and_pacing": [
+  "our staging: 380 ms beat, slide 320 ms, the new form drawn after it lands with a short pale pulse (the video's player UI shows John Doe's move as an ordinary arrowed move)"
+ ],
+ "sound": [
+  "own v9 set 'jd' (tools/sfx/modes_v9.py): start, move, move_opp, capture, check, castle, promote, victory, defeat, draw, cinehit, scare + jd_step / jd_morph / jd_take; nobody has listened"
+ ],
+ "inferred": [
+  "THE FORM TABLE. The creator's table (which piece each of the 64 squares makes) is not public yet. The video names e4 (black knight), f2, e1, f1 (white king), c2 (queen, white), e6 (bishop, black), b5 (black knight), c4 (white knight), c6 / b8 black knights, a1 / d7 / a6 / d6 / e5 / f6 / g4 / f8 / h7 / a7 / e7 / d4 knights, and says most squares are knights. Built: every other square is a knight, white on ranks 1-3 and a-d on rank 4, black elsewhere (e4 is black, c4 white). Real-game piece-square statistics (12,000 Lichess games, CC0 database) did NOT match the video (a1 would be a rook, c4 a bishop), so they were not used.",
+  "The chip: the video draws John Doe as a plain piece; the round portrait chip and ring on the piece are ours so a phone player can find it (art cut from the thumbnail).",
+  "Stockfish strength: the built-in search at depth 4 (like SCP-4000), not Stockfish 3600; the video's engine is Stockfish.",
+  "Whether the engine ever plans around John Doe: it treats it as a wall, like the creator's SCP-4000 page did for its rabbit.",
+  "Whether John Doe moves when it has no legal move: it stays put."
+ ],
+ "open": [
+  "Re-check iwantcheckmate.com/challenges/scp-2852/ daily; replace the form table with the creator's, verify timings and whether the engine is told about John Doe."
+ ]
+}

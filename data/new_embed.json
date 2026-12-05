@@ -1,11 +1,11 @@
 {
  "note": "written by tools/new_tag_embeds.py: the FEATURED (new) mode's link-preview image with the NEW tag; tools/build-share.mjs uses it for that mode only, and only while it is still FEATURED",
- "id": "lbGTc1ZP9kI",
- "image": "assets/og/new/lbGTc1ZP9kI-new-771ab66d.jpg",
- "base": "assets/modes/lbGTc1ZP9kI/thumb.jpg",
+ "id": "OMs99DNAEHg",
+ "image": "assets/og/new/OMs99DNAEHg-new-f83eae63.jpg",
+ "base": "assets/modes/OMs99DNAEHg/thumb.jpg",
  "size": [
-  1280,
-  720
+  640,
+  360
  ],
  "corner": "tl"
 }

@@ -1,0 +1,12 @@
+OMs99DNAEHg "Chess, But SCP-2852 is Everybody and Nobody at Once" (iwantcheckmate, 2026-12-05), built 2026-12-05 by Hark (maintainer).
+
+john-doe.png (512 px wide RGBA): the John Doe bust, cut from the video's own YouTube thumbnail
+  (https://i.ytimg.com/vi/OMs99DNAEHg/maxresdefault.jpg, 1280x720, copy in research/ref/OMs99DNAEHg/). The thumbnail's two flat tile
+  colours (#f0d8b4, #b58763) were keyed out (colour distance), the largest connected shape kept, holes filled, edge eroded 1 px and
+  softened 0.8 px; the bottom and left are the thumbnail's own crop (shirt runs off the frame, a pawn corner cropped away).
+  Checked on #b58763 at full size: clean edge, no halo, no stray pixels. Used for the horror intro/loss scare.
+john-doe-face.png (192x192): square head crop of the same cut on #c8b08c, shown as the round chip on the piece John Doe is
+  (the chip is ours: the video draws John Doe as a plain piece).
+thumb.jpg (640x360): the video's own YouTube thumbnail, LANCZOS, q86.
+Piece art: assets/pieces/staunty (the site's and the video's set), shared, see LICENSES.md.
+Sounds: tools/sfx/modes_v9.py set 'jd' (CC0 sources only; nobody has listened).
