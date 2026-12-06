@@ -48,6 +48,9 @@ TONE = {
     'wd': lambda x: shelf(shelf(peq(x, 1000, 5.0, 0.7), 120, -3.0, 'low'), 8000, -3.0, 'high'),                    # floorboards
     'bmh': lambda x: shelf(shelf(peq(peq(x, 3400, 6.5, 0.8), 450, -3.0, 0.8), 220, -8.0, 'low'), 9500, 4.0, 'high'),   # paper, bright, airy
     'jd': lambda x: shelf(shelf(peq(peq(x, 220, 3.0, 0.8), 2400, -4.5, 0.9), 5200, -9.0, 'high'), 55, -3.0, 'low'),      # flat, airless, beige room
+    'nn': lambda x: shelf(shelf(peq(peq(x, 90, 5.0, 0.8), 1800, -5.0, 0.9), 4800, -10.0, 'high'), 40, 2.0, 'low'),      # a hollow chest, close, dark
+    'alf': lambda x: shelf(shelf(peq(peq(x, 120, 7.0, 0.8), 900, -3.0, 0.9), 4200, -9.0, 'high'), 55, 1.0, 'low'),     # stone, heavy, slow
+    'sgt': lambda x: shelf(shelf(peq(peq(x, 2200, 5.0, 0.9), 320, -6.0, 0.8), 7500, 3.0, 'high'), 100, -7.0, 'low'),    # dry, drilled, upright
     'cml': lambda x: shelf(shelf(peq(peq(x, 150, 8.0, 0.8), 1400, -6.0, 0.9), 3800, -11.0, 'high'), 60, -2.0, 'low'),     # dry, sandy, warm hide
 }
 
@@ -1101,6 +1104,332 @@ def jd_take():
     return cue(room(x, 0.1, 0.45, 1521), UI_LUFS + 1.0, 0.55)
 
 
+# ======================================================================= SCP-2521 (zOxwjTm3cB4): Noname. A heartbeat in
+# a silhouette. Everything is close and hollow: a chest-deep double beat for the figure's own cues, dry felt and wood
+# taps for the pieces, reversed cloth drawn inward and cut to nothing for what it erases, an organ-pipe low D# under a
+# bowed minor second for the big moments. Nothing rings; the voice is the heart.
+def nn_tap(src='k_footstep_carpet_0', s=0, wood='k_wood_light_0', ws=-3, f0=84, f1=46, seed=0, airy=-26):
+    tr = smix((0, transient(src, s, 150, 6000, 6, -7, 0.1)), (0.002, transient(wood, ws, 180, 5200, 5, -9, 0.08), -8),
+              (0, click(0.003, 1800, 6500, 1600 + seed), -19))
+    x = smix((0, widen(tr, 0.2)), (0.001, body('sine', f0, f1, 0.17, 0.05), -6), (0.004, air(0.1, 3500, 1800, 0.03, 1200, 1600 + seed), airy))
+    return room(x, 0.07, 0.3, 1600 + seed)
+
+
+def nn_beat(f0=64, f1=38, g=0, soft=-2):
+    """one heartbeat: a lub (tuned thump + a soft padded knock) and a dub a fifth of a second later, a little lighter."""
+    lub = smix((0, thump(f0, f1, 0.26, 0.08, 1.6)), (0, transient('k_soft_heavy_0', soft, 90, 1800, 5, -4, 0.12), -4))
+    dub = smix((0, thump(f0 * 1.12, f1 * 1.1, 0.2, 0.06, 1.5), -3), (0, transient('k_soft_medium_1', soft + 1, 90, 1800, 5, -4, 0.1), -7))
+    return smix((0, lub, g), (0.2, dub, g - 2))
+
+
+def nn_move_self():
+    return cue(nn_tap('k_footstep_carpet_0', -2, 'k_wood_light_0', -3, 84, 46, 1), UI_LUFS, 0.3)
+
+
+def nn_move_opponent():
+    a = nn_tap('k_footstep_carpet_2', 2, 'k_wood_light_4', -2, 110, 60, 2, -24)
+    return cue(smix((0, a), (0.075, thump(52, 34, 0.18, 0.05), -10)), UI_LUFS - 0.5, 0.36)
+
+
+def nn_capture():
+    """the taken piece is erased in a breath: reversed cloth drawn inward, a dull blow, a short chest-deep drop."""
+    pull = contour(HP(swell_rev('k_cloth_3', -3, 0.22), 400), [(0, -30), (0.2, -2), (0.22, -40)])
+    tr = smix((0, transient('k_punch_medium_0', -3, 120, 4800, 7, -6, 0.12)), (0.002, transient('k_wood_heavy_1', -1, 160, 5200, 6, -8, 0.1), -6))
+    x = smix((0, widen(pull, 0.4), -2), (0.2, widen(tr, 0.3)), (0.2, body('sine', 80, 40, 0.28, 0.07), -3), (0.21, click(0.004, 1800, 6500, 1603), -16))
+    return cue(room(x, 0.09, 0.4, 1603), UI_LUFS + 0.5, 0.5)
+
+
+def nn_move_check():
+    """a lub-dub, then a held breath: the king's heart in the throat."""
+    hb = nn_beat(70, 42, 0, 0)
+    breath = contour(HP(swell_rev('fs683101_whoosh', -5, 0.26), 800), [(0, -34), (0.22, -8), (0.26, -40)])
+    return cue(room(smix((0, widen(hb, 0.2)), (0.36, breath, -4)), 0.09, 0.4, 1604), UI_LUFS + 0.5, 0.64)
+
+
+def nn_castle():
+    return cue(castle_of(nn_tap('k_footstep_carpet_2', 1, 'k_wood_light_3', -2, 90, 50, 5), nn_tap('k_footstep_carpet_0', -3, 'k_wood_light_0', -4, 76, 42, 6), 'k_cloth_4', -14), UI_LUFS, 0.4)
+
+
+def nn_promote():
+    """set down, then a short bowed rise on a close pair (a minor second that leans up), under a single heartbeat."""
+    hit_ = nn_tap('k_footstep_carpet_2', 3, 'k_wood_light_2', -1, 120, 64, 7, -24)
+    rise = contour(pad([51, 52, 58], 0.5, attack=0.14, lpf=3000, width=0.7, gains=[-1, 0, -4], section=['cello', 'cello', 'viola']), [(0, -26), (0.3, 0), (0.5, -30)])
+    return cue(plate(smix((0, hit_), (0.06, rise, -2), (0.08, thump(60, 38, 0.2, 0.06), -9)), 0.07, 0.55, 5000, 0.01, 300, 1607), UI_LUFS + 0.5, 0.62)
+
+
+def nn_hum(d):
+    h = smix((0, LP(cut(S('v_organ_D#2'), d, 0.2), 600)), (0, LP(cut(S('v_organ_A3'), d, 0.2), 420), -12))
+    return contour(h, [(0, -42), (0.6, -16), (d - 0.8, -16), (d, -42)])
+
+
+def nn_start():
+    """a silhouette on the centre square: a low organ D# swells in, a heartbeat slows (two beats, the second further apart),
+    a bowed minor second (cellos) swells under it and does not settle. ~2.7 s."""
+    air_ = contour(BP(cut(S('fs146932_wind', onset=False), 2.4, 0.4), 150, 1800), [(0, -42), (0.6, -16), (1.7, -14), (2.4, -42)])
+    beats = smix((0.06, nn_beat(62, 38, 0), 0), (1.15, nn_beat(56, 34, -3), -2))
+    cl = contour(pad([39, 40, 46, 51], 1.5, attack=0.5, lpf=1500, width=0.9, gains=[0, -1, -3, -5], section=['cello', 'cello', 'cello', 'viola']),
+                 [(0, -28), (0.5, -3), (1.0, 0), (1.5, -18)])
+    x = smix((0, nn_hum(2.6), -8), (0, widen(air_, 0.5), -9), (0, beats, -1), (1.0, cl, -3))
+    x = hall(x, 0.2, 1.9, 2800, 0.02, 160, 1611)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS - 1, 's', max_len=2.9)
+
+
+def nn_victory():
+    """still here: the heartbeat steadies, the hum clears and a wide chord opens on cellos and violas."""
+    chord = pad([39, 46, 51, 58, 63, 67, 70], 2.0, attack=0.6, lpf=3800, close=2800, width=1.2, gains=[0, -1, -2, -3, -3, -5, -6],
+                section=['cello', 'cello', 'cello', 'cello', 'viola', 'viola', 'violin'])
+    chord = contour(chord, [(0, -34), (1.3, 0), (1.7, -3), (2.0, -18)])
+    x = smix((0, nn_beat(66, 40, 0), 0), (0.5, nn_beat(66, 40, -2), -3), (0.2, nn_hum(1.6), -9), (0.55, chord, -2))
+    x = hall(x, 0.22, 2.0, 3800, 0.02, 160, 1612)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def nn_defeat():
+    """erased: one heartbeat on its own, a long gap, then a low bowed fall (a seventh, no hum) that is cut off."""
+    beat = nn_beat(56, 33, -2)
+    return result([34, 35, 44, 45], 1.1, 2.7, 900, 300, ['cello', 'cello', 'cello', 'viola'], [0, -1, -4, -6], beat,
+                  contour(BP(cut(S('fs146932_wind', onset=False), 2.0, 0.5), 120, 1100), [(0, -40), (1.0, -16), (2.0, -42)]), -16, lufs=ST_LUFS - 1, att=0.8, glide_=-3.0, seed=1613)
+
+
+def nn_draw():
+    two = smix((0, pan(nn_tap('k_footstep_carpet_0', -4, 'k_wood_light_0', -3, 80, 44, 10), -0.5)),
+               (0.62, pan(nn_tap('k_footstep_carpet_2', -2, 'k_wood_light_4', -5, 104, 58, 11), 0.5)))
+    return result([44, 51, 56, 63], 1.5, 2.3, 1600, 1100, ['cello', 'cello', 'viola', 'viola'], [0, -3, -4, -8], two,
+                  nn_hum(1.4), -20, lufs=ST_LUFS - 1, att=1.2, pad_db=-12, hall_=(0.1, 0.8, 2800), seed=1614)
+
+
+def nn_cine_hit():
+    """the dossier sting: a lub-dub as hard as a slammed door right on the first frame, a low organ drop under it, and the
+    cloth drawn inward AFTER the blow, into silence."""
+    taut = contour(HP(swell_rev('k_cloth_2', -4, 0.7), 400), [(0, -40), (0.66, -6), (0.7, -42)])
+    x = smix((0.02, nn_beat(60, 36, 4, -3)), (0.03, sub(46, 32, 0.16, 1.2, 0.5), -8), (0.05, contour(LP(cut(S('v_organ_D#2'), 1.2, 0.2), 500), [(0, -6), (1.2, -40)]), -10),
+             (0.5, widen(taut, 0.8), -9))
+    return master(lead(hall(x, 0.2, 1.7, 2500, 0.02, 150, 1618)), HIT_LUFS, 's', max_len=1.7)
+
+
+def nn_jumpscare():
+    """the heart stops: a loud lub, the dub never comes, a reversed rush climbs and is cut by a knock."""
+    lub = smix((0, thump(70, 40, 0.3, 0.1, 1.8)), (0, transient('k_wood_heavy_3', -5, 110, 5200, 8, -2, 0.16), -4), (0, click(0.006, 1400, 6500, 1619), -10))
+    lub = contour(lub, [(0, 0), (0.18, -6), (0.3, -40)])
+    rush = contour(BP(swell_rev('fs446010_backwoosh', -2, 0.6), 400, 5500), [(0, -34), (0.55, -2), (0.6, -40)])
+    knock = smix((0, transient('k_wood_heavy_1', -4, 120, 5600, 8, -2, 0.12)), (0, thump(66, 42, 0.16, 0.05), -4))
+    x = smix((0, widen(lub, 0.7)), (0, subdrop(44, 24, 0.8, 0.5), -8), (0.5, rush, -3), (1.08, widen(knock, 0.6), -2))
+    return master(lead(hall(x, 0.1, 0.8, 2600, 0.01, 150, 1620)), SCARE_LUFS, 's', max_len=1.6)
+
+
+def nn_step():
+    """it steps: one soft chest thump and a slow low breath of air."""
+    x = smix((0, thump(62, 40, 0.22, 0.07, 1.5)), (0, transient('k_soft_heavy_0', -3, 90, 1800, 5, -4, 0.12), -4),
+             (0.02, contour(BP(cut(S('fs146932_wind', onset=False), 0.3, 0.1), 200, 1500), [(0, -36), (0.12, -14), (0.3, -42)]), -4))
+    return cue(room(x, 0.08, 0.4, 1621), UI_LUFS - 0.5, 0.34)
+
+
+def nn_vanish():
+    """pieces erased: reversed cloth drawn inward to a point and cut off, one faint padded tick, nothing after."""
+    pull = contour(HP(swell_rev('k_cloth_4', -2, 0.3), 700), [(0, -32), (0.27, -2), (0.3, -42)])
+    tick = transient('k_soft_medium_1', 1, 120, 2600, 6, -6, 0.06)
+    x = smix((0, widen(pull, 0.6), -1), (0.29, tick, -6), (0.285, thump(90, 48, 0.12, 0.04), -10))
+    return cue(room(x, 0.06, 0.3, 1622), UI_LUFS - 1.0, 0.36)
+
+
+# ======================================================================= How Much is an Alfil Worth? (q7wjyqzIcSA): the
+# elephant that jumps exactly two squares. Heavy and slow: timpani and log-drum footfalls on stone, a low organ-pipe
+# C under bowed cellos in open fifths, gravel and dust kicked up. The board cues are a stepping skip: a heavy tap, then a
+# lighter one a breath later. Nothing struck rings.
+def alf_tap(src='k_wood_heavy_1', s=0, stone='k_plank_1', ss=-3, low='log', f0=96, f1=50, seed=0, airy=-24):
+    tr = smix((0, transient(src, s, 130, 5600, 6, -8, 0.1)), (0.002, transient(stone, ss, 160, 5000, 5, -8, 0.08), -7),
+              (0, click(0.003, 1500, 6000, 1700 + seed), -18))
+    x = smix((0, widen(tr, 0.3)), (0.001, body(low, f0, f1, 0.2, 0.045), -6), (0.004, air(0.1, 3200, 1600, 0.03, 1000, 1700 + seed), airy))
+    return room(x, 0.08, 0.34, 1700 + seed)
+
+
+def alf_skip(a, b, gap_s=0.085, db_=-6):
+    """two beats, the second lighter and higher: the jump over the square in between."""
+    return smix((0, a), (gap_s, b, db_))
+
+
+def alf_move_self():
+    return cue(alf_skip(alf_tap('k_wood_heavy_1', -3, 'k_plank_1', -3, 'log', 92, 50, 1), alf_tap('k_wood_medium_0', 1, 'k_plank_3', 0, 'log', 118, 64, 2, -26)), UI_LUFS, 0.34)
+
+
+def alf_move_opponent():
+    return cue(alf_skip(alf_tap('k_wood_heavy_3', -5, 'k_plank_3', -4, 'timp', 78, 44, 3, -22), alf_tap('k_wood_medium_2', -1, 'k_plank_1', -2, 'log', 100, 56, 4, -26), 0.095, -7), UI_LUFS - 0.5, 0.38)
+
+
+def alf_capture():
+    """a footfall that lands on the piece and a second, heavier one right behind it; stone grinds, gravel is thrown aside."""
+    one = smix((0, transient('k_wood_heavy_3', -5, 110, 4800, 7, -6, 0.12)), (0, thump(84, 46, 0.22, 0.06), -3))
+    two = smix((0, transient('k_punch_heavy_1', -7, 100, 4400, 7, -6, 0.16)), (0.001, transient('k_plank_1', -4, 140, 4800, 6, -8, 0.1), -6),
+               (0, body('timp', 74, 38, 0.36, 0.08), -1))
+    grit = pan(BP(cut(S('fs743246_stone'), 0.34, 0.14), 250, 2600), 0.45)
+    gr = pan(BP(cut(S('fs569746_gravel'), 0.3, 0.12), 400, 3600), -0.4)
+    pre = contour(BP(swell_rev('fs569746_gravel', -2, 0.16), 400, 3600), [(0, -36), (0.14, -4), (0.16, -42)])
+    x = smix((0, pre, -3), (0.15, widen(one, 0.3), -4), (0.27, widen(two, 0.3)), (0.33, grit, -5), (0.36, gr, -4), (0.27, subdrop(54, 32, 0.5, 0.3), -9),
+             (0.15, click(0.004, 1500, 6000, 1703), -17))
+    return cue(room(x, 0.1, 0.45, 1703), UI_LUFS + 0.5, 0.74)
+
+
+def alf_move_check():
+    """two heavy footfalls close together, a low breath of dust between."""
+    a = smix((0, transient('k_wood_heavy_1', -5, 110, 4600, 6, -4, 0.14)), (0, thump(78, 46, 0.2, 0.06), -5))
+    b = smix((0, transient('k_wood_heavy_1', -2, 110, 4600, 6, -4, 0.14)), (0, thump(92, 52, 0.2, 0.06), -5))
+    dust = contour(BP(cut(S('fs569746_gravel'), 0.3, 0.1), 500, 3500), [(0, -36), (0.12, -8), (0.3, -42)])
+    return cue(room(smix((0, widen(a, 0.3)), (0.17, widen(b, 0.4)), (0.04, dust, -2)), 0.09, 0.42, 1704), UI_LUFS + 0.5, 0.58)
+
+
+def alf_castle():
+    return cue(castle_of(alf_tap('k_wood_heavy_1', -2, 'k_plank_1', -2, 'log', 90, 50, 5), alf_tap('k_wood_medium_0', -3, 'k_plank_3', -3, 'log', 80, 44, 6), 'k_cloth_4', -14, 0.14), UI_LUFS, 0.42)
+
+
+def alf_promote():
+    """set down, then a bowed open fifth rises on cellos over one timpani step."""
+    hit_ = alf_tap('k_wood_medium_2', 1, 'k_plank_1', 0, 'timp', 120, 62, 7, -22)
+    rise = contour(pad([48, 55, 62], 0.5, attack=0.14, lpf=3300, width=0.7, gains=[-1, 0, -3], section=['cello', 'cello', 'viola']), [(0, -26), (0.3, 0), (0.5, -30)])
+    return cue(plate(smix((0, hit_), (0.07, rise, -2)), 0.07, 0.55, 5000, 0.01, 300, 1707), UI_LUFS + 0.5, 0.6)
+
+
+def alf_dust(d, lo=250, hi=3000):
+    return BP(cut(S('fs569746_gravel'), d, d * 0.3), lo, hi)
+
+
+def alf_start():
+    """an elephant sets out: dust drifts, two slow timpani footfalls with a log-drum skip after each, a low organ C and an
+    open-fifth cello drone swell under them. ~2.6 s."""
+    dust = contour(alf_dust(2.2), [(0, -42), (0.5, -16), (1.3, -14), (2.2, -42)])
+    step = lambda t, f0, p, g: (t, pan(smix((0, transient('vs_timpani_lo', -4, 80, 2600, 5, -4, 0.2)), (0, thump(f0, f0 * 0.55, 0.3, 0.08), -4),
+                                          (0.14, transient('v_logdrum', 2, 120, 3200, 5, -4, 0.1), -7)), p), g)
+    steps = smix(step(0.3, 70, -0.3, 0), step(1.05, 76, 0.3, -2))
+    drone = contour(pad([36, 43, 48, 55], 1.6, attack=0.45, lpf=3000, close=2400, width=1.0, gains=[0, -1, -2, -4],
+                        section=['cello', 'cello', 'cello', 'viola']), [(0, -26), (0.5, -3), (1.0, 0), (1.6, -18)])
+    org = contour(LP(cut(S('v_organ_C2'), 2.0, 0.3), 520), [(0, -42), (0.6, -14), (1.6, -14), (2.0, -42)])
+    x = smix((0, dust, -3), (0.05, steps, -2), (0.9, drone, -3), (0.6, org, -4))
+    x = hall(x, 0.2, 1.9, 3400, 0.02, 160, 1711)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def alf_victory():
+    """it reaches the far side: three timpani steps, the dust settles, a wide open fifth rises on the strings."""
+    walk = smix(*[(t, pan(smix((0, transient('vs_timpani_lo', s_, 80, 2600, 5, -4, 0.18)), (0, thump(f0, f0 * 0.55, 0.26, 0.07), -5)), p), g)
+                  for t, s_, f0, p, g in ((0.0, -4, 72, -0.4, 0), (0.28, -2, 80, 0.4, -1), (0.56, 0, 90, 0.0, -2))])
+    chord = pad([36, 43, 48, 55, 60, 64, 67], 2.0, attack=0.6, lpf=4000, close=3000, width=1.2, gains=[0, -1, -2, -3, -3, -5, -6],
+                section=['cello', 'cello', 'cello', 'cello', 'viola', 'viola', 'violin'])
+    chord = contour(chord, [(0, -34), (1.3, 0), (1.7, -3), (2.0, -18)])
+    x = smix((0, widen(walk, 0.4), -1), (0.2, contour(alf_dust(1.8), [(0, -34), (0.7, -14), (1.8, -42)]), -4), (0.55, chord, -2))
+    x = hall(x, 0.22, 2.1, 4000, 0.02, 160, 1712)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.9)
+
+
+def alf_defeat():
+    thud = LP(cut(S('k_punch_heavy_1'), 0.4, 0.1), 1500)
+    return result([36, 43, 46, 51], 0.7, 2.4, 1300, 380, 'cello', [0, -2, -3, -5], thud,
+                  alf_dust(1.8), -12, lufs=ST_LUFS - 1, glide_=-2.0, seed=1713)
+
+
+def alf_draw():
+    two = smix((0, pan(alf_tap('k_wood_heavy_3', -4, 'k_plank_1', -3, 'timp', 84, 48, 10), -0.4)),
+               (0.56, pan(alf_tap('k_wood_medium_2', -2, 'k_plank_3', -4, 'log', 100, 56, 11), 0.4)))
+    return result([48, 55, 60], 1.0, 2.1, 3000, 2200, ['cello', 'cello', 'viola'], [0, -2, -5], two,
+                  contour(alf_dust(1.8), [(0, -34), (0.8, -14), (1.8, -42)]), -16, lufs=ST_LUFS - 1, att=0.6, pad_db=-12, hall_=(0.12, 1.0, 3400), seed=1714)
+
+
+# ======================================================================= How Much is a Sergeant Worth? (q5YUvZH0_60): the
+# pawn's drilled cousin. Upright and dry: marching footsteps on boards, a muted snare made of noise and a leather slap,
+# card-flick and clicks for the pieces, a timpani step and violas in a rising fourth for the big moments. A drill
+# square, not a battle: no brass, nothing rings.
+def sgt_snare(d=0.1, seed=0, db_=0.0, lo=1800, hi=9000):
+    x = smix((0, contour(noise(d, lo, hi, 1800 + seed), [(0, 0), (d * 0.5, -10), (d, -40)])), (0, transient('k_leather_drop', 3, 500, 9000, 7, -8, 0.05), -4))
+    return x * (10 ** (db_ / 20))
+
+
+def sgt_tap(src='k_footstep_wood_1', s=0, wood='k_wood_light_1', ws=2, f0=130, f1=76, seed=0, airy=-26):
+    tr = smix((0, transient(src, s, 250, 9500, 7, -8, 0.08)), (0.001, transient(wood, ws, 500, 9000, 6, -8, 0.07), -4),
+              (0, click(0.002, 3500, 10000, 1800 + seed), -13))
+    x = smix((0, widen(tr, 0.25)), (0.001, body('log', f0, f1, 0.11, 0.03), -11), (0.003, air(0.08, 6500, 3200, 0.025, 2200, 1800 + seed), airy))
+    return room(x, 0.06, 0.26, 1800 + seed)
+
+
+def sgt_move_self():
+    return cue(sgt_tap('k_footstep_wood_1', -2, 'k_wood_light_1', 3, 132, 78, 1), UI_LUFS, 0.28)
+
+
+def sgt_move_opponent():
+    """a drill answer: a light snare tap, then a boot set down a beat later, dry wood under both."""
+    tick = transient('k_wood_light_4', 2, 700, 9000, 7, -8, 0.05)
+    boot = smix((0, transient('k_footstep_wood_1', -5, 140, 5000, 6, -6, 0.1)), (0, body('log', 104, 60, 0.2, 0.05), -6))
+    return cue(smix((0, tick, -4), (0, sgt_snare(0.06, 2, -5)), (0.1, boot, -1)), UI_LUFS - 0.5, 0.3)
+
+
+def sgt_capture():
+    """a sergeant takes: a sharp rim-less snare crack, a boot stamp and a leather slap, a short low drop."""
+    tr = smix((0, transient('k_punch_medium_0', 1, 200, 8000, 7, -6, 0.1)), (0, sgt_snare(0.14, 5, -2), -1), (0.001, transient('k_leather_drop', -1, 220, 8000, 6, -8, 0.1), -4))
+    stamp = smix((0, transient('k_footstep_wood_1', -5, 120, 4800, 6, -6, 0.12)), (0, thump(90, 48, 0.2, 0.05), -3))
+    x = smix((0, widen(tr, 0.35)), (0.01, stamp, -2), (0, click(0.004, 3000, 11000, 1803), -13))
+    return cue(room(x, 0.08, 0.38, 1803), UI_LUFS + 0.5, 0.42)
+
+
+def sgt_move_check():
+    """a two-tap drill call: two crisp snare taps, a boot stamp."""
+    a = smix((0, sgt_snare(0.08, 6, 0)), (0, transient('k_wood_light_3', 2, 600, 9000, 7, -8, 0.05), -4))
+    st = smix((0, transient('k_footstep_wood_1', -4, 120, 5200, 6, -6, 0.1)), (0, thump(98, 56, 0.16, 0.05), -4))
+    return cue(room(smix((0, a), (0.09, a, -2), (0.19, widen(st, 0.3), 1)), 0.08, 0.38, 1804), UI_LUFS + 0.5, 0.42)
+
+
+def sgt_castle():
+    return cue(castle_of(sgt_tap('k_footstep_wood_1', -1, 'k_wood_light_1', 3, 118, 70, 5), sgt_tap('k_footstep_wood_1', -4, 'k_wood_light_3', 1, 104, 62, 6), 'k_card_slide_2', -12), UI_LUFS, 0.36)
+
+
+def sgt_promote():
+    """set down, then a short bowed rise on a fourth (violas over a cello) swelled in, with a snare tap on the way."""
+    hit_ = sgt_tap('k_footstep_wood_1', 2, 'k_wood_light_2', 4, 150, 86, 7, -24)
+    rise = contour(pad([53, 58, 65], 0.5, attack=0.14, lpf=4200, width=0.7, gains=[-1, 0, -3], section=['cello', 'viola', 'viola']), [(0, -26), (0.3, 0), (0.5, -30)])
+    return cue(plate(smix((0, hit_), (0.01, sgt_snare(0.09, 8, -8)), (0.07, rise, -2)), 0.07, 0.55, 7000, 0.01, 300, 1807), UI_LUFS + 0.5, 0.58)
+
+
+def sgt_start():
+    """drill: three marching steps on boards with a muted snare ruffle between, a timpani step under a fourth held in
+    the violas and cellos. ~2.4 s."""
+    step = lambda t, s_, f0, p, g: (t, pan(smix((0, transient('k_footstep_wood_1', s_, 150, 6000, 6, -6, 0.14)), (0, thump(f0, f0 * 0.58, 0.18, 0.05), -6)), p), g)
+    march = smix(step(0.25, -3, 96, -0.3, 0), step(0.68, -1, 104, 0.3, -1), step(1.11, -2, 100, -0.1, -2), step(1.54, 0, 110, 0.3, -2))
+    ruffle = smix(*[(0.43 + k * 0.045, sgt_snare(0.05, 20 + k, -10 - k), 0) for k in range(5)])
+    pad_ = contour(pad([41, 48, 53, 60], 1.5, attack=0.4, lpf=4000, close=3000, width=1.0, gains=[0, -1, -2, -4],
+                       section=['cello', 'cello', 'viola', 'viola']), [(0, -26), (0.5, -3), (0.9, 0), (1.5, -18)])
+    timp = drumhit('vs_timpani_lo', -2, 1.0, 500, 4, -3)
+    x = smix((0, march, -1), (0, widen(ruffle, 0.4), -6), (0.85, pad_, -3), (1.0, timp, -7))
+    x = hall(x, 0.18, 1.6, 4800, 0.02, 160, 1811)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.6)
+
+
+def sgt_victory():
+    """the line holds: four steps in time, a snare ruffle that resolves, a wide chord rises on violas and cellos."""
+    step = lambda t, f0, p, g: (t, pan(smix((0, transient('k_footstep_wood_1', -2, 150, 6000, 6, -6, 0.12)), (0, thump(f0, f0 * 0.58, 0.16, 0.05), -6)), p), g)
+    march = smix(step(0.0, 100, -0.4, 0), step(0.22, 108, 0.4, -1), step(0.44, 116, -0.2, -2), step(0.66, 124, 0.3, -2))
+    chord = pad([41, 48, 53, 60, 65, 69, 72], 2.0, attack=0.55, lpf=4600, close=3400, width=1.2, gains=[0, -1, -2, -3, -3, -5, -6],
+                section=['cello', 'cello', 'cello', 'viola', 'viola', 'violin', 'violin'])
+    chord = contour(chord, [(0, -34), (1.3, 0), (1.7, -3), (2.0, -18)])
+    x = smix((0, widen(march, 0.4), -1), (0.5, chord, -2), (0.7, smix(*[(k * 0.04, sgt_snare(0.05, 40 + k, -10 - k), 0) for k in range(4)]), -5))
+    x = hall(x, 0.22, 2.0, 4600, 0.02, 160, 1812)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def sgt_defeat():
+    thud = LP(cut(S('k_footstep_wood_1'), 0.4, 0.1), 1400)
+    return result([41, 48, 51, 56], 0.7, 2.3, 1500, 420, ['cello', 'cello', 'viola', 'viola'], [0, -2, -3, -5], thud,
+                  contour(sgt_snare(0.5, 60, 0, 900, 4500), [(0, -18), (0.5, -42)]), -14, lufs=ST_LUFS - 1, glide_=-2.0, seed=1813)
+
+
+def sgt_draw():
+    two = smix((0, pan(sgt_tap('k_footstep_wood_1', -4, 'k_wood_light_0', 1, 112, 66, 10), -0.4)),
+               (0.5, pan(sgt_tap('k_footstep_wood_1', -3, 'k_wood_light_4', 0, 112, 66, 11), 0.4)))
+    return result([53, 60, 65], 1.0, 2.0, 3600, 2600, ['cello', 'viola', 'viola'], [0, -2, -5], two,
+                  contour(sgt_snare(0.5, 70, 0, 900, 4500), [(0, -22), (0.5, -42)]), -14, lufs=ST_LUFS - 1, att=0.6, pad_db=-12, hall_=(0.12, 1.0, 3800), seed=1814)
+
+
 
 # ======================================================================= table
 SETS = {
@@ -1144,6 +1473,18 @@ SETS = {
         'game-start': cml_start, 'move-self': cml_move_self, 'move-opponent': cml_move_opponent, 'capture': cml_capture,
         'move-check': cml_move_check, 'castle': cml_castle, 'promote': cml_promote, 'victory': cml_victory,
         'defeat': cml_defeat, 'draw': cml_draw}),
+    'q7wjyqzIcSA': ('q7wjyqzIcSA', 'alf', {
+        'game-start': alf_start, 'move-self': alf_move_self, 'move-opponent': alf_move_opponent, 'capture': alf_capture,
+        'move-check': alf_move_check, 'castle': alf_castle, 'promote': alf_promote, 'victory': alf_victory,
+        'defeat': alf_defeat, 'draw': alf_draw}),
+    'q5YUvZH0_60': ('q5YUvZH0_60', 'sgt', {
+        'game-start': sgt_start, 'move-self': sgt_move_self, 'move-opponent': sgt_move_opponent, 'capture': sgt_capture,
+        'move-check': sgt_move_check, 'castle': sgt_castle, 'promote': sgt_promote, 'victory': sgt_victory,
+        'defeat': sgt_defeat, 'draw': sgt_draw}),
+    'zOxwjTm3cB4': ('zOxwjTm3cB4', 'nn', {
+        'game-start': nn_start, 'move-self': nn_move_self, 'move-opponent': nn_move_opponent, 'capture': nn_capture,
+        'move-check': nn_move_check, 'castle': nn_castle, 'promote': nn_promote, 'victory': nn_victory,
+        'defeat': nn_defeat, 'draw': nn_draw, 'cine-hit': nn_cine_hit, 'jumpscare': nn_jumpscare}),
     'OMs99DNAEHg': ('OMs99DNAEHg', 'jd', {
         'game-start': jd_start, 'move-self': jd_move_self, 'move-opponent': jd_move_opponent, 'capture': jd_capture,
         'move-check': jd_move_check, 'castle': jd_castle, 'promote': jd_promote, 'victory': jd_victory,
@@ -1166,3 +1507,8 @@ for _id, (_dir, _pre, _ev) in SETS.items():
 for _n, _fn in (('jd_step', jd_step), ('jd_morph', jd_morph), ('jd_take', jd_take)):
     RECIPES[_n] = _fn
     OUT[_n] = 'assets/modes/OMs99DNAEHg/%s.mp3' % _n
+
+# Noname's own cues (SCP-2521): extra files, wired by hand into the mode's sounds map (names nn_step / nn_vanish)
+for _n, _fn in (('nn_step', nn_step), ('nn_vanish', nn_vanish)):
+    RECIPES[_n] = _fn
+    OUT[_n] = 'assets/modes/zOxwjTm3cB4/%s.mp3' % _n

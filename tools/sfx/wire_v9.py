@@ -28,7 +28,7 @@ def wire(mid, add):
         if not new:
             return 0
         body = m.group(2).rstrip()
-        rep = '%ssounds: {%s, %s },' % (m.group(1), body, entries(new))
+        rep = '%ssounds: {%s%s },' % (m.group(1), (body + ', ') if body.strip() else ' ', entries(new))
         src = src[:m.start()] + rep + src[m.end():]
     else:
         b = re.search(r"^(\s*)bot: .*\n", src, re.M)

@@ -1,0 +1,8 @@
+zOxwjTm3cB4 "Chess, But █████ █████ ██ ████████" = SCP-2521 (iwantcheckmate, 2026-12-06), built 2026-12-06 by Hark (maintainer).
+
+noname.png (512x512 RGBA): iwantcheckmate.com's own Noname silhouette, https://iwantcheckmate.com/challenges/scp-2521/noname.png
+  (2000x2000 RGBA, fetched 2026-12-06), LANCZOS-downscaled, no other edits. The same drawing the video's thumbnail and stills
+  show (maxresdefault, maxres1, maxres2). Clean alpha (corner pixels 0), checked on black, white and the tan board.
+thumb.jpg (640x360): the video's own YouTube thumbnail, https://i.ytimg.com/vi/zOxwjTm3cB4/maxresdefault.jpg, LANCZOS, q86.
+nn_*.mp3: tools/sfx/modes_v9.py set 'nn' (CC0 sources only; v9_gate: no struck ring). Nobody has listened to them yet.
+Board colours: #e8d3b4 / #af8464 sampled from the video still maxres2.

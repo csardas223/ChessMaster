@@ -1,0 +1,53 @@
+{
+ "id": "q7wjyqzIcSA",
+ "title": "How Much is an Alfil Worth?",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "explainer_short",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/shorts/q7wjyqzIcSA",
+  "date": "2026-12-05",
+  "published": "2026-12-05 7:20 PM ET",
+  "duration_s": 23,
+  "views": 62712,
+  "views_as_of": "2026-12-06 (watch page)",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "summary": "23-second explainer Short in the 'How much is X worth?' series. You might think an alfil is worth three points because it moves diagonally like a bishop, but it can only jump exactly two squares, so it reaches 'half of half of half of the board'. In Chaturanga (the alfil as the elephant) some say it is worth even less than a pawn, the most useless chess piece. The transcript is cut off after 'So even though' (79 words).",
+ "rules": [
+  "Alfil = (2,2) leaper: eight diagonal jumps of exactly two squares, over anything (0:06 'jumping exactly two squares').",
+  "It stays on one eighth of the board: file and rank parity never change (0:10 'half of half of half').",
+  "No game is played; the playable mode (inferred): normal chess with both bishops of each side replaced by alfils, standard checkmate, promotion to Q/R/N/alfil."
+ ],
+ "board": {
+  "files": 8,
+  "ranks": 8,
+  "light": "#f2dab7",
+  "dark": "#b38a69",
+  "notes": "thumbnail and stills: the same tan checker as the Camel and Grasshopper Shorts, a narrow board column between dark side panels."
+ },
+ "pieces": {
+  "set": "chess.com variant art",
+  "custom_pieces": [
+   {
+    "name": "Alfil",
+    "symbol": "V",
+    "moves": "A",
+    "look": "pawn-like head with three balls over a pawn body, chess.com's Alfil (assets/img/fairy/alfil_w.png / alfil_b.png), the drawing the video shows"
+   }
+  ]
+ },
+ "sources": [
+  "watch-page transcript via web_fetch (2026-12-06)",
+  "thumbnail + maxres1/2/3 stills (research/ref/q7wjyqzIcSA/)",
+  "art: chess.com variants.js [Ye.Alfil] rendered by tools/short_art.py, compared by eye to the video: same drawing"
+ ],
+ "inferred": [
+  "bishops-as-alfils setup",
+  "bot strength (built-in search, depth 3)",
+  "promotion choices Q/R/N/alfil",
+  "alfil value 150 cp"
+ ],
+ "sound": "own set 'alf' (tools/sfx/modes_v9.py): a stepping skip on log drum and timpani, stone and gravel, low organ C under cello fifths; nobody has listened to it yet"
+}

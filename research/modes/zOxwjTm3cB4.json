@@ -1,0 +1,55 @@
+{
+ "id": "zOxwjTm3cB4",
+ "title": "Chess, But █████ █████ ██ ████████",
+ "creator": "iwantcheckmate",
+ "category": "Horror Chess",
+ "kind": "variant_video",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=zOxwjTm3cB4",
+  "date": "2026-12-06",
+  "published": "2026-12-06 7:00 ET",
+  "duration_s": 376,
+  "views": 6159,
+  "views_as_of": "2026-12-06 (watch page, ~1.5 h after upload)",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "summary": "One game, White (the creator, a purple king avatar) vs Stockfish (3600). A neutral black silhouette with a red heart ('Noname', SCP-2521) stands on e4 and erases every piece on the eight squares around it after every move. The creator plays a strange opening (c4, Na3, fianchettoes, castles kingside), drags Stockfish's pieces into the middle of the board where Noname erases them, and wins by Rd8# after a long attack.",
+ "rules": [
+  "Noname starts on e4 (site game.js: noname = {f:4, r:4}; thumbnail, stills).",
+  "It is a solid obstacle: nothing can land on it or pass through it, and it cannot be captured (site pseudo(): never a target, sliders stop at it).",
+  "After EVERY move by either side, every piece on the 8 squares around it vanishes (site resolveAura(): a 300 ms scale 1 -> 0; both colours, pawns and kings alike). Video 2:00-5:00: pieces dragged into the centre 'get eliminated', 'an accidental disappearance of the pawn', the king 'automatically eliminated in one turn'.",
+  "After each BLACK move a hidden counter of 2 to 5 Black moves runs down (site randomInterval() = 2 + floor(random*4), roundsLeft). At 0 Noname steps to a random EMPTY neighbouring square (one king step, never a capture), the aura erases what is now around it, and a new counter starts. With no empty neighbour it stays and the counter restarts.",
+  "A king that vanishes loses; both kings vanishing at once is a draw (site finish type 'removed' / 'draw').",
+  "The site has no check rule: pseudo-legal moves, a king can be left in check and capturing the king wins (the engine 'takes the king when it can'; video 5:16 'my king is currently in check ... I'll take you first'). No legal move left = draw. Castling needs only empty squares (site).",
+  "En passant, promotion (Q R B N), 50-move and threefold draws as in chess (site).",
+  "Stockfish in the site is Fairy-Stockfish for ~1 s that scores each candidate over Noname's possible hops (an expected value); here the built-in search ranks and its candidates are re-scored for what the aura erases (botPick)."
+ ],
+ "board": {
+  "files": 8,
+  "ranks": 8,
+  "light": "#e8d3b4",
+  "dark": "#af8464",
+  "notes": "sampled from maxres2; the creator's site CSS; Staunty pieces (the site's /pieces/*.svg)."
+ },
+ "characters": {
+  "player": "You (purple king avatar, as in the other iwantcheckmate modes)",
+  "opponent": "Stockfish (3600), trout avatar",
+  "neutral": "Noname: black silhouette with a red heart, the site's noname.png (2000 px RGBA)"
+ },
+ "art": [
+  "assets/modes/zOxwjTm3cB4/noname.png = iwantcheckmate.com/challenges/scp-2521/noname.png, 512 px, unmodified apart from the downscale",
+  "thumb.jpg / featured-*.jpg = the video's own YouTube thumbnail and stills (research/ref/zOxwjTm3cB4/)"
+ ],
+ "sources": [
+  "iwantcheckmate.com/challenges/scp-2521/ (index.html, game.js, noname.png; read 2026-12-06)",
+  "watch-page transcript (6:16) via web_fetch",
+  "thumbnail + maxres1/2/3 stills (research/ref/zOxwjTm3cB4/)"
+ ],
+ "inferred": [
+  "That the redacted video IS SCP-2521: the site page's title is redacted too (different block counts); matched by rules and by the id 'scp-2521' on the creator's list. The narration never says the SCP number.",
+  "The faint pink wash on the eight aura squares: the video's explainer shows them pink (maxres1), the game page does not draw them; kept here so a phone player sees the danger squares.",
+  "The bot (built-in search with aura re-scoring) is weaker than the site's Fairy-Stockfish."
+ ],
+ "sound": "own set 'nn' (tools/sfx/modes_v9.py): a heartbeat, hollow felt and wood, reversed cloth for what it erases, organ-pipe low D# under a bowed minor second; nobody has listened to it yet"
+}

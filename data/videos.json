@@ -1,5 +1,35 @@
 [
 {
+"id": "zOxwjTm3cB4",
+"title": "Chess, But [REDACTED]",
+"category": "Horror Chess",
+"creator": "iwantcheckmate",
+"date": "2026-12-06",
+"views": 6159,
+"dur": 376,
+"teaser": "A silhouette with a red heart stands on e4 and cannot be captured. After every move, every piece next to it vanishes, kings included, and every few of Stockfish's moves it steps to a new square."
+},
+{
+"id": "q5YUvZH0_60",
+"title": "How Much is a Sergeant Worth?",
+"category": "Challenges & Odds",
+"creator": "iwantcheckmate",
+"date": "2026-12-06",
+"views": 4843,
+"dur": 59,
+"teaser": "A 59-second explainer: a sergeant steps and captures forward and diagonally forward, a pawn and its mirror in one piece, so it forks three squares and chains into a wall. Every pawn is a sergeant here."
+},
+{
+"id": "q7wjyqzIcSA",
+"title": "How Much is an Alfil Worth?",
+"category": "Challenges & Odds",
+"creator": "iwantcheckmate",
+"date": "2026-12-05",
+"views": 62712,
+"dur": 23,
+"teaser": "A 23-second explainer: an alfil jumps exactly two squares diagonally, so it reaches an eighth of the board and is arguably the most useless piece. Every bishop is an alfil here."
+},
+{
 "id": "OMs99DNAEHg",
 "title": "Chess, But SCP-2852 is Everybody and Nobody at Once",
 "category": "Horror Chess",

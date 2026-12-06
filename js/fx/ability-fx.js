@@ -272,6 +272,18 @@
     { duration: dur, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' }).then(function () { t.remove(); });
   };
 
+  /* vanish: { at, piece (img src), duration_ms } - a piece that was just removed from the state shrinks to nothing on its
+     own square (scale 1 -> 0, linear, as iwantcheckmate.com's SCP-2521 does when its aura erases a piece). One-shot. */
+  P.fx_vanish = function (e, info) {
+    var at = this._resolve(e.at, info); if (typeof at !== 'number' || !e.piece) return;
+    var t = this._tile(this._fxLayer(e), at, 'fx-abl-vanish', { overflow: 'visible', zIndex: 2 }); if (!t) return;
+    var img = document.createElement('img'); img.alt = ''; img.src = e.piece; img.draggable = false;
+    Object.assign(img.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'contain', pointerEvents: 'none' });
+    t.appendChild(img);
+    if (this.reduced()) return anim(img, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'both' }).then(function () { t.remove(); });
+    return anim(img, [{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: e.duration_ms || 300, easing: 'linear', fill: 'both' }).then(function () { t.remove(); });
+  };
+
   /* confetti: { at, color (ring + square flash), colors (paper flecks), count, radius (squares), duration_ms } - one
      celebration pulse from a square (the Brilliant Move Hunt's "!!" moment, 3eP9gACPu-E): the square flashes once
      beneath the piece, one ring opens out to `radius` squares and fades, and `count` flat paper flecks are thrown out

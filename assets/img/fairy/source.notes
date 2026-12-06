@@ -10,3 +10,7 @@ XiangqiHorse templates [Ye.Alibaba] / [Ye.DabbabaRider] / [Ye.XiangqiHorse] of h
 current (4th) theme block, rendered 512x512 by tools/sov_art.py (m-art method, #f9f9f9 / #42413f). They match the video's
 pieces (Qkj02_53ZBk stills maxres3 + thumbnail). The Sovereigns Wazir is wazir_*.png above (pixel-identical render). (c) Chess.com,
 copied because the video shows it (owner decision 2026-11-26).
+hark-short 2026-12-06: alfil_w/_b.png and sergeant_w/_b.png = chess.com's Alfil and Sergeant templates [Ye.Alfil] / [Ye.Sergeant] of
+https://www.chess.com/r2/client-packages/variants/2026.11.4/variants.js, current (4th) theme block, rendered 512x512 by tools/short_art.py
+(m-art method, #f9f9f9 / #42413f). They match the drawings in the two Shorts (q7wjyqzIcSA, q5YUvZH0_60 stills). (c) Chess.com, copied because
+the videos show it (owner decision 2026-11-26).

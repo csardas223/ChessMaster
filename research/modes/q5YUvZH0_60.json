@@ -1,0 +1,55 @@
+{
+ "id": "q5YUvZH0_60",
+ "title": "How Much is a Sergeant Worth?",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "explainer_short",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/shorts/q5YUvZH0_60",
+  "date": "2026-12-06",
+  "published": "2026-12-06 7:00 ET",
+  "duration_s": 59,
+  "views": 4843,
+  "views_as_of": "2026-12-06 (watch page)",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "summary": "59-second explainer Short. You might think a sergeant is worth one point (it moves forward and captures diagonally like a pawn), but it can also capture straight forward (so it can take the piece blocking its promotion and become a queen) and move diagonally without capturing (so it goes round its own pieces). A pawn plus those two moves already exists: the barrelina (moves diagonally, captures straight forward); a pawn combined with its exact opposite gives a sergeant. A second way: a soldier (moves and captures forward only, never leaves its file) plus a stone general (moves and captures diagonally forward only, never changes square colour). A sergeant can fork three pieces at once and several in a row make an impenetrable fortress. Cut off after 'So even though'.",
+ "rules": [
+  "Sergeant: moves AND captures one square straight forward or diagonally forward (0:00-0:30, 0:33-0:53).",
+  "It can capture the piece blocking its promotion and promote (0:08-0:12).",
+  "It forks three squares at once (0:53) and a chain of sergeants is a wall (0:55).",
+  "No game is played; the playable mode (inferred): normal chess with all sixteen pawns as sergeants, with the standard sergeant's double step from the start square (chessvariants.org Piececlopedia; the video does not mention it), no en passant, promotion Q/R/B/N."
+ ],
+ "board": {
+  "files": 8,
+  "ranks": 8,
+  "light": "#f2dab7",
+  "dark": "#b38a69",
+  "notes": "the same tan checker; stills maxres1/2 show the sergeant on a 3-wide strip."
+ },
+ "pieces": {
+  "set": "chess.com variant art",
+  "custom_pieces": [
+   {
+    "name": "Sergeant",
+    "symbol": "P",
+    "moves": "fWfFifmnD",
+    "look": "white pawn-like body with a stacked-chevron head, chess.com's Sergeant (assets/img/fairy/sergeant_w.png / sergeant_b.png), the drawing the video shows"
+   }
+  ]
+ },
+ "sources": [
+  "watch-page transcript via web_fetch (2026-12-06)",
+  "thumbnail + maxres1/2/3 stills (research/ref/q5YUvZH0_60/)",
+  "chessvariants.org Piececlopedia: Sergeant (movement, double step)",
+  "art: chess.com variants.js [Ye.Sergeant] rendered by tools/short_art.py, same drawing as the video"
+ ],
+ "inferred": [
+  "pawns-as-sergeants setup",
+  "double step on the first move (standard sergeant; not in the video)",
+  "bot strength (built-in search, depth 3)",
+  "sergeant value 130 cp"
+ ],
+ "sound": "own set 'sgt' (tools/sfx/modes_v9.py): marching steps on boards, a muted snare of noise and leather, violas in a fourth; nobody has listened to it yet"
+}
