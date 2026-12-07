@@ -51,6 +51,7 @@ TONE = {
     'nn': lambda x: shelf(shelf(peq(peq(x, 90, 5.0, 0.8), 1800, -5.0, 0.9), 4800, -10.0, 'high'), 40, 2.0, 'low'),      # a hollow chest, close, dark
     'alf': lambda x: shelf(shelf(peq(peq(x, 120, 7.0, 0.8), 900, -3.0, 0.9), 4200, -9.0, 'high'), 55, 1.0, 'low'),     # stone, heavy, slow
     'sgt': lambda x: shelf(shelf(peq(peq(x, 2200, 5.0, 0.9), 320, -6.0, 0.8), 7500, 3.0, 'high'), 100, -7.0, 'low'),    # dry, drilled, upright
+    'si': lambda x: shelf(shelf(peq(peq(x, 1900, 5.0, 1.2), 650, -6.0, 0.8), 9000, 2.0, 'high'), 90, -5.0, 'low'),      # cold, exact, a little nasal
     'cml': lambda x: shelf(shelf(peq(peq(x, 150, 8.0, 0.8), 1400, -6.0, 0.9), 3800, -11.0, 'high'), 60, -2.0, 'low'),     # dry, sandy, warm hide
 }
 
@@ -1432,6 +1433,126 @@ def sgt_draw():
 
 
 # ======================================================================= table
+
+# ======================================================================= SCP-1875 (3YnsJ9oG6Ds): an engine that plays at
+# a random strength and sometimes cheats. Cold and exact: dry knocks on stone and paper, a thin high string pair a tritone apart
+# that never resolves (the engine "between" ratings), and a STUTTER: one short knock repeated with the gaps shrinking,
+# the way the glitch move repeats itself before it lands. Nothing rings.
+def si_tap(src='k_book_place_1', s=0, stone='fs743246_stone', ss=-6, f0=150, f1=88, seed=0, airy=-27):
+    tr = smix((0, transient(src, s, 220, 7500, 6, -7, 0.09)), (0.002, transient('k_wood_light_2', ss + 3, 260, 6500, 5, -9, 0.07), -9),
+              (0, click(0.002, 2600, 7500, 1700 + seed), -17))
+    x = smix((0, widen(tr, 0.15)), (0.001, body('sine', f0, f1, 0.12, 0.04), -8), (0.003, air(0.08, 4200, 2400, 0.02, 1300, 1700 + seed), airy))
+    return room(x, 0.05, 0.25, 1700 + seed)
+
+
+def si_stutter(n=5, gap0=0.11, shrink=0.72, f0=140, seed=0, g0=0):
+    """one knock repeated n times, the gaps shrinking and every repeat a little lower: a sample that will not let go."""
+    t, gap, ev = 0.0, gap0, []
+    for i in range(n):
+        ev.append((t, si_tap('k_book_place_1', -2 - i, 'fs743246_stone', -6, f0 * (0.93 ** i), f0 * 0.55 * (0.93 ** i), seed + i, -30), g0 - 1.4 * i))
+        t += gap; gap *= shrink
+    return smix(*ev)
+
+
+def si_move_self():
+    return cue(si_tap('k_book_place_1', -1, 'fs743246_stone', -6, 160, 92, 1), UI_LUFS, 0.28)
+
+
+def si_move_opponent():
+    a = si_tap('k_book_place_1', 1, 'fs743246_stone', -5, 128, 74, 2, -25)
+    return cue(smix((0, a), (0.06, si_tap('k_card_place_1', -4, 'fs743246_stone', -9, 104, 60, 3, -30), -9)), UI_LUFS - 0.5, 0.34)
+
+
+def si_capture():
+    """taken: a dry slap, the stone dragged a short way, and a two-step stutter on the way down."""
+    tr = smix((0, transient('k_punch_medium_0', -2, 140, 5200, 7, -6, 0.1)), (0.002, transient('fs743246_stone', 0, 200, 5600, 6, -8, 0.09), -6))
+    gr = pan(BP(cut(S('fs569746_gravel'), 0.22, 0.1), 600, 4200), -0.4)
+    x = smix((0, widen(tr, 0.3)), (0.001, body('sine', 96, 46, 0.2, 0.06), -4), (0.03, gr, -4), (0.14, si_tap('k_book_place_1', -3, 'fs743246_stone', -7, 120, 64, 5, -28), -8))
+    return cue(room(x, 0.07, 0.35, 1721), UI_LUFS + 0.5, 0.46)
+
+
+def si_move_check():
+    """check: the pair of knocks, then the stutter starts and is cut dead."""
+    x = smix((0, si_tap('k_book_place_1', 0, 'fs743246_stone', -4, 170, 100, 6)), (0.17, si_stutter(3, 0.09, 0.7, 130, 20), -3))
+    return cue(room(x, 0.07, 0.35, 1722), UI_LUFS + 0.5, 0.58)
+
+
+def si_castle():
+    return cue(castle_of(si_tap('k_book_place_1', 1, 'fs743246_stone', -5, 140, 80, 8), si_tap('k_card_place_1', -2, 'fs743246_stone', -8, 118, 70, 9), 'k_card_slide_2', -13), UI_LUFS, 0.38)
+
+
+def si_promote():
+    """set down, then a thin string pair a tritone apart leaning upward and stopping short."""
+    hit_ = si_tap('k_book_place_1', 2, 'fs743246_stone', -4, 190, 100, 10, -25)
+    rise = contour(pad([62, 68], 0.46, attack=0.12, lpf=4200, width=0.6, gains=[0, -2], section=['violin', 'viola']), [(0, -28), (0.3, 0), (0.46, -32)])
+    return cue(plate(smix((0, hit_), (0.05, rise, -3), (0.06, si_stutter(2, 0.1, 0.7, 150, 30), -8)), 0.06, 0.5, 5200, 0.01, 280, 1723), UI_LUFS + 0.5, 0.58)
+
+
+def si_drone(d):
+    h = smix((0, LP(cut(S('v_organ_F#2'), d, 0.2), 700)), (0, LP(cut(S('v_organ_C3'), d, 0.2), 520), -9))
+    return contour(h, [(0, -42), (0.5, -17), (d - 0.7, -17), (d, -42)])
+
+
+def si_start():
+    """a rating that will not settle: a low organ F# with a C on top (a tritone), the stutter runs twice and each time lands
+    one beat later than it should, thin strings hold the pair open. ~2.7 s."""
+    air_ = contour(BP(cut(S('fs146932_wind', onset=False), 2.4, 0.4), 1200, 6200), [(0, -44), (0.5, -14), (1.6, -12), (2.4, -44)])
+    st = smix((0.08, si_stutter(5, 0.12, 0.74, 150, 40), -1), (1.2, si_stutter(4, 0.15, 0.78, 118, 50), -3))
+    cl = contour(pad([41, 47, 65, 71, 77], 1.5, attack=0.45, lpf=3600, width=0.9, gains=[0, -2, -3, -4, -6], section=['cello', 'cello', 'violin', 'violin', 'violin']), [(0, -30), (0.5, -4), (1.0, 0), (1.5, -20)])
+    x = smix((0, si_drone(2.6), -14), (0, widen(air_, 0.5), -9), (0, st, -2), (1.0, cl, -3))
+    x = hall(x, 0.2, 1.8, 3400, 0.02, 160, 1731)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS - 1, 's', max_len=2.9)
+
+
+def si_victory():
+    """beaten at its own game: the stutter finally runs clean, the tritone resolves up into a wide open chord."""
+    chord = pad([36, 43, 55, 60, 67, 72, 76], 2.0, attack=0.55, lpf=6000, close=4800, width=1.2, gains=[0, -1, -2, -3, -3, -5, -6],
+                section=['cello', 'cello', 'cello', 'cello', 'viola', 'violin', 'violin'])
+    chord = contour(chord, [(0, -34), (1.3, 0), (1.7, -3), (2.0, -18)])
+    x = smix((0, si_stutter(4, 0.2, 1.0, 190, 60), 0), (0.6, chord, -1))
+    x = hall(x, 0.22, 2.0, 4200, 0.02, 160, 1732)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def si_defeat():
+    """the 4000 move: a stutter that runs out of room, a long gap, a low fall on a tritone that is cut off."""
+    knock = si_stutter(4, 0.18, 0.62, 110, 70)
+    return result([32, 38, 44, 50], 1.2, 2.7, 1000, 320, ['cello', 'cello', 'cello', 'viola'], [0, -1, -4, -6], knock,
+                  contour(BP(cut(S('fs146932_wind', onset=False), 2.0, 0.5), 160, 1600), [(0, -42), (1.0, -17), (2.0, -44)]), -16, lufs=ST_LUFS - 1, att=0.8, glide_=-3.0, seed=1733)
+
+
+def si_draw():
+    two = smix((0, pan(si_tap('k_book_place_1', -4, 'fs743246_stone', -6, 130, 76, 12), -0.5)),
+               (0.66, pan(si_tap('k_card_place_1', -2, 'fs743246_stone', -8, 106, 62, 13), 0.5)))
+    return result([45, 51, 69, 75], 1.5, 2.3, 1500, 900, ['cello', 'cello', 'violin', 'viola'], [0, -3, -4, -8], two,
+                  si_drone(1.4), -20, lufs=ST_LUFS - 1, att=1.2, pad_db=-12, hall_=(0.1, 0.8, 3200), seed=1734)
+
+
+def si_cine_hit():
+    x = smix((0.02, si_stutter(3, 0.14, 0.7, 200, 80, 4), 0), (0.03, sub(38, 28, 0.2, 1.6, 0.6), -4),
+             (0.05, contour(LP(cut(S('v_organ_C2'), 1.2, 0.2), 260), [(0, -4), (1.2, -40)]), -6),
+             (0.1, contour(BP(cut(S('fs189779_boom'), 1.2, 0.2), 60, 900), [(0, -8), (1.1, -40)]), -8))
+    return master(lead(hall(x, 0.12, 1.2, 1800, 0.02, 150, 1735)), HIT_LUFS, 's', max_len=1.7)
+
+
+def si_jumpscare():
+    """a loud knock that repeats itself faster and faster until it is one buzz, then a single dry slap."""
+    st = si_stutter(7, 0.1, 0.62, 100, 90, 2)
+    rush = contour(BP(swell_rev('fs446010_backwoosh', -2, 0.5), 500, 6500), [(0, -34), (0.45, -2), (0.5, -40)])
+    slap = smix((0, transient('k_punch_heavy_1', -3, 130, 5800, 8, -2, 0.12)), (0, thump(58, 38, 0.14, 0.05), -4))
+    x = smix((0, widen(st, 0.6)), (0, subdrop(42, 24, 0.8, 0.5), -8), (0.35, rush, -3), (0.88, widen(slap, 0.5), -2))
+    return master(lead(hall(x, 0.1, 0.8, 3200, 0.01, 150, 1736)), SCARE_LUFS, 's', max_len=1.6)
+
+
+def si_glitch():
+    """the over-4000 move: a reversed rush pulled into a tight stutter of knocks that closes up and lands as one heavy hit."""
+    rush = contour(BP(swell_rev('fs60013_whoosh', -3, 0.4), 500, 5200), [(0, -34), (0.36, -3), (0.4, -42)])
+    land = smix((0, transient('k_punch_heavy_1', -2, 120, 5400, 8, -3, 0.12)), (0, thump(64, 40, 0.2, 0.06), -3), (0, click(0.004, 1800, 6500, 1737), -14))
+    x = smix((0, widen(rush, 0.5), -3), (0.05, si_stutter(5, 0.07, 0.8, 170, 100), -6), (0.42, widen(land, 0.3), -1), (0.42, subdrop(48, 28, 0.5, 0.3), -9))
+    return cue(room(x, 0.07, 0.35, 1738), UI_LUFS + 1.5, 0.9)
+
 SETS = {
     # id: (asset dir, prefix, {event: recipe or existing file})
     'Qkj02_53ZBk': ('Qkj02_53ZBk', 'sov', {
@@ -1489,6 +1610,10 @@ SETS = {
         'game-start': jd_start, 'move-self': jd_move_self, 'move-opponent': jd_move_opponent, 'capture': jd_capture,
         'move-check': jd_move_check, 'castle': jd_castle, 'promote': jd_promote, 'victory': jd_victory,
         'defeat': jd_defeat, 'draw': jd_draw, 'cine-hit': jd_cine_hit, 'jumpscare': jd_jumpscare}),
+    '3YnsJ9oG6Ds': ('3YnsJ9oG6Ds', 'si', {
+        'game-start': si_start, 'move-self': si_move_self, 'move-opponent': si_move_opponent, 'capture': si_capture,
+        'move-check': si_move_check, 'castle': si_castle, 'promote': si_promote, 'victory': si_victory,
+        'defeat': si_defeat, 'draw': si_draw, 'cine-hit': si_cine_hit, 'jumpscare': si_jumpscare}),
 }
 
 SHORT = {'game-start': 'start', 'move-self': 'move', 'move-opponent': 'move_opp', 'capture': 'capture', 'move-check': 'check',
@@ -1512,3 +1637,7 @@ for _n, _fn in (('jd_step', jd_step), ('jd_morph', jd_morph), ('jd_take', jd_tak
 for _n, _fn in (('nn_step', nn_step), ('nn_vanish', nn_vanish)):
     RECIPES[_n] = _fn
     OUT[_n] = 'assets/modes/zOxwjTm3cB4/%s.mp3' % _n
+
+# SCP-1875's own cue (the over-4000 glitch move): extra file wired by hand (name si_glitch)
+RECIPES['si_glitch'] = si_glitch
+OUT['si_glitch'] = 'assets/modes/3YnsJ9oG6Ds/si_glitch.mp3'

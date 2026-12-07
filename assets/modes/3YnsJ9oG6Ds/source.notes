@@ -1,0 +1,10 @@
+3YnsJ9oG6Ds "Chess, But SCP-1875 Is a 4000 ELO Engine" (iwantcheckmate, 2026-12-07), built 2026-12-07 by Hark (maintainer).
+
+scp1875.png (256x256): the two SCP faces cut from the video's own YouTube thumbnail
+  (https://i.ytimg.com/vi/3YnsJ9oG6Ds/maxresdefault.jpg, 1280x720, copy in research/ref/3YnsJ9oG6Ds/): the two tile colours were keyed
+  out by saturation, the largest shape kept, holes filled, edge eroded 1 px and softened 0.9 px, then set on #282725 and cropped square.
+  Shown as the opponent avatar (the video's avatar is a small crop of the same faces).
+scp1875-scare.png (512 px wide RGBA): the same cut with transparency, used for the horror intro / loss scare.
+thumb.jpg (640x360): the video's own YouTube thumbnail, LANCZOS, q86.
+Piece art: assets/pieces/staunty (the site's and the video's set), shared, see LICENSES.md.
+Sounds: tools/sfx/modes_v9.py set 'si' + si_glitch (CC0 sources only; nobody has listened).

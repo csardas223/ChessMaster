@@ -1,0 +1,50 @@
+{
+ "id": "3YnsJ9oG6Ds",
+ "title": "Chess, But SCP-1875 Is a 4000 ELO Engine",
+ "creator": "iwantcheckmate",
+ "category": "Horror Chess",
+ "kind": "chess_variant",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=3YnsJ9oG6Ds",
+  "date": "2026-12-07",
+  "published": "2026-12-07 7:00 AM EST (channel RSS)",
+  "duration_s": 798,
+  "views": 5446,
+  "views_as_of": "2026-12-07 ~08:35 ET (watch page)",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "site": {
+  "url": "https://iwantcheckmate.com/challenges/scp-1875/",
+  "read": "2026-12-07 ~08:35 ET: the challenge list (main-Or4F-sFC.js) has no SCP-1875 entry; the URL serves the SPA shell only",
+  "status": "NOT PUBLISHED YET. Re-check each day; when it appears its game.js (how often the over-4000 move comes, which piece jumps, timings) replaces the inferred parts."
+ },
+ "summary": "Standard chess, player White vs SCP-1875 as Black. SCP-1875 plays every move at a random strength between 800 and 2500 Elo (average about 1450) and sometimes over 4000: impossible moves where a Black piece lands on a White rook. Two games shown: lost (queen takes the h1 rook at move 2, a Black queen on a1 later threatens mate on b2), won by mate (game 2, Qc6 then Qd6).",
+ "rules": [
+  "0:01-0:11 'SCP-1875 plays between 800 ELO and 2500 ELO moves, and sometimes they're over 4,000 ELO.'",
+  "0:16-0:22 White = player, SCP-1875 plays Black instead of the fish.",
+  "1:02-1:20 move 2: 'my rook is gone ... its queen is on the back rank next to my king' (Black queen d8 -> White rook square h1; still frame maxres2 shows the Black queen on h1, no White rook there).",
+  "5:52-6:12 game 1: 'why do I have one black queen where my rooks are supposed to be?' ... 'targeted by this pawn that has again 4,000 ELO' ... 'a1 ... queen takes b2 is mate' (a Black piece on a1 on a White rook's square).",
+  "8:50-ish 'the average ELO that it plays at is what, like 1450 or something' -> low-leaning roll.",
+  "Everything else is normal chess (castling queenside, promotion, mate)."
+ ],
+ "implementation": {
+  "elo": "each Black move rolls 800 + 1700 * u^1.5 Elo (mean ~1480, rounded to 10) and the built-in search picks by that strength (CM.bot.pickByStrength); a hanging king is always taken",
+  "glitch": "6% of Black moves from ply 2 on: a Black non-king piece jumps onto a White rook (slides across the board), takes it; a pawn landing on rank 1 queens; the jump with the best static score is chosen (material, promotion, check, not left en prise); a jump that leaves Black's own king in check is never made; it needs a White rook, otherwise a normal move",
+  "ui": "opponent card 'SCP-1875 (???)' with a Russian flag and the two-faces avatar cut from the thumbnail; status line names the last move's Elo; toast + pulses on both squares + si_glitch sound on the jump"
+ },
+ "inferred": [
+  "how often the over-4000 move comes (6%; the video shows 2 in ~45 Black moves)",
+  "which piece jumps (the video shows a queen on h1 and a piece on a1; the choice here is the best-scoring jump)",
+  "only rooks are targets (the two shown cases)",
+  "Elo distribution shape"
+ ],
+ "art": {
+  "avatar": "assets/modes/3YnsJ9oG6Ds/scp1875.png (cut from the video's thumbnail, two faces on #282725)",
+  "scare": "assets/modes/3YnsJ9oG6Ds/scp1875-scare.png",
+  "pieces": "Staunty",
+  "board": "#f0d8b4 / #b58763 (stills maxres1/2)",
+  "ref": "research/ref/3YnsJ9oG6Ds/"
+ },
+ "sounds": "tools/sfx/modes_v9.py set 'si' + si_glitch (CC0 sources only; nobody has listened)"
+}

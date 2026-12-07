@@ -22,19 +22,20 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: 'zOxwjTm3cB4',   /* SCP-2521 (video 2026-12-06); replaced SCP-2852 (OMs99DNAEHg, 2026-12-05; its art stays in assets/lobby/featured-OMs99DNAEHg*) */
+    id: '3YnsJ9oG6Ds',   /* SCP-1875 (video 2026-12-07); replaced SCP-2521 (zOxwjTm3cB4, 2026-12-06; its art stays in assets/lobby/featured-zOxwjTm3cB4*) */
     eyebrow: 'New mode',
-    title: 'Chess, But [REDACTED]',   /* the video's title is redacted on YouTube (Chess, But █████ █████ ██ ████████); the blocks draw as white slabs in the pixel font, so the lobby says [REDACTED] */
-    teaser: 'A silhouette with a red heart stands on e4 and cannot be captured. After every move, every piece next to it vanishes, kings included, and every few Stockfish moves it steps somewhere new.',
-    meta: 'Horror Chess · vs Stockfish',
-    art: 'assets/lobby/featured-zOxwjTm3cB4.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-zOxwjTm3cB4-640.jpg',  /* 640x360 */
-    frames: [['assets/lobby/featured-zOxwjTm3cB4-f1.jpg', 'assets/lobby/featured-zOxwjTm3cB4-f1-640.jpg'],
-      ['assets/lobby/featured-zOxwjTm3cB4-f2.jpg', 'assets/lobby/featured-zOxwjTm3cB4-f2-640.jpg']],
+    title: 'Chess, But SCP-1875 Is a 4000 ELO Engine',   /* the video's title (RSS), minus the glitch marks */
+    teaser: 'Black plays at a random strength between 800 and 2500 Elo on every move. Sometimes it plays one no rating could: a piece jumps onto your rook and takes it.',
+    meta: 'Horror Chess · vs SCP-1875',
+    art: 'assets/lobby/featured-3YnsJ9oG6Ds.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-3YnsJ9oG6Ds-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-3YnsJ9oG6Ds-f1.jpg', 'assets/lobby/featured-3YnsJ9oG6Ds-f1-640.jpg'],
+      ['assets/lobby/featured-3YnsJ9oG6Ds-f2.jpg', 'assets/lobby/featured-3YnsJ9oG6Ds-f2-640.jpg']],
     family: 'Horror Chess',
-    opponent: 'Stockfish', rating: 3600,
-    date: '2026-12-06'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    opponent: 'SCP-1875', rating: '???',
+    date: '2026-12-07'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
+
 
   H.config = FEATURED;
   /* lobby.js reads this to drop its "new video" strip and keep the featured mode out of "Recommended" */
