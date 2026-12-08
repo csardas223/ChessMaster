@@ -52,6 +52,7 @@ TONE = {
     'alf': lambda x: shelf(shelf(peq(peq(x, 120, 7.0, 0.8), 900, -3.0, 0.9), 4200, -9.0, 'high'), 55, 1.0, 'low'),     # stone, heavy, slow
     'sgt': lambda x: shelf(shelf(peq(peq(x, 2200, 5.0, 0.9), 320, -6.0, 0.8), 7500, 3.0, 'high'), 100, -7.0, 'low'),    # dry, drilled, upright
     'si': lambda x: shelf(shelf(peq(peq(x, 1900, 5.0, 1.2), 650, -6.0, 0.8), 9000, 2.0, 'high'), 90, -5.0, 'low'),      # cold, exact, a little nasal
+    'dm': lambda x: shelf(shelf(peq(peq(x, 130, 6.0, 0.8), 1100, -4.0, 0.8), 3600, -8.0, 'high'), 45, 0.0, 'low'),      # warm, pillowed, breath
     'cml': lambda x: shelf(shelf(peq(peq(x, 150, 8.0, 0.8), 1400, -6.0, 0.9), 3800, -11.0, 'high'), 60, -2.0, 'low'),     # dry, sandy, warm hide
 }
 
@@ -1553,6 +1554,144 @@ def si_glitch():
     x = smix((0, widen(rush, 0.5), -3), (0.05, si_stutter(5, 0.07, 0.8, 170, 100), -6), (0.42, widen(land, 0.3), -1), (0.42, subdrop(48, 28, 0.5, 0.3), -9))
     return cue(room(x, 0.07, 0.35, 1738), UI_LUFS + 1.5, 0.9)
 
+# ======================================================================= SCP-990 (pZMbnxzzCus): the dream man. Sleep. Every
+# cue is a held breath: reversed air drawn in and let go, pillow-soft felt and cloth for the pieces, a warm low
+# viola / cello bed on D that drifts a half step flat and never lands, and for a vision a slow reversed swell that
+# opens like an eyelid. Nothing rings; the voice is the breath.
+def dm_tap(src='k_soft_medium_1', s=0, cloth='k_cloth_2', cs=-4, f0=118, f1=70, seed=0, airy=-23):
+    tr = smix((0, transient(src, s, 150, 5200, 6, -6, 0.13)), (0.004, transient(cloth, cs, 180, 4600, 5, -9, 0.1), -6),
+              (0, click(0.003, 1600, 5200, 1900 + seed), -19))
+    x = smix((0, widen(tr, 0.3)), (0.001, body('felt', f0, f1, 0.17, 0.04), -7), (0.004, air(0.12, 2600, 1500, 0.04, 1500, 1900 + seed), airy))
+    return room(x, 0.09, 0.4, 1900 + seed)
+
+
+def dm_breath(d=0.5, lo=300, hi=3200, g=-6, seed=0):
+    """air drawn in (reversed) and let out, band-limited and soft: a sleeper."""
+    inn = contour(BP(swell_rev('fs683101_whoosh', -4, d * 0.55), lo, hi), [(0, -36), (d * 0.5, g), (d * 0.55, -40)])
+    return inn
+
+
+def dm_move_self():
+    x = smix((0, dm_tap('k_soft_medium_1', -1, 'k_cloth_2', -4, 120, 72, 1)), (0.07, dm_breath(0.2, 600, 2600, -1), -12), (0.14, dm_tap('k_cloth_2', -9, 'k_cloth_3', -9, 90, 60, 14, -30), -9))
+    return cue(x, UI_LUFS, 0.4)
+
+
+def dm_move_opponent():
+    a = dm_tap('k_soft_medium_1', 1, 'k_cloth_3', -3, 142, 80, 2, -22)
+    return cue(smix((0, dm_breath(0.18, 500, 2400, -4), -8), (0.15, a), (0.27, dm_tap('k_cloth_3', -8, 'k_cloth_2', -8, 96, 60, 15, -30), -11)), UI_LUFS - 0.5, 0.46)
+
+
+def dm_capture():
+    """a heavy pillow thump, cloth dragged slow, a low fall."""
+    tr = smix((0, transient('k_soft_heavy_0', -3, 120, 4800, 7, -5, 0.14)), (0, transient('k_leather_drop', -4, 150, 5200, 6, -7, 0.1), -6))
+    drag = pan(HP(LP(cut(S('k_cloth_4'), 0.26, 0.1), 3600), 350), 0.4)
+    x = smix((0, widen(tr, 0.3)), (0.001, body('felt', 84, 40, 0.3, 0.06), -3), (0.06, drag, -3), (0, subdrop(58, 34, 0.5, 0.25), -10))
+    return cue(room(x, 0.1, 0.45, 1903), UI_LUFS + 0.5, 0.46)
+
+
+def dm_move_check():
+    """a breath caught: air drawn in sharply and held, one dull beat."""
+    inn = dm_breath(0.34, 700, 4200, -2)
+    beat = smix((0, transient('k_soft_heavy_0', -4, 100, 4300, 6, -3, 0.12)), (0, thump(78, 48, 0.16, 0.05), -6))
+    x = smix((0, inn), (0.33, widen(beat, 0.4), 1))
+    return cue(room(x, 0.1, 0.45, 1904), UI_LUFS + 0.5, 0.6)
+
+
+def dm_castle():
+    return cue(castle_of(dm_tap('k_soft_medium_1', 1, 'k_cloth_3', -3, 104, 62, 5), dm_tap('k_soft_medium_1', -2, 'k_cloth_2', -5, 92, 54, 6), 'k_cloth_2', -14), UI_LUFS, 0.4)
+
+
+def dm_promote():
+    """set down, then a held viola breath rises a fourth and fades before it lands."""
+    hit_ = dm_tap('k_soft_medium_1', 2, 'k_cloth_3', -2, 140, 76, 7, -22)
+    rise = contour(pad([50, 55], 0.52, attack=0.18, lpf=2600, width=0.7, gains=[0, -3], section=['viola', 'viola'], glide_=1.5), [(0, -28), (0.34, 0), (0.52, -34)])
+    return cue(plate(smix((0, hit_), (0.07, rise, -2), (0.05, dm_breath(0.4, 600, 3000, -8), -4)), 0.07, 0.55, 4800, 0.01, 300, 1907), UI_LUFS + 0.5, 0.62)
+
+
+def dm_bed(d):
+    """a sleeping room: low organ D with a breath of air, rising and falling like chest."""
+    h = smix((0, LP(cut(S('v_organ_D2') if False else S('v_organ_C2'), d, 0.2), 380)), (0, BP(cut(S('fs146932_wind', onset=False), d, 0.3), 250, 1400), -6))
+    return contour(h, [(0, -42), (d * 0.3, -14), (d * 0.5, -22), (d * 0.75, -13), (d, -42)])
+
+
+def dm_start():
+    """falling asleep: a slow breath in, the bed settles under it, a bowed D minor swells a half step flat and a soft pulse closes
+    the eye. ~2.8 s."""
+    br = smix((0.1, dm_breath(0.9, 250, 2800, -5)), (1.4, dm_breath(1.0, 200, 2400, -7), -2))
+    cl = contour(pad([38, 45, 50, 53, 61], 1.7, attack=0.55, lpf=2200, width=1.0, gains=[0, -1, -2, -4, -6], section=['cello', 'cello', 'viola', 'viola', 'violin'], glide_=-1.0),
+                 [(0, -30), (0.7, -3), (1.2, 0), (1.7, -20)])
+    beat = smix((0, thump(70, 42, 0.2, 0.05)), (0, transient('k_soft_heavy_0', -5, 100, 4000, 6, -3, 0.2), -5))
+    x = smix((0, dm_bed(2.7), -2), (0, widen(br, 0.6), -4), (0.8, cl, -3), (2.2, widen(beat, 0.3), -5))
+    x = hall(x, 0.22, 2.0, 2800, 0.02, 160, 1911)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS - 1, 's', max_len=3.0)
+
+
+def dm_victory():
+    """waking: the breath comes out slow, the bed lifts a fifth and an open major chord rises on cellos and violas."""
+    chord = pad([38, 45, 54, 57, 62, 66, 69], 2.0, attack=0.6, lpf=4200, close=3200, width=1.2, gains=[0, -1, -2, -3, -3, -5, -6],
+                section=['cello', 'cello', 'cello', 'viola', 'viola', 'violin', 'violin'])
+    chord = contour(chord, [(0, -34), (1.3, 0), (1.7, -3), (2.0, -18)])
+    x = smix((0, dm_breath(0.9, 250, 3200, -4), 0), (0.5, chord, -2), (0.9, dm_bed(1.6), -10))
+    x = hall(x, 0.22, 2.0, 3600, 0.02, 160, 1912)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def dm_defeat():
+    """it came true: the breath stops mid-way, a long gap, a low D falls and does not come back."""
+    thud = LP(cut(S('k_soft_heavy_0'), 0.4, 0.1), 1200)
+    return result([26, 33, 38, 41], 1.0, 2.7, 900, 300, ['cello', 'cello', 'cello', 'viola'], [0, -1, -4, -6], thud,
+                  contour(BP(cut(S('fs146932_wind', onset=False), 2.0, 0.5), 140, 1300), [(0, -42), (1.0, -16), (2.0, -44)]), -15, lufs=ST_LUFS - 1, att=0.9, glide_=-3.0, seed=1913)
+
+
+def dm_draw():
+    two = smix((0, pan(dm_tap('k_soft_medium_1', -4, 'k_cloth_2', -4, 100, 58, 12), -0.5)),
+               (0.7, pan(dm_tap('k_soft_medium_1', -2, 'k_cloth_3', -5, 86, 50, 13), 0.5)))
+    return result([38, 45, 57, 62], 1.4, 2.3, 1800, 1100, ['cello', 'cello', 'viola', 'viola'], [0, -3, -4, -8], two,
+                  dm_bed(1.6), -14, lufs=ST_LUFS - 1, att=1.0, pad_db=-12, hall_=(0.1, 0.8, 3000), seed=1914)
+
+
+def dm_cine_hit():
+    x = smix((0, dm_breath(0.45, 250, 2600, -2), -3), (0.4, sub(36, 26, 0.2, 1.7, 0.6), -4),
+             (0.4, contour(LP(cut(S('v_organ_C2'), 1.3, 0.2), 240), [(0, -4), (1.3, -40)]), -6),
+             (0.42, contour(BP(cut(S('fs189779_boom'), 1.3, 0.2), 50, 700), [(0, -9), (1.2, -40)]), -8))
+    return master(lead(hall(x, 0.12, 1.3, 1700, 0.02, 150, 1915)), HIT_LUFS, 's', max_len=1.9)
+
+
+def dm_jumpscare():
+    """you wake: a heavy beat, a breath hauled in over it getting louder, then the second beat lands on the top of the breath and cuts it."""
+    rush = contour(BP(swell_rev('fs446010_backwoosh', -2, 0.7), 300, 5200), [(0, -34), (0.65, -2), (0.7, -40)])
+    beat = smix((0, transient('k_soft_heavy_0', -2, 110, 5200, 7, -2, 0.14)), (0, thump(52, 34, 0.18, 0.05), -3))
+    x = smix((0, widen(beat, 0.5), -3), (0.1, subdrop(40, 24, 0.9, 0.5), -8), (0.25, widen(rush, 0.6), -2), (0.95, widen(beat, 0.5), 0), (0.95, subdrop(36, 22, 0.8, 0.4), -6))
+    return master(lead(hall(x, 0.1, 0.9, 2800, 0.01, 150, 1916)), SCARE_LUFS, 's', max_len=1.8)
+
+
+def dm_vision():
+    """a vision: a slow reversed breath opens upward, a soft low viola tone bends a semitone and fades, no ring."""
+    sw = contour(BP(swell_rev('fs683101_whoosh', -3, 0.7), 400, 5000), [(0, -36), (0.62, -3), (0.7, -42)])
+    tone = contour(HP(BP(cut(S('fs146932_wind', onset=False), 0.8, 0.2), 700, 2600), 500), [(0, -38), (0.45, -6), (0.8, -42)])
+    x = smix((0, widen(sw, 0.5), -2), (0.1, widen(tone, 0.6), -6))
+    return cue(room(x, 0.09, 0.5, 1917), UI_LUFS + 1.0, 0.95)
+
+
+import os as _os
+DMP = float(_os.environ.get('DMP', '0.24'))
+
+
+def dm_strike():
+    """the vision lands: a dry yank of cloth and at once the dull blow with its body, then a long breath let out over a fading drag."""
+    yank = smix((0, transient('k_cloth_3', 2, 90, 6200, 6, -3, 0.05)), (0, click(0.003, 1500, 6500, 1919), -12))
+    tr = smix((0.03, transient('k_punch_heavy_1', -4, 110, 4800, 7, -4, 0.14)), (0.032, transient('k_soft_heavy_0', -1, 140, 4400, 6, -6, 0.1), -4))
+    out = contour(HP(BP(cut(S('fs683101_whoosh', onset=False), 0.7, 0.2), 300, 2600), 250), [(0, -22), (0.25, -12), (0.7, -44)])
+    x = smix((0, widen(yank, 0.4), -2), (0, widen(tr, 0.3)), (0.03, body('felt', 76, 38, 0.34, 0.06), -3), (0.03, subdrop(52, 30, 0.5, 0.25), -8), (0.12, out, -4),
+             (0.3, pan(HP(LP(cut(S('k_cloth_4'), 0.3, 0.08), 2600), 300), 0.5), -10))
+    two = smix((0.2, pan(dm_tap('k_soft_medium_1', -3, 'k_cloth_2', -4, 150, 84, 21, -26), -0.4), -7), (0.36, pan(dm_tap('k_soft_medium_1', -6, 'k_cloth_3', -5, 190, 104, 22, -28), 0.4), -11))
+    sw = contour(BP(cut(S('fs146932_wind', onset=False), 0.9, 0.2), 200, 1800), [(0, -40), (0.5, -9), (0.9, -44)])
+    pre = contour(HP(swell_rev('k_cloth_3', -2, DMP), 350), [(0, -36), (0.9*DMP, -3), (DMP, -42)])
+    x = smix((DMP, x), (DMP, two), (DMP+0.05, widen(sw, 0.5), -2), (0, widen(pre, 0.5), -3))
+    x = peq(x, 2600, 5.0, 0.9)
+    return cue(room(x, 0.1, 0.45, 1918), UI_LUFS + 1.5, 1.35)
 SETS = {
     # id: (asset dir, prefix, {event: recipe or existing file})
     'Qkj02_53ZBk': ('Qkj02_53ZBk', 'sov', {
@@ -1614,6 +1753,10 @@ SETS = {
         'game-start': si_start, 'move-self': si_move_self, 'move-opponent': si_move_opponent, 'capture': si_capture,
         'move-check': si_move_check, 'castle': si_castle, 'promote': si_promote, 'victory': si_victory,
         'defeat': si_defeat, 'draw': si_draw, 'cine-hit': si_cine_hit, 'jumpscare': si_jumpscare}),
+    'pZMbnxzzCus': ('pZMbnxzzCus', 'dm', {
+        'game-start': dm_start, 'move-self': dm_move_self, 'move-opponent': dm_move_opponent, 'capture': dm_capture,
+        'move-check': dm_move_check, 'castle': dm_castle, 'promote': dm_promote, 'victory': dm_victory,
+        'defeat': dm_defeat, 'draw': dm_draw, 'cine-hit': dm_cine_hit, 'jumpscare': dm_jumpscare}),
 }
 
 SHORT = {'game-start': 'start', 'move-self': 'move', 'move-opponent': 'move_opp', 'capture': 'capture', 'move-check': 'check',
@@ -1641,3 +1784,8 @@ for _n, _fn in (('nn_step', nn_step), ('nn_vanish', nn_vanish)):
 # SCP-1875's own cue (the over-4000 glitch move): extra file wired by hand (name si_glitch)
 RECIPES['si_glitch'] = si_glitch
 OUT['si_glitch'] = 'assets/modes/3YnsJ9oG6Ds/si_glitch.mp3'
+
+# the dream man's own cues (SCP-990): extra files wired by hand (names dm_vision / dm_strike)
+for _n, _fn in (('dm_vision', dm_vision), ('dm_strike', dm_strike)):
+    RECIPES[_n] = _fn
+    OUT[_n] = 'assets/modes/pZMbnxzzCus/%s.mp3' % _n

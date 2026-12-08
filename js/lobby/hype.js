@@ -22,19 +22,20 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: '3YnsJ9oG6Ds',   /* SCP-1875 (video 2026-12-07); replaced SCP-2521 (zOxwjTm3cB4, 2026-12-06; its art stays in assets/lobby/featured-zOxwjTm3cB4*) */
+    id: 'pZMbnxzzCus',   /* SCP-990 (video 2026-12-08); replaced SCP-1875 (3YnsJ9oG6Ds, 2026-12-07; its art stays in assets/lobby/featured-3YnsJ9oG6Ds*) */
     eyebrow: 'New mode',
-    title: 'Chess, But SCP-1875 Is a 4000 ELO Engine',   /* the video's title (RSS), minus the glitch marks */
-    teaser: 'Black plays at a random strength between 800 and 2500 Elo on every move. Sometimes it plays one no rating could: a piece jumps onto your rook and takes it.',
-    meta: 'Horror Chess · vs SCP-1875',
-    art: 'assets/lobby/featured-3YnsJ9oG6Ds.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-3YnsJ9oG6Ds-640.jpg',  /* 640x360 */
-    frames: [['assets/lobby/featured-3YnsJ9oG6Ds-f1.jpg', 'assets/lobby/featured-3YnsJ9oG6Ds-f1-640.jpg'],
-      ['assets/lobby/featured-3YnsJ9oG6Ds-f2.jpg', 'assets/lobby/featured-3YnsJ9oG6Ds-f2-640.jpg']],
+    title: 'Chess, But the Man Is Dreaming About Your Death',   /* the video's title (RSS) */
+    teaser: 'A dream man stands on e4. Any piece that stays beside him is foreseen being captured, and the vision always comes true: a piece of that kind lands on the square and takes whatever is there.',
+    meta: 'Horror Chess · vs Stockfish',
+    art: 'assets/lobby/featured-pZMbnxzzCus.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-pZMbnxzzCus-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-pZMbnxzzCus-f1.jpg', 'assets/lobby/featured-pZMbnxzzCus-f1-640.jpg'],
+      ['assets/lobby/featured-pZMbnxzzCus-f2.jpg', 'assets/lobby/featured-pZMbnxzzCus-f2-640.jpg']],
     family: 'Horror Chess',
-    opponent: 'SCP-1875', rating: '???',
-    date: '2026-12-07'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    opponent: 'Stockfish', rating: 3600,
+    date: '2026-12-08'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
+
 
 
   H.config = FEATURED;

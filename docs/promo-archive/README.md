@@ -93,3 +93,4 @@ When you replace or delete a promo image (docs/media, assets/og, assets/lobby, R
 | 2026-12-05 | (Hark maint, archived from 467b3eb0) | `assets/og/new/lbGTc1ZP9kI-new-771ab66d.jpg` (Camel Chess's NEW-tagged link preview; untagged when SCP-2852 became FEATURED; file in 2026-12-05_467b3eb0/) |
 | 2026-12-06 | (Hark maint, archived from d7318c36) | `assets/og/new/OMs99DNAEHg-new-f83eae63.jpg` (SCP-2852's NEW-tagged link preview; untagged when SCP-2521 became FEATURED; file in 2026-12-06_d7318c36/) |
 | 2026-12-07 | (Hark maint, archived from f7604c5b) | `assets/og/new/zOxwjTm3cB4-new-9e7c46e5.jpg` (SCP-2521's NEW-tagged link preview; untagged when SCP-1875 became FEATURED; file in 2026-12-07_f7604c5b/) |
+| 2026-12-08 | (Hark maint, archived from 95355842) | `assets/og/new/3YnsJ9oG6Ds-new-31818723.jpg` (SCP-1875's NEW-tagged link preview; untagged when SCP-990 became FEATURED; file in 2026-12-08_95355842/) |

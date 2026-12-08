@@ -1,0 +1,11 @@
+pZMbnxzzCus "Chess, But the Man Is Dreaming About Your Death" (SCP-990, iwantcheckmate, 2026-12-08), built 2026-12-08 by Hark (maintainer).
+
+dreamman.png (512 px wide RGBA): the dream man's face cut from the video's own YouTube thumbnail
+  (https://i.ytimg.com/vi/pZMbnxzzCus/maxresdefault.jpg, 1280x720, copy in research/ref/pZMbnxzzCus/): the two tile colours were keyed out
+  (colour distance), the largest shape kept, holes filled, edge eroded 1 px and softened 0.8 px; the right and top are the thumbnail's own crop.
+  Used for the horror intro / loss scare.
+dreamman-chip.png (384x384 RGBA): round crop of the face (x 840-1280, y 120-560 of the thumbnail), shown as the piece on e4.
+dreamman-avatar.png (256x256): the same square crop, not rounded.
+thumb.jpg (640x360): the video's own YouTube thumbnail, LANCZOS, q86.
+Piece art: assets/pieces/staunty (the site's and the video's set), shared, see LICENSES.md.
+Sounds: tools/sfx/modes_v9.py set 'dm' + dm_vision + dm_strike (CC0 sources only; nobody has listened).

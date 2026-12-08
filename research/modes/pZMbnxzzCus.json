@@ -1,0 +1,55 @@
+{
+ "id": "pZMbnxzzCus",
+ "title": "Chess, But the Man Is Dreaming About Your Death",
+ "creator": "iwantcheckmate",
+ "category": "Horror Chess",
+ "kind": "chess_variant",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=pZMbnxzzCus",
+  "date": "2026-12-08",
+  "published": "2026-12-08 7:00 AM EST (channel RSS)",
+  "duration_s": 599,
+  "views": 4261,
+  "views_as_of": "2026-12-08 ~08:35 ET (watch page)",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "site": {
+  "url": "https://iwantcheckmate.com/challenges/scp-990/",
+  "read": "2026-12-08 ~08:40 ET: the challenge list (main-Or4F-sFC.js) has no SCP-990 entry; the URL serves the SPA shell only",
+  "status": "NOT PUBLISHED YET. Re-check each day; when it appears its game.js (when the vision appears, which piece type, non-adjacent squares) replaces the inferred parts."
+ },
+ "summary": "Standard chess, player White vs Stockfish (3600), with a neutral dream man (SCP-990) on e4 that cannot be captured. A piece that stays next to it gets a vision: a piece of a named kind of the other colour will land on its square on the dream man's next turn, always. One game shown, won by taking the fish's king.",
+ "rules": [
+  "0:02-0:08 'SCP990 predicts how any adjacent piece will be captured, and it always comes true.'",
+  "0:14-0:20 White = player, the fish has Black, the dream man is on e4.",
+  "0:20-0:30 a piece placed next to him and still there on the next turn gets a vision.",
+  "0:28-0:40 'one of black's rooks will end up on that d4 pawn' (still maxres1: d4 pink, both black rooks pink); the vision names a type and a square.",
+  "0:49-0:54 'guaranteed to get captured on the next turn by a black rook'.",
+  "1:06-1:21 'allow one of my own knights to capture my own pawn': the square is foreseen, whatever stands there is taken.",
+  "1:20-1:50 'now it would be the dream man's turn': he acts after the round (after Black's move).",
+  "1:50-2:20 kings can be captured as a fallback, but a move that leaves your king in check is still illegal.",
+  "4:40-5:00 the fish treats him like Fairy-Stockfish treats a brick: immovable, uncapturable."
+ ],
+ "implementation": {
+  "state": "ctx.state.x.dm = { v: [{sq, c, t}], seen: [squares+piece keys beside the dream man at the last dream turn] }",
+  "turn": "after Black's move: every vision in v lands (a random piece of type t and colour c slides to sq, takes what is there, a pawn on its last rank queens, a taken king ends the game), then every piece beside the dream man that was there at the last dream turn (or has just landed) is foreseen: random type among the other colour's types",
+  "ui": "pink target square + lighter pink on every piece of the foreseen kind (the video's stills), a ghost of the foreseen piece in the corner, toast, status line, dm_vision / dm_strike sounds, pulses on both squares; the dream man is the video's thumbnail face as a round chip"
+ },
+ "inferred": [
+  "which type is foreseen (uniform over the types the other colour has)",
+  "the vision appears at the dream man's turn after Black's move, for a piece that stood next to him at the previous turn (or just landed by a vision)",
+  "the video also shows visions on squares not next to e4 (the king landing on f6, 1:25): only adjacent squares are foreseen here",
+  "a pawn landing on its last rank queens",
+  "the dream man's piece art in the video is not shown in full; the thumbnail face as a round chip is ours"
+ ],
+ "art": {
+  "avatar": "assets/modes/pZMbnxzzCus/dreamman-avatar.png (face crop of the video's thumbnail)",
+  "piece": "assets/modes/pZMbnxzzCus/dreamman-chip.png (round crop of the face)",
+  "scare": "assets/modes/pZMbnxzzCus/dreamman.png (face cut, tile colours keyed out)",
+  "pieces": "Staunty",
+  "board": "#f0d8b4 / #b58763 (thumbnail tile colours)",
+  "ref": "research/ref/pZMbnxzzCus/"
+ },
+ "sounds": "tools/sfx/modes_v9.py set 'dm' + dm_vision + dm_strike (CC0 sources only; nobody has listened)"
+}
