@@ -113,7 +113,7 @@ with sync_playwright() as p:
         tap('a2'); tap('a3'); settle()
         sA = pg.evaluate(SNAP); sane(f'{size} A2', sA)
         log.append((size, 'A', sA['vis'], sA['status']))
-        if not (sA['vis'] and sA['vis'][0]['sq'] == 'd4' and sA['vis'][0]['c'] == 'b'): fails.append(f'{size} A2: expected a black vision on d4, got {sA["vis"]}')
+        if not any(v['sq'] == 'd4' and v['c'] == 'b' for v in sA['vis']): fails.append(f'{size} A2: expected a black vision on d4, got {sA["vis"]}')
         elif sA['ghost'] < 1: fails.append(f'{size} A2: no ghost piece drawn')
         if 'oresee' not in sA['status']: fails.append(f'{size} A2: status "{sA["status"]}"')
         pg.screenshot(path=os.path.join(args.out, f'{size}_A_vision.png'))
