@@ -12,7 +12,8 @@
   "duration_s": 599,
   "views": 4261,
   "views_as_of": "2026-12-08 ~08:35 ET (watch page)",
-  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)",
+  "title_now": "'Chess, But the Man Dreams How Your Pieces Die' (glitch-styled), seen on the watch page 2026-12-09 (the site still uses the launch title)"
  },
  "site": {
   "url": "https://iwantcheckmate.com/challenges/scp-990/",
@@ -34,22 +35,35 @@
  "implementation": {
   "state": "ctx.state.x.dm = { v: [{sq, c, t}], seen: [squares+piece keys beside the dream man at the last dream turn] }",
   "turn": "after Black's move: every vision in v lands (a random piece of type t and colour c slides to sq, takes what is there, a pawn on its last rank queens, a taken king ends the game), then every piece beside the dream man that was there at the last dream turn (or has just landed) is foreseen: random type among the other colour's types",
-  "ui": "pink target square + lighter pink on every piece of the foreseen kind (the video's stills), a ghost of the foreseen piece in the corner, toast, status line, dm_vision / dm_strike sounds, pulses on both squares; the dream man is the video's thumbnail face as a round chip"
+  "ui": "the foreseen square: its piece faded (0.58) under a full-size see-through ghost of the foreseen piece (black: multiply 0.42; white: 0.42), toast, status line, dm_vision / dm_strike sounds; a landing is an ordinary slide with the last-move highlight; the dream man is the video's head cutout"
  },
  "inferred": [
   "which type is foreseen (uniform over the types the other colour has)",
   "the vision appears at the dream man's turn after Black's move, for a piece that stood next to him at the previous turn (or just landed by a vision)",
   "the video also shows visions on squares not next to e4 (the king landing on f6, 1:25): only adjacent squares are foreseen here",
   "a pawn landing on its last rank queens",
-  "the dream man's piece art in the video is not shown in full; the thumbnail face as a round chip is ours"
+  "the dream man stands on e4 at 0:00-0:25 and on e5 from 0:28 to the end; the mode keeps him on e4 for the whole game (how/why he moved is not known)",
+  "a white foreseen piece's ghost: no in-game frame shows one; drawn as a plain 0.42 see-through piece (a multiply would hide a white ghost)",
+  "the right ~13% of the head and the top of the hair are outside the thumbnail photo: completed from the photo's own left side and the silhouette in the frames"
  ],
  "art": {
-  "avatar": "assets/modes/pZMbnxzzCus/dreamman-avatar.png (face crop of the video's thumbnail)",
-  "piece": "assets/modes/pZMbnxzzCus/dreamman-chip.png (round crop of the face)",
-  "scare": "assets/modes/pZMbnxzzCus/dreamman.png (face cut, tile colours keyed out)",
+  "piece": "assets/modes/pZMbnxzzCus/dreamman-piece.png (head-and-shoulders cutout from the thumbnail photo, framed like the video's square; right ~13% and hair top completed, see source.notes)",
+  "scare": "assets/modes/pZMbnxzzCus/dreamman.png (the same cutout, 762 px)",
   "pieces": "Staunty",
   "board": "#f0d8b4 / #b58763 (thumbnail tile colours)",
   "ref": "research/ref/pZMbnxzzCus/"
  },
- "sounds": "tools/sfx/modes_v9.py set 'dm' + dm_vision + dm_strike (CC0 sources only; nobody has listened)"
+ "sounds": "tools/sfx/modes_v9.py set 'dm' + dm_vision + dm_strike (CC0 sources only; nobody has listened)",
+ "look": {
+  "checked": "2026-12-09 (Hark maintainer, owner: 'the dream man is not video accurate in looks')",
+  "frames": "1080p stills taken from the YouTube player at 0:05, 0:28, 0:37, 1:01, 1:15, 1:20, 9:17 (copies: research/ref/pZMbnxzzCus/frame-*.jpg) + the full 5 s storyboard (storyboard3_L3, 121 frames, 320x180) + maxres1/2/maxresdefault; yt-dlp was blocked (403 / bot check) so no continuous footage",
+  "dream_man": "a photo cutout of the man's head and shoulders (the thumbnail's photo), greyscale with a cool cast, filling his square edge to edge (hair top ~2% below the square's top, dark collar cut by the bottom edge), transparent around the head so the square's own colour shows; no ring, chip, outline, glow, shadow, base, suit or hat; no idle animation seen. 0:05 intro is a zoomed close-up of the same sprite.",
+  "dream_man_square": "e4 from 0:00 to 0:25 (storyboard), e5 from 0:28 to the end (0:28, 0:37, 1:01, 1:15, 1:20, 9:17). Why he moved is not shown or said in what was read: the mode keeps e4 (narration 0:20 'the E4 square'); see inferred.",
+  "vision": "0:28, d4: the foreseen square keeps its own colour; the piece on it is faded (~0.58 opacity) and a full-size see-through ghost of the foreseen piece (a black rook) lies over it and darkens it (fits a multiply at ~0.42). No pink, no corner ghost, no ring.",
+  "pink": "hot-pink square washes and thick pink arrows are the creator's annotation pen (e4 at 0:20 while he names the square; a8/h8/d4 + arrow d4->e5 at 0:37; b1 at 1:00; f6/e1 + arrow at 1:29; e8/e1/e5 at 2:06; c7/d8 + three arrows at 4:51), not game UI; not drawn by the mode",
+  "landing": "1:01: the rook that the vision named has slid h8->d4 like a normal move; h8 and d4 carry the olive last-move highlight; no extra effect on screen",
+  "other_ui": "last move = olive/yellow-green (the site's shared last-move colour is used), selected square = dusty rose (1:15), check = red square: all the board's shared UI, left alone",
+  "before_fix": "round close crop of the face (eyes to mouth) inside a mint ring, inset 6%; pink squares on the foreseen square and on every piece of the foreseen kind; a small glowing ghost in the corner; mint pulses on visions and landings",
+  "after_fix": "dreamman-piece.png (head cutout framed like the video), faded occupant + full-size ghost, landing as an ordinary move with the last-move highlight; compare image in the 2026-12-09 maintainer log"
+ }
 }
