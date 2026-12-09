@@ -247,3 +247,10 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 | assets/modes/pZMbnxzzCus/thumb.jpg, assets/lobby/featured-pZMbnxzzCus*.jpg, assets/og/new/pZMbnxzzCus-new-*.jpg | The video's own YouTube thumbnail and two stills (i.ytimg.com/vi/pZMbnxzzCus/maxresdefault.jpg, maxres1.jpg, maxres2.jpg; copies in research/ref/pZMbnxzzCus/), (c) iwantcheckmate, fan use like every other mode thumbnail. The og image carries the owner's NEW tag. |
 | assets/modes/pZMbnxzzCus/dreamman.png, dreamman-chip.png, dreamman-avatar.png | The dream man's face (the photo in the video's thumbnail) cut / cropped out of maxresdefault.jpg; (c) iwantcheckmate, fan use. See assets/modes/pZMbnxzzCus/source.notes. |
 | assets/modes/pZMbnxzzCus/dm_*.mp3 | Made for this project by tools/sfx/modes_v9.py (set 'dm' + dm_vision, dm_strike) + make_v9.py from the CC0 1.0 clips already in tools/sfx/sources/ (Kenney soft / cloth / leather / punch; VSCO 2 CE cello, viola, violin; VCSL organ pipes; Freesound fs146932 wind, fs683101 / fs446010 whoosh, fs189779 boom) plus noise / sine layers; no new sources, no audio from the video. Released CC0 1.0. Nobody has listened to them yet. |
+
+## Stockfish -100 Elo per point (v_RumEOi10w, "Stockfish, But It Loses 100 ELO For Every 1 Point of Material I Lose", 2026-12-09)
+
+| Asset | Source / licence |
+|---|---|
+| assets/modes/v_RumEOi10w/thumb.jpg, assets/lobby/featured-v_RumEOi10w*.jpg, assets/og/new/v_RumEOi10w-new-*.jpg | The video's own YouTube thumbnail and two stills (i.ytimg.com/vi/v_RumEOi10w/maxresdefault.jpg, maxres2.jpg, maxres3.jpg; copies in research/ref/v_RumEOi10w/), (c) iwantcheckmate, fan use like every other mode thumbnail. The og image carries the owner's NEW tag. |
+| assets/modes/v_RumEOi10w/sfe_*.mp3 | Made for this project by tools/sfx/modes_v9.py (set 'sfe' + sfe_drop) + make_v9.py from the CC0 1.0 clips already in tools/sfx/sources/ (Kenney chips / metal / punch; VSCO 2 CE cello, viola; VCSL organ pipes; Freesound fs146932 wind, fs189779 boom) plus noise / sine layers; no new sources, no audio from the video. Released CC0 1.0. Nobody has listened to them yet. |

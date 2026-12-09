@@ -1,5 +1,15 @@
 [
 {
+"id": "v_RumEOi10w",
+"title": "Stockfish, But It Loses 100 ELO For Every 1 Point of Material I Lose",
+"category": "Challenges & Odds",
+"creator": "iwantcheckmate",
+"date": "2026-12-09",
+"views": 3353,
+"dur": 633,
+"teaser": "Normal chess against Stockfish at 3600 Elo. Every point of material you give up costs it 100 Elo: lose a rook and it drops 500."
+},
+{
 "id": "pZMbnxzzCus",
 "title": "Chess, But the Man Is Dreaming About Your Death",
 "category": "Horror Chess",
