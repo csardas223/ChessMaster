@@ -53,6 +53,7 @@ TONE = {
     'sgt': lambda x: shelf(shelf(peq(peq(x, 2200, 5.0, 0.9), 320, -6.0, 0.8), 7500, 3.0, 'high'), 100, -7.0, 'low'),    # dry, drilled, upright
     'si': lambda x: shelf(shelf(peq(peq(x, 1900, 5.0, 1.2), 650, -6.0, 0.8), 9000, 2.0, 'high'), 90, -5.0, 'low'),      # cold, exact, a little nasal
     'dm': lambda x: shelf(shelf(peq(peq(x, 130, 6.0, 0.8), 1100, -4.0, 0.8), 3600, -8.0, 'high'), 45, 0.0, 'low'),      # warm, pillowed, breath
+    'sfe': lambda x: shelf(shelf(peq(peq(x, 2800, 4.0, 1.1), 480, -5.0, 0.9), 7000, -2.0, 'high'), 110, 2.0, 'low'),      # a counting machine: clipped, dry, a little metal
     'cml': lambda x: shelf(shelf(peq(peq(x, 150, 8.0, 0.8), 1400, -6.0, 0.9), 3800, -11.0, 'high'), 60, -2.0, 'low'),     # dry, sandy, warm hide
 }
 
@@ -1692,6 +1693,118 @@ def dm_strike():
     x = smix((DMP, x), (DMP, two), (DMP+0.05, widen(sw, 0.5), -2), (0, widen(pre, 0.5), -3))
     x = peq(x, 2600, 5.0, 0.9)
     return cue(room(x, 0.1, 0.45, 1918), UI_LUFS + 1.5, 1.35)
+
+# ======================================================================= Stockfish, 100 Elo per point (v_RumEOi10w): an engine whose
+# rating is spent. Dry chip and metal-latch ticks that fall in pitch like a counter running down, a low cello fifth that sinks a
+# step each time it is struck, a cold organ A underneath. The Elo-drop cue (sfe_drop) is a stepped fall of ticks over a sub glide.
+def sfe_tap(src='k_chip_lay_1', s=0, aux='k_metal_click', ss=-6, f0=170, f1=96, seed=0, airy=-27):
+    tr = smix((0, transient(src, s, 240, 7200, 6, -7, 0.08)), (0.002, transient(aux, ss + 3, 300, 6800, 5, -9, 0.06), -8),
+              (0, click(0.002, 3000, 7800, 2100 + seed), -17))
+    x = smix((0, widen(tr, 0.15)), (0.001, body('sine', f0, f1, 0.11, 0.04), -8), (0.003, air(0.07, 4600, 2600, 0.02, 1500, 2100 + seed), airy))
+    return room(x, 0.04, 0.22, 2100 + seed)
+
+
+def sfe_count(n=5, gap0=0.1, grow=1.12, f0=210, step=0.9, seed=0, g0=0):
+    """a counter running down: n ticks, every one lower, the gaps opening a little."""
+    t, g, ev = 0.0, gap0, []
+    for i in range(n):
+        ev.append((t, sfe_tap('k_chip_lay_1', -1 - i, 'k_metal_click', -6, f0 * (step ** i), f0 * 0.55 * (step ** i), seed + i, -30), g0 - 1.0 * i))
+        t += g; g *= grow
+    return smix(*ev)
+
+
+def sfe_move_self():
+    return cue(sfe_tap('k_chip_lay_1', 0, 'k_metal_click', -6, 190, 104, 1), UI_LUFS, 0.26)
+
+
+def sfe_move_opponent():
+    a = sfe_tap('k_chip_lay_3', 1, 'k_metal_click', -5, 140, 80, 2, -25)
+    return cue(smix((0, a), (0.07, sfe_tap('k_chip_lay_1', -5, 'k_metal_latch', -10, 112, 64, 3, -30), -10)), UI_LUFS - 0.5, 0.32)
+
+
+def sfe_capture():
+    """taken: a flat slap, chips scattered, a short run of falling ticks."""
+    tr = smix((0, transient('k_punch_medium_0', -1, 150, 5600, 7, -6, 0.1)), (0.002, transient('k_chips_collide_2', 0, 220, 6200, 6, -8, 0.09), -5))
+    x = smix((0, widen(tr, 0.3)), (0.001, body('sine', 104, 50, 0.18, 0.06), -4), (0.09, sfe_count(3, 0.08, 1.15, 180, 0.88, 5, -3), -6))
+    return cue(room(x, 0.07, 0.33, 2121), UI_LUFS + 0.5, 0.44)
+
+
+def sfe_move_check():
+    """check: two quick ticks a fifth apart, the second one left hanging."""
+    x = smix((0, sfe_tap('k_chip_lay_1', 2, 'k_metal_click', -4, 230, 130, 6)), (0.12, sfe_tap('k_chip_lay_3', -2, 'k_metal_latch', -5, 154, 90, 7), -2))
+    return cue(room(x, 0.07, 0.33, 2122), UI_LUFS + 0.5, 0.5)
+
+
+def sfe_castle():
+    return cue(castle_of(sfe_tap('k_chip_lay_1', 1, 'k_metal_click', -5, 160, 90, 8), sfe_tap('k_chip_lay_3', -2, 'k_metal_latch', -8, 132, 76, 9), 'k_chips_handle_1', -13), UI_LUFS, 0.36)
+
+
+def sfe_promote():
+    """set down, then a cello fifth leans up and is cut off."""
+    hit_ = sfe_tap('k_chip_lay_1', 3, 'k_metal_click', -4, 220, 120, 10, -25)
+    rise = contour(pad([45, 52], 0.46, attack=0.1, lpf=3400, width=0.6, gains=[0, -2], section=['cello', 'cello']), [(0, -28), (0.3, 0), (0.46, -32)])
+    return cue(plate(smix((0, hit_), (0.05, rise, -3), (0.1, sfe_count(2, 0.09, 1.0, 260, 1.12, 30), -9)), 0.06, 0.5, 4800, 0.01, 280, 2123), UI_LUFS + 0.5, 0.56)
+
+
+def sfe_drone(d):
+    h = smix((0, LP(cut(S('v_organ_C2'), d, 0.2), 520)), (0, LP(cut(S('v_organ_F#2'), d, 0.2), 420), -8))
+    return contour(h, [(0, -42), (0.5, -17), (d - 0.7, -17), (d, -42)])
+
+
+def sfe_start():
+    """a rating spent: a cold organ pair, a row of ticks falling away from a high one (3600 coming down), a cello fifth that sinks. ~2.7 s."""
+    air_ = contour(BP(cut(S('fs146932_wind', onset=False), 2.4, 0.4), 900, 5200), [(0, -44), (0.5, -15), (1.6, -13), (2.4, -44)])
+    st = smix((0.1, sfe_count(7, 0.12, 1.08, 300, 0.89, 40), -1), (1.5, sfe_tap('k_chip_lay_3', -4, 'k_metal_latch', -8, 90, 52, 60, -28), -3))
+    cl = contour(pad([40, 47, 52], 1.6, attack=0.5, lpf=3000, width=0.8, gains=[0, -2, -4], section=['cello', 'cello', 'viola'], glide_=-1.5), [(0, -30), (0.5, -4), (1.0, 0), (1.6, -20)])
+    x = smix((0, sfe_drone(2.6), -13), (0, widen(air_, 0.5), -9), (0, st, -2), (0.9, cl, -3))
+    x = hall(x, 0.2, 1.8, 3200, 0.02, 160, 2131)
+    x = _tone(mbcomp(x, thr=(-16.0, -22.0, -26.0), ratio=(1.8, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS - 1, 's', max_len=2.9)
+
+
+def sfe_victory():
+    """the engine runs dry: the counter's last ticks land low and slow, then a wide chord opens."""
+    chord = pad([36, 43, 52, 59, 64, 71], 2.0, attack=0.5, lpf=5200, close=4400, width=1.1, gains=[0, -1, -2, -3, -4, -6],
+                section=['cello', 'cello', 'cello', 'viola', 'viola', 'violin'])
+    chord = contour(chord, [(0, -34), (1.3, 0), (1.7, -3), (2.0, -18)])
+    x = smix((0, sfe_count(5, 0.16, 1.2, 150, 0.92, 70), 0), (0.7, chord, -1))
+    x = hall(x, 0.22, 2.0, 4000, 0.02, 160, 2132)
+    x = _tone(mbcomp(x, thr=(-15.0, -22.0, -26.0), ratio=(1.7, 2.0, 2.0)), 1)
+    return master(lead(x), ST_LUFS, 's', max_len=2.8)
+
+
+def sfe_defeat():
+    """full strength after all: a fast hard run of ticks that does not slow, then a low fall that is cut off."""
+    knock = sfe_count(6, 0.07, 0.95, 230, 0.97, 80)
+    return result([33, 40, 45, 52], 1.1, 2.6, 900, 300, ['cello', 'cello', 'cello', 'viola'], [0, -1, -4, -6], knock,
+                  contour(BP(cut(S('fs146932_wind', onset=False), 2.0, 0.5), 140, 1400), [(0, -42), (1.0, -17), (2.0, -44)]), -16, lufs=ST_LUFS - 1, att=0.8, glide_=-3.0, seed=2133)
+
+
+def sfe_draw():
+    """a rating held level: three even ticks, no fall, an open low fifth that just stops."""
+    ev = smix((0, sfe_tap('k_chip_lay_1', -2, 'k_metal_click', -6, 150, 84, 12)), (0.34, sfe_tap('k_chip_lay_1', -2, 'k_metal_click', -6, 150, 84, 13), -1), (0.68, sfe_tap('k_chip_lay_1', -2, 'k_metal_click', -6, 150, 84, 14), -2))
+    return result([38, 45, 57, 62], 1.2, 2.2, 1800, 1100, ['cello', 'viola', 'viola', 'violin'], [0, -2, -5, -8], ev,
+                  sfe_drone(1.4), -20, lufs=ST_LUFS - 1, att=1.0, pad_db=-11, hall_=(0.1, 0.8, 3400), seed=2144)
+
+
+def sfe_cine_hit():
+    x = smix((0.02, sfe_count(3, 0.12, 1.1, 190, 0.85, 4), 0), (0.03, sub(36, 27, 0.2, 1.6, 0.6), -4),
+             (0.1, contour(BP(cut(S('fs189779_boom'), 1.2, 0.2), 55, 800), [(0, -8), (1.1, -40)]), -8))
+    return master(lead(hall(x, 0.12, 1.2, 1800, 0.02, 150, 2135)), HIT_LUFS, 's', max_len=1.7)
+
+
+def sfe_jumpscare():
+    st = sfe_count(8, 0.08, 0.9, 260, 0.95, 90)
+    slap = smix((0, transient('k_punch_heavy_1', -3, 130, 5800, 8, -2, 0.12)), (0, thump(56, 36, 0.14, 0.05), -4))
+    return master(lead(hall(smix((0, st, -2), (0.6, slap, 0)), 0.1, 0.9, 2200, 0.02, 150, 2136)), SCARE_LUFS, 's', max_len=1.4)
+
+
+def sfe_drop():
+    """the rating drops: a stepped fall of ticks over a sub glide and a thin breath of air."""
+    steps = sfe_count(5, 0.085, 1.06, 320, 0.84, 100, -2)
+    fall = smix((0, sub(70, 32, 0.1, 0.55, 0.5), -3), (0.02, contour(BP(cut(S('fs146932_wind', onset=False), 0.6, 0.1), 300, 2600), [(0, -40), (0.2, -16), (0.6, -44)]), -5))
+    return master(lead(hall(smix((0, steps, -1), (0, fall, -1)), 0.08, 0.6, 2600, 0.02, 150, 2137)), UI_LUFS + 1.0, 's', max_len=0.9)
+
 SETS = {
     # id: (asset dir, prefix, {event: recipe or existing file})
     'Qkj02_53ZBk': ('Qkj02_53ZBk', 'sov', {
@@ -1753,6 +1866,10 @@ SETS = {
         'game-start': si_start, 'move-self': si_move_self, 'move-opponent': si_move_opponent, 'capture': si_capture,
         'move-check': si_move_check, 'castle': si_castle, 'promote': si_promote, 'victory': si_victory,
         'defeat': si_defeat, 'draw': si_draw, 'cine-hit': si_cine_hit, 'jumpscare': si_jumpscare}),
+    'v_RumEOi10w': ('v_RumEOi10w', 'sfe', {
+        'game-start': sfe_start, 'move-self': sfe_move_self, 'move-opponent': sfe_move_opponent, 'capture': sfe_capture,
+        'move-check': sfe_move_check, 'castle': sfe_castle, 'promote': sfe_promote, 'victory': sfe_victory,
+        'defeat': sfe_defeat, 'draw': sfe_draw}),
     'pZMbnxzzCus': ('pZMbnxzzCus', 'dm', {
         'game-start': dm_start, 'move-self': dm_move_self, 'move-opponent': dm_move_opponent, 'capture': dm_capture,
         'move-check': dm_move_check, 'castle': dm_castle, 'promote': dm_promote, 'victory': dm_victory,
@@ -1789,3 +1906,7 @@ OUT['si_glitch'] = 'assets/modes/3YnsJ9oG6Ds/si_glitch.mp3'
 for _n, _fn in (('dm_vision', dm_vision), ('dm_strike', dm_strike)):
     RECIPES[_n] = _fn
     OUT[_n] = 'assets/modes/pZMbnxzzCus/%s.mp3' % _n
+
+# the Elo-drop cue (Stockfish, 100 Elo per point): extra file wired by hand (name sfe_drop)
+RECIPES['sfe_drop'] = sfe_drop
+OUT['sfe_drop'] = 'assets/modes/v_RumEOi10w/sfe_drop.mp3'

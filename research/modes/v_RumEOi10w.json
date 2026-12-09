@@ -1,0 +1,22 @@
+{
+  "id": "v_RumEOi10w",
+  "title": "Stockfish, But It Loses 100 ELO For Every 1 Point of Material I Lose",
+  "creator": "iwantcheckmate",
+  "date": "2026-12-09",
+  "duration": "10:33",
+  "sources": ["transcript (analyze_video)", "thumbnail + stills maxres1-3 (research/ref/v_RumEOi10w/)", "iwantcheckmate.com: no page for it on 2026-12-09"],
+  "rules": [
+    {"t": "0:02-0:24", "rule": "Normal chess, player White vs Stockfish (3600). Every point of material the player sacrifices drops Stockfish 100 Elo; a sacrifice is an unfavourable trade."},
+    {"t": "1:27, 2:09", "rule": "Rook lost to a bishop: -500 (3600 -> 3100, later 2600 after a second rook)."},
+    {"t": "6:02-6:40", "rule": "Nxd5 recaptured -300 (2300), Bxh6 recaptured -300 (2000), rook takes bishop -300 (1700)."},
+    {"t": "7:03-7:22", "rule": "Queen for a rook: -900 (1700 -> 800)."},
+    {"t": "8:34-8:44", "rule": "Further drops: -100 (pawn), then 600 Elo shown on the card; at 600-800 the engine hangs pieces and ignores a promoting pawn."}
+  ],
+  "board": "chess.com-style cream/brown (#f0d8b4 / #b58763), Staunty-like pieces, Stockfish trout avatar with US flag, live rating next to the name ('Stockfish (2000)')",
+  "inferred": [
+    "drop = value of the White piece Black captures (P1 N3 B3 R5 Q9), unless White's previous move captured a piece of equal or greater value (an even trade)",
+    "floor 100 Elo; kings never counted",
+    "engine: site Stockfish 19 UCI_Elo for 1320-3190 (full strength above), Maia nets below 1320 (video uses Fairy Stockfish; low strengths approximate)",
+    "the video's single game is the only game; no game picker"
+  ]
+}

@@ -22,19 +22,20 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: 'pZMbnxzzCus',   /* SCP-990 (video 2026-12-08); replaced SCP-1875 (3YnsJ9oG6Ds, 2026-12-07; its art stays in assets/lobby/featured-3YnsJ9oG6Ds*) */
+    id: 'v_RumEOi10w',   /* Stockfish -100 Elo per point (video 2026-12-09); replaced SCP-990 (pZMbnxzzCus, 2026-12-08; its art stays in assets/lobby/featured-pZMbnxzzCus*) */
     eyebrow: 'New mode',
-    title: 'Chess, But the Man Is Dreaming About Your Death',   /* the video's title (RSS) */
-    teaser: 'A dream man stands on e4. Any piece that stays beside him is foreseen being captured, and the vision always comes true: a piece of that kind lands on the square and takes whatever is there.',
-    meta: 'Horror Chess · vs Stockfish',
-    art: 'assets/lobby/featured-pZMbnxzzCus.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-pZMbnxzzCus-640.jpg',  /* 640x360 */
-    frames: [['assets/lobby/featured-pZMbnxzzCus-f1.jpg', 'assets/lobby/featured-pZMbnxzzCus-f1-640.jpg'],
-      ['assets/lobby/featured-pZMbnxzzCus-f2.jpg', 'assets/lobby/featured-pZMbnxzzCus-f2-640.jpg']],
-    family: 'Horror Chess',
+    title: 'Stockfish, But It Loses 100 ELO For Every 1 Point of Material I Lose',   /* the video's title (RSS) */
+    teaser: 'Stockfish starts at 3600 Elo and loses 100 for every point of material you give up. Lose a rook and it drops 500. Strip it down, then win.',
+    meta: 'Challenges & Odds · vs Stockfish',
+    art: 'assets/lobby/featured-v_RumEOi10w.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-v_RumEOi10w-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-v_RumEOi10w-f1.jpg', 'assets/lobby/featured-v_RumEOi10w-f1-640.jpg'],
+      ['assets/lobby/featured-v_RumEOi10w-f2.jpg', 'assets/lobby/featured-v_RumEOi10w-f2-640.jpg']],
+    family: 'Challenges & Odds',
     opponent: 'Stockfish', rating: 3600,
-    date: '2026-12-08'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    date: '2026-12-09'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
+
 
 
 
