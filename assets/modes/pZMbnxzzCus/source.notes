@@ -1,11 +1,20 @@
 pZMbnxzzCus "Chess, But the Man Is Dreaming About Your Death" (SCP-990, iwantcheckmate, 2026-12-08), built 2026-12-08 by Hark (maintainer).
 
-dreamman.png (512 px wide RGBA): the dream man's face cut from the video's own YouTube thumbnail
-  (https://i.ytimg.com/vi/pZMbnxzzCus/maxresdefault.jpg, 1280x720, copy in research/ref/pZMbnxzzCus/): the two tile colours were keyed out
-  (colour distance), the largest shape kept, holes filled, edge eroded 1 px and softened 0.8 px; the right and top are the thumbnail's own crop.
-  Used for the horror intro / loss scare.
-dreamman-chip.png (384x384 RGBA): round crop of the face (x 840-1280, y 120-560 of the thumbnail), shown as the piece on e4.
-dreamman-avatar.png (256x256): the same square crop, not rounded.
+dreamman-piece.png (512x512 RGBA, the piece; 2026-12-09, replaces the round face chip): the dream man exactly as the video draws him on
+  his square (1080p frames 0:28, 1:01, 9:17 and the 0:05 intro; copies research/ref/pZMbnxzzCus/frame-*.jpg): a photo cutout of the man's
+  head and shoulders filling the square edge to edge, transparent around the head (the square's colour shows), no ring, outline or glow.
+  Source: the same photo in the video's thumbnail (maxresdefault.jpg 1280x720). Registration: the video's square = thumbnail box
+  x 686..1448, y -36..726 (762 px; grey correlation 0.99 against the e5 square of maxres2.jpg). The thumbnail stops at x 1280 and y 0, so the
+  right ~13% of the head and ~3% of the hair top are completed: right side mirrored from the photo's own left about x 1062 (the head's
+  axis in the frames, 40 px blend at the seam), hair top reflected about the thumbnail's row 4 and pulled toward the hair tone, outline closed
+  to the silhouette traced from the frames (a circle fitted to the head outline above row 50). Tile colours keyed out (distance > 18-40
+  from #f0d8b4 / #b58763), largest shape kept, holes filled, warm edge pixels removed, edge colours pulled from the interior, 1 px AA edge.
+  Colour: per-channel gain/offset fitted to the 1080p frame (R x0.960+5.3, G x0.953+6.5, B x0.945+6.4). Downscaled 762 -> 512 (no upscale).
+  Check: rendered at 124 px vs the 1080p e5 square, silhouette IoU 0.97, mean colour within 4 levels.
+  Framing note: the art checklist's "subject at ~90%" is not used here on purpose: the video's cutout fills its square.
+dreamman.png (762x762 RGBA): the same cutout at full resolution, used by the horror intro / loss scare (js/fx/horror-cine.js).
+Removed 2026-12-09: dreamman-chip.png (round close crop of the face with a ring) and dreamman-avatar.png (unused): not what the video shows.
+Steps as above (the one-off build scripts stayed in the maintainer's sandbox); pixels sampled from dreamman-piece.png (hex): hair at the left temple ~#636c66, forehead highlight ~#b1bdbd, cheek ~#737976, collar ~#080908.
 thumb.jpg (640x360): the video's own YouTube thumbnail, LANCZOS, q86.
 Piece art: assets/pieces/staunty (the site's and the video's set), shared, see LICENSES.md.
 Sounds: tools/sfx/modes_v9.py set 'dm' + dm_vision + dm_strike (CC0 sources only; nobody has listened).
