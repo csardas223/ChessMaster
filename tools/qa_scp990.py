@@ -1,5 +1,5 @@
 """QA for SCP-990 (pZMbnxzzCus) at phone sizes, touch.
-Opens #/play/pZMbnxzzCus and checks the opponent (Stockfish 3600), the dream man on e4 (round face chip loads), 32 Staunty pieces, then:
+Opens #/play/pZMbnxzzCus and checks the opponent (Stockfish 3600), the dream man on e4 (head cutout loads), 32 Staunty pieces, then:
   A. real taps d2-d4 then a2-a3: the pawn that stood beside the dream man for two turns is foreseen (state + pink/ghost drawn)
   B. a forced vision (black rook on d4 over a white pawn): after Black's move a black rook stands on d4, the pawn is gone, the sprite SLID
   C. the vision names a white knight over a black pawn: the white knight lands (the square is foreseen, not the piece's owner)
@@ -97,11 +97,11 @@ with sync_playwright() as p:
         open_mode()
         info = pg.evaluate("""() => { const g = CM.gameUI.controller, im = [...document.querySelectorAll('.pc')].map(e => e.getAttribute('src') || '');
           return { opp: g.opponent && g.opponent.name, rating: g.opponent && g.opponent.rating,
-            staunty: im.filter(s => s.includes('/staunty/')).length, chip: [...document.querySelectorAll('.pc')].filter(e => (e.getAttribute('src') || '').includes('dreamman-chip')).map(e => e.complete && e.naturalWidth > 0) }; }""")
+            staunty: im.filter(s => s.includes('/staunty/')).length, chip: [...document.querySelectorAll('.pc')].filter(e => (e.getAttribute('src') || '').includes('dreamman-piece')).map(e => e.complete && e.naturalWidth > 0) }; }""")
         s0 = pg.evaluate(SNAP); log.append((size, 'start', info, s0['status']))
         if info['opp'] != 'Stockfish' or info['rating'] != 3600: fails.append(f'{size}: opponent {info["opp"]} {info["rating"]}')
         if info['staunty'] != 32: fails.append(f'{size}: {info["staunty"]} Staunty pieces drawn (want 32)')
-        if info['chip'] != [True]: fails.append(f'{size}: dream man chip drawn/loaded: {info["chip"]}')
+        if info['chip'] != [True]: fails.append(f'{size}: dream man piece drawn/loaded: {info["chip"]}')
         if at(s0, 'e4') is None or at(s0, 'e4')[0] != 'DM': fails.append(f'{size}: no dream man on e4')
         sane(f'{size} start', s0)
         pg.screenshot(path=os.path.join(args.out, f'{size}_start.png'))

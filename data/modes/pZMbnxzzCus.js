@@ -30,20 +30,35 @@
    (3) several of the video's visions name squares that are NOT next to e4 (for example the king landing on f6 at 1:25): how those
    are chosen is not explained, so only squares next to the dream man are foreseen here; (4) a pawn that lands on its last rank
    queens. The creator's real page (when it is up) will replace the inferred parts.
-   Visions are drawn the way the video's stills (maxres1/2) draw them: the foreseen square in pink and every piece of the foreseen
-   kind in a lighter pink (both black rooks, still maxres1), plus a ghost of the foreseen piece in the corner of its square. The landing slides across the board (pieces
-   never teleport on this site) with its own sound and a pulse on both squares.
-   Art: assets/modes/pZMbnxzzCus/dreamman-chip.png (the piece) and dreamman.png (scare) are cut from the video's own thumbnail
-   (maxresdefault: the dream man's face; tile colours keyed out, largest shape kept, edge softened; the chip is a round crop of
-   the face); pieces Staunty and the board #f0d8b4 / #b58763 are the video's (thumbnail tile colours measured).
+   Look (re-checked 2026-12-09 against 1080p frames of the video, see research/modes/pZMbnxzzCus.json "look"):
+   - the dream man is a photo cutout of the man's head and shoulders filling his square edge to edge, on the square's own
+     colour (transparent around the head), greyscale with a cool cast; no ring, chip, outline or glow (0:05, 0:28, 1:01, 9:17)
+   - a vision is drawn on the foreseen square itself (0:28, d4): the piece standing there is faded and a see-through ghost
+     of the foreseen piece (full piece size) lies over it, darkening it; no coloured square. The pink squares and pink
+     arrows in the video are the creator's own annotation pen (same pink as his arrows, also on squares with no vision:
+     e4 at 0:20, e8/e1/e5 at 2:06), so they are not drawn here
+   - a vision comes true as an ordinary move: the piece slides there and its from/to squares get the last-move highlight
+     (1:01: h8 and d4), no extra effect
+   Art: assets/modes/pZMbnxzzCus/dreamman-piece.png (the piece) and dreamman.png (scare): the video's own head cutout,
+   traced from the thumbnail photo (the same photo, matched to the 1080p board frames), framed exactly like the video's
+   square; pieces Staunty and the board #f0d8b4 / #b58763 are the video's (thumbnail tile colours measured).
    Sources: assets/modes/pZMbnxzzCus/source.notes, LICENSES.md. */
 (function () {
   var DIR = 'assets/modes/pZMbnxzzCus/';
   var NAMES = { K: 'king', Q: 'queen', R: 'rook', B: 'bishop', N: 'knight', P: 'pawn' };
-  var GHOST = 'position:absolute;right:1%;top:1%;width:54%;height:54%;opacity:.9;z-index:3;pointer-events:none;filter:drop-shadow(0 0 3px rgba(190,235,222,.9)) drop-shadow(0 0 1px #0a1a18)';
-  var TINT = 'background:rgba(226,74,196,.50);box-shadow:inset 0 0 0 2px rgba(255,150,230,.55)';      /* the video's pink: the square that is foreseen */
-  var HOLD = 'background:rgba(226,74,196,.34)';                                                         /* the video also pinks every piece that could be the one (both rooks, 0:28) */
-  var CHIP = 'position:absolute;inset:6% 6%;border-radius:50%;box-shadow:0 0 0 2px #cfe4dc,0 0 12px rgba(160,220,205,.45);pointer-events:none;z-index:0';
+  /* the vision as the video draws it (0:28, d4): the foreseen piece as a full-size see-through ghost over the faded piece on
+     the square. Measured from the 1080p frame: the occupant shows at ~0.58 opacity and the ghost darkens what is under it
+     like a multiply at ~0.42 (a black rook ghost over a white pawn on a dark square). A white ghost is drawn as a plain
+     ~0.42 see-through piece (no in-game frame shows one: inferred, research JSON). */
+  var GHOST = 'position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;';
+  var GHOST_B = GHOST + 'opacity:.42;mix-blend-mode:multiply';
+  var GHOST_W = GHOST + 'opacity:.42';
+  function css() {
+    if (document.getElementById('dm990-css')) return;
+    var s = document.createElement('style'); s.id = 'dm990-css';
+    s.textContent = '.sq.dm-seen > .pc { opacity: .58; }';
+    document.head.appendChild(s);
+  }
 
   function find(st) { for (var i = 0; i < st.b.length; i++) if (st.b[i] && st.b[i].t === 'DM') return i; return -1; }
   function dm(ctx) { var x = ctx.state.x && ctx.state.x.dm; return x || { v: [], seen: [] }; }
@@ -63,10 +78,7 @@
     if (!from.length) return Promise.resolve(false);
     var f = ctx.pick(from), victim = ctx.at(sq);
     if (victim && victim.t === 'DM') return Promise.resolve(false);
-    return AF.wait(ctx, 240).then(function () {
-      ctx.fx({ type: 'pulse', at: sq, color: '#bfe6dc', peak: 0.55, duration_ms: 520 });
-      return AF.wait(ctx, 380);
-    }).then(function () {
+    return AF.wait(ctx, 620).then(function () {
       if (ctx.over) return false;
       ctx.sound('dm_strike');
       if (victim) {
@@ -75,13 +87,13 @@
         ctx.state.half = 0;
       }
       ctx.move(f, sq);
+      ctx.game.last = { f: f, t: sq };                                             /* 1:01: the landing shows as the last move (h8, d4) */
       var q = ctx.at(sq);
       if (q && q.t === 'P' && g.rank(sq) === (q.c === 'w' ? g.ranks : 1)) ctx.set(sq, Object.assign({}, q, { t: 'Q' }));
       var st = ctx.state;
       if (st.ep != null && st.ep >= 0) { st.ep = -1; st.epv = -1; }
       ctx.refresh();
       return AF.wait(ctx, 380).then(function () {
-        ctx.fx({ type: 'pulse', at: f, color: '#bfe6dc', peak: 0.35, duration_ms: 420 });
         if (victim && V.def(victim.t).royal) {
           ctx.endGame(victim.c === 'w' ? 'b' : 'w', 'The dream man foresaw the ' + (victim.c === 'w' ? 'white' : 'black') + ' king taken');
           return false;
@@ -115,7 +127,6 @@
       if (!added.length) return;
       ctx.sound('dm_vision');
       ctx.refresh({ instant: true });
-      added.forEach(function (a) { ctx.fx({ type: 'pulse', at: ctx.sq(a.sq), color: '#bfe6dc', peak: 0.5, duration_ms: 700 }); });
       ctx.toast('The dream man has a vision: a ' + added.map(function (a) { return label(a.c, a.t) + ' lands on ' + a.sq; }).join(', a ') + '.', 3200);
       return AF.wait(ctx, 650);
     }).then(function () {
@@ -132,30 +143,27 @@
     name: 'SCP-990',
     category: 'Horror Chess',
     description: 'A neutral dream man stands on e4 and cannot be captured. Any piece that stays next to him is foreseen being captured, and after Black\'s next move the vision comes true: a piece of the foreseen kind lands on that square and takes whatever is there.',
-    how_to_win: 'Checkmate Stockfish, or take its king. Watch the ghost pieces in the corners of squares: move away, or put the piece you want taken there. Visions never ask whose piece it is.',
+    how_to_win: 'Checkmate Stockfish, or take its king. A faded piece with a see-through ghost over it is foreseen: move it away, or put the piece you want taken there. Visions never ask whose piece it is.',
     player_side: 'white',
     player: { name: 'You', rating: null, avatar: 'assets/modes/uUXev8TPVak/iwantcheckmate.png' },   /* purple king avatar (YouTube still) */
     opponent: { name: 'Stockfish', rating: 3600, avatar: 'assets/modes/inm7KvllVu0/stockfish.png',
       tagline: 'Treats the dream man like a brick.' },
     board: { files: 8, ranks: 8 },
     theme: { light: '#f0d8b4', dark: '#b58763', pieces: 'staunty' },
-    pieces: { DM: { name: 'The dream man', moves: '', value: 0, blocker: true, capturable: false, img: DIR + 'dreamman-chip.png', neutralGlow: false } },
+    pieces: { DM: { name: 'The dream man', moves: '', value: 0, blocker: true, capturable: false, img: DIR + 'dreamman-piece.png', neutralGlow: false } },
     setup: { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR', place: [{ type: 'DM', color: 'n', at: 'e4' }] },
     rules: {},
     bot: { engine: 'search', style: 'best', depth: 4, time_ms: 700 },
     sounds: { 'dm_vision': DIR + 'dm_vision.mp3', 'dm_strike': DIR + 'dm_strike.mp3', 'game-start': 'assets/modes/pZMbnxzzCus/dm_start.mp3', 'move-self': 'assets/modes/pZMbnxzzCus/dm_move.mp3', 'move-opponent': 'assets/modes/pZMbnxzzCus/dm_move_opp.mp3', 'capture': 'assets/modes/pZMbnxzzCus/dm_capture.mp3', 'move-check': 'assets/modes/pZMbnxzzCus/dm_check.mp3', 'castle': 'assets/modes/pZMbnxzzCus/dm_castle.mp3', 'promote': 'assets/modes/pZMbnxzzCus/dm_promote.mp3', 'victory': 'assets/modes/pZMbnxzzCus/dm_victory.mp3', 'defeat': 'assets/modes/pZMbnxzzCus/dm_defeat.mp3', 'draw': 'assets/modes/pZMbnxzzCus/dm_draw.mp3', 'cine-hit': 'assets/modes/pZMbnxzzCus/dm_cinehit.mp3', 'jumpscare': 'assets/modes/pZMbnxzzCus/dm_scare.mp3' },
     hooks: {
-      setup: function (ctx) { ctx.setX('dm', { v: [], seen: [] }); },
+      setup: function (ctx) { css(); ctx.setX('dm', { v: [], seen: [] }); },
       afterMove: function (ctx, m, info) { if (info.side !== 'b' || ctx.over) return null; return dreamTurn(ctx, info); },
       decorate: function (ctx, sq, p) {
-        var cur = dm(ctx), name = ctx.name(sq), hit = null, cand = false;
-        cur.v.forEach(function (a) { if (a.sq === name) hit = a; if (p && p.c === a.c && p.t === a.t) cand = true; });
-        var s = find(ctx.state);
-        var html = '';
-        if (s === sq) html += '<span class="dm-ring" style="' + CHIP + '"></span>';
-        if (cand && !hit) html += '<span class="sq-tint" style="' + HOLD + '"></span>';
-        if (hit) html += '<span class="sq-tint" style="' + TINT + '"></span><img class="dm-ghost" alt="" draggable="false" src="' + CM.settings.pieceUrl(hit.c, hit.t) + '" style="' + GHOST + '">';
-        return html ? { html: html } : null;
+        var cur = dm(ctx), name = ctx.name(sq), hit = null;
+        cur.v.forEach(function (a) { if (a.sq === name) hit = a; });
+        if (!hit) return null;
+        css();
+        return { cls: 'dm-seen', follow: false, html: '<img class="dm-ghost" alt="" draggable="false" src="' + CM.settings.pieceUrl(hit.c, hit.t) + '" style="' + (hit.c === 'b' ? GHOST_B : GHOST_W) + '">' };
       },
       status: function (ctx) {
         var cur = dm(ctx), s = find(ctx.state);
