@@ -284,6 +284,29 @@
     return anim(img, [{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: e.duration_ms || 300, easing: 'linear', fill: 'both' }).then(function () { t.remove(); });
   };
 
+  /* kingburst: { at, colors, count, duration_ms } - the burst iwantcheckmate.com's game pages throw from the square a king
+     was lost on (SCP-2521's game.js burstKingConfetti; the video zOxwjTm3cB4 at 5:48 shows it on a8): `count` (28) small
+     square flecks, 9 % of a square, leave the centre in evenly spaced directions (a little jitter), fly 0.4-1.2 squares
+     while they grow from .35 to .8, spin up to a turn either way and fade out, 0.8 s cubic-bezier(.15,.7,.3,1), each
+     starting up to 60 ms late. Nothing else (no ring, no flash): the square tint belongs to the mode. One-shot.
+     Reduced motion: nothing moves, so nothing is drawn. Added 2026-12-09 for SCP-2521; no other mode uses it. */
+  P.fx_kingburst = function (e, info) {
+    var at = this._resolve(e.at || 'to', info); if (typeof at !== 'number' || this.reduced()) return;
+    var host = this._tile(this.layer, at, 'fx-abl-kingburst', { overflow: 'visible', zIndex: 4, pointerEvents: 'none' }); if (!host) return;
+    var sq = this._sqpx(), n = e.count || 28, dur = e.duration_ms || 800, jobs = [];
+    var cs = e.colors || ['#ff3b30', '#ffcc00', '#34c759', '#0a84ff', '#bf5af2', '#ff9f0a', '#ff2d55', '#ffffff'];
+    for (var k = 0; k < n; k++) {
+      var a = (Math.PI * 2 * k / n) + (Math.random() - 0.5) * 0.25, d = (0.39 + Math.random() * 0.83) * sq, rot = Math.random() * 720 - 360;
+      var f = document.createElement('i');
+      Object.assign(f.style, { position: 'absolute', left: '50%', top: '50%', width: '9.2%', height: '9.2%', borderRadius: '2px', background: cs[k % cs.length] });
+      host.appendChild(f);
+      jobs.push(anim(f, [{ transform: 'translate(-50%,-50%) scale(.35) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(calc(-50% + ' + (Math.cos(a) * d).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(a) * d).toFixed(1) + 'px)) scale(.8) rotate(' + rot.toFixed(0) + 'deg)', opacity: 0 }],
+      { duration: dur, delay: Math.random() * 60, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'both' }));
+    }
+    return Promise.all(jobs).then(function () { host.remove(); });
+  };
+
   /* confetti: { at, color (ring + square flash), colors (paper flecks), count, radius (squares), duration_ms } - one
      celebration pulse from a square (the Brilliant Move Hunt's "!!" moment, 3eP9gACPu-E): the square flashes once
      beneath the piece, one ring opens out to `radius` squares and fades, and `count` flat paper flecks are thrown out

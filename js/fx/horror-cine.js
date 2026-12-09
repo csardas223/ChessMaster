@@ -45,7 +45,10 @@
     '_Kx4ChHuCgI': { look: 'dossier', title: 'SCP-106', tag: 'The Old Man', tone: '#3d2a17', scare: A('_Kx4ChHuCgI', 'oldman.png'), kill: 'smoke', lose: 'POCKET DIMENSION', win: 'YOU GOT OUT' },
     'pZMbnxzzCus': { look: 'dossier', title: 'SCP-990', tag: 'The dream man', tone: '#6f8a80', scare: A('pZMbnxzzCus', 'dreamman.png'), kill: 'smoke', lose: 'IT CAME TRUE', win: 'YOU WOKE UP' },
     '3YnsJ9oG6Ds': { look: 'dossier', title: 'SCP-1875', tag: 'Between 800 and 4000', tone: '#8d8678', scare: A('3YnsJ9oG6Ds', 'scp1875-scare.png'), kill: 'glitch', lose: 'OVER 4000', win: 'UNDER 800' },
-    'zOxwjTm3cB4': { look: 'dossier', title: 'SCP-2521', tag: 'It has no name', tone: '#c4325f', scare: A('zOxwjTm3cB4', 'noname.png'), kill: 'dust', lose: 'ERASED', win: 'STILL HERE' },
+    /* video: 1 = this mode draws only what its video shows, so none of this layer runs for it (owner 2026-12-09: SCP-2521's
+       effects were not video accurate; the video has no title card, vignette, grain, flickers, capture beats, slow motion,
+       caption or jumpscare). Its card data stays here so dropping the flag brings the cinema back. */
+    'zOxwjTm3cB4': { video: 1, look: 'dossier', title: 'SCP-2521', tag: 'It has no name', tone: '#c4325f', scare: A('zOxwjTm3cB4', 'noname.png'), kill: 'dust', lose: 'ERASED', win: 'STILL HERE' },
     'OMs99DNAEHg': { look: 'dossier', title: 'SCP-2852', tag: 'Everybody and nobody', tone: '#b5946b', scare: A('OMs99DNAEHg', 'john-doe.png'), kill: 'dust', lose: 'YOU WERE NOBODY', win: 'YOU ARE SOMEBODY' },
     'b2QHgQAQTp0': { look: 'dossier', title: 'SCP-4000', tag: 'Never say its name twice', tone: '#b3141f', scare: A('b2QHgQAQTp0', 'scp4000.png'), kill: 'dust', lose: 'IDENTITY STOLEN', win: 'STILL YOURSELF' },
     'agJbUnr6PCQ': { look: 'dossier', title: 'SCP-956', tag: "The Child's Pinata", tone: '#e8478b', scare: A('agJbUnr6PCQ', 'pinata.png'), kill: 'confetti', lose: 'BONKED', win: 'PARTY OVER' },
@@ -343,7 +346,7 @@
     trig.call(this, name, info);
     try {
       var G = this.game, id = G && G.spec && G.spec.id, R = id && REG[id];
-      if (!R || CM.settings.get('horrorCine') === false) return;
+      if (!R || R.video || CM.settings.get('horrorCine') === false) return;
       holdModal();
       if (name === 'game_start' || !Cine.active || Cine.active.G !== G || Cine.active.gid !== G.gid) Cine.active = new Run(this, G, R);
       Cine.active.on(name, info || {});
