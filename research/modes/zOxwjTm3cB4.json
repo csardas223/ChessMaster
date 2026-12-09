@@ -28,9 +28,9 @@
  "board": {
   "files": 8,
   "ranks": 8,
-  "light": "#e8d3b4",
-  "dark": "#af8464",
-  "notes": "sampled from maxres2; the creator's site CSS; Staunty pieces (the site's /pieces/*.svg)."
+  "light": "#ecd3b2",
+  "dark": "#b58466",
+  "notes": "solved from light + dark squares of the 1080p60 frames (2:38, 3:32, 5:48) on 2026-12-09; was #e8d3b4 / #af8464 sampled from the maxres2 thumbnail still. Staunty pieces (the site's /pieces/*.svg)."
  },
  "characters": {
   "player": "You (purple king avatar, as in the other iwantcheckmate modes)",
@@ -44,12 +44,25 @@
  "sources": [
   "iwantcheckmate.com/challenges/scp-2521/ (index.html, game.js, noname.png; read 2026-12-06)",
   "watch-page transcript (6:16) via web_fetch",
-  "thumbnail + maxres1/2/3 stills (research/ref/zOxwjTm3cB4/)"
+  "thumbnail + maxres1/2/3 stills (research/ref/zOxwjTm3cB4/)",
+  "1080p60 YouTube player frames 2:15-5:49 (research/ref/zOxwjTm3cB4/frame-*.jpg) and the creator's game.css / game.js, read 2026-12-09"
  ],
  "inferred": [
   "That the redacted video IS SCP-2521: the site page's title is redacted too (different block counts); matched by rules and by the id 'scp-2521' on the creator's list. The narration never says the SCP number.",
-  "The faint pink wash on the eight aura squares: the video's explainer shows them pink (maxres1), the game page does not draw them; kept here so a phone player sees the danger squares.",
-  "The bot (built-in search with aura re-scoring) is weaker than the site's Fairy-Stockfish."
+  "The bot (built-in search with aura re-scoring) is weaker than the site's Fairy-Stockfish.",
+  "Looks (2026-12-09): that a king captured by a move or erased by the aura bursts and turns red like the video's mated king at 5:48 (the video only shows the mate). The red tint's exact value (one frame's light square fits; no clean dark-square 1080p frame). The 100 ms hop easing (ease-out) and the confetti spread scaled to a phone board (the site's 35-110 px is for a desktop board)."
  ],
- "sound": "own set 'nn' (tools/sfx/modes_v9.py): a heartbeat, hollow felt and wood, reversed cloth for what it erases, organ-pipe low D# under a bowed minor second; nobody has listened to it yet"
+ "sound": "own set 'nn' (tools/sfx/modes_v9.py): a heartbeat, hollow felt and wood, reversed cloth for what it erases, organ-pipe low D# under a bowed minor second; nobody has listened to it yet",
+ "look": {
+  "checked": "2026-12-09 (Hark maintainer; owner: SCP-2521's effects were 'not video accurate')",
+  "frames": "1080p60 frames taken from the YouTube player at 2:15, 2:38, 3:32, 5:18, 4:41, 5:24 and 5:48 (board crops: research/ref/zOxwjTm3cB4/frame-*.jpg), plus the creator's game page CSS/JS (game.css, game.js resolveAura / roam / burstKingConfetti / render) read the same day",
+  "board_at_rest": "no aura is drawn: the 8 squares around Noname are plain in every gameplay frame. The pink 3x3 of still maxres1 is the explainer graphic, not the game. The faint pink zone the mode drew until 2026-12-09 is removed.",
+  "last_move": "olive rgba(198,220,71,.5) over both squares (solved from light and dark squares)",
+  "selection": "3:32, knight g5: the selected square gets a light magenta wash rgba(255,70,230,.2); legal moves are small grey dots, 22 % of a square, rgba(45,45,45,.48); a capture is a grey ring inside the square (outer edge 8 % in, ~5 % thick, same grey; creator's game.css .cell.capture). Before 2026-12-09 the board's own capture ring never showed (it lies outside the circle its ::after is clipped to); this mode now sets theme.cap.",
+  "erase": "2:15: the pawn slides onto d4 and lands, then shrinks to nothing on its square: scale 1 -> 0, 300 ms, linear, no fade/tint/flash (18 frames at 60 fps; site resolveAura). Before 2026-12-09 it was removed before its slide finished.",
+  "hop": "Noname glides one square in ~100 ms (5, 5 and 7 frames at 60 fps at 2:38 c4->d4, 4:41 d5->c5, 5:24) and the pieces around its new square are gone the frame it arrives, no shrink (2:38: e4 and e5 full one frame, empty the next). The site's current roam() shrinks them; the video does not.",
+  "attacked_king": "a king under attack sits on a flat red square, both colours (5:18; still maxres2 g1; site render() .check rgba(255,0,0,.5)). Mode: rgba(255,20,40,.5), which gives the 5:48 frame's #f8726d over the light square; the maxres2 thumbnail's g1 is darker (graded still, not used).",
+  "end": "5:48.633-5:49.500: the black king on a8 disappears in one frame, a8 turns red and the site's confetti (28 square flecks, 0.8 s, cubic-bezier(.15,.7,.3,1)) bursts from it; nothing else (no caption, slow motion, vignette, jumpscare or title card anywhere in the video). Mode: fx kingburst + red square; the horror cinema layer is off for this mode (horror-cine REG video: 1).",
+  "not_matched": "In the video the game ends on a back-rank mate (white rook d1-d8, the king vanishes on a8 while the rook stays on d8: the site's old finish type 'mate'). The creator's current page has no mate (a king is captured, no check rule), which the mode follows; so the mode shows the same red square + burst on the square where a king is captured or erased. Whether to end on mate like the video is an owner call (rules, not looks)."
+ }
 }
