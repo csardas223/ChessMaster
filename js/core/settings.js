@@ -131,6 +131,9 @@
       var own = o && (o.light || o.dark);
       root.style.setProperty('--hl-last', (own ? o.hl : t.hl) || DEFAULT_HL);
       root.style.setProperty('--dot', (own ? o.dot : t.dot) || DEFAULT_DOT);
+      root.style.setProperty('--hl-sel', (own && o.sel) || '');   /* a mode's selected-square colour; empty = falls back to --hl-last (css/board.css) */
+      root.style.setProperty('--dot-size', (own && o.dotSize) || '');   /* a mode's legal-move dot size (SCP-2521: 22 %, the creator's game page); empty = 33 % */
+      root.style.setProperty('--cap-ring', (own && o.cap) || '');   /* a mode's capture ring as a CSS background (SCP-2521: the video's ring); empty = the old corner ring (css/board.css) */
       var cu = CM.util.cssUrl;
       var li = o && (o.light || o.dark) ? cu(o.lightImg) : cu(t.lightImg);
       var di = o && (o.light || o.dark) ? cu(o.darkImg) : cu(t.darkImg);

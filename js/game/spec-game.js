@@ -29,7 +29,7 @@
     UI.attach(this);
     var b = s.board || {}, th = s.theme || {};
     var light = th.light || b.light, dark = th.dark || b.dark, tex = th.texture || b.texture;
-    CM.settings.applyBoard(light || dark || tex ? { light: light, dark: dark, lightImg: tex && tex.light, darkImg: tex && tex.dark } : null);
+    CM.settings.applyBoard(light || dark || tex ? { light: light, dark: dark, lightImg: tex && tex.light, darkImg: tex && tex.dark, hl: th.hl, dot: th.dot, dotSize: th.dotSize, sel: th.sel, cap: th.cap } : null);   /* hl / dot / dotSize / sel / cap: a mode's own last-move, legal-dot, selected-square and capture-ring look (SCP-2521 2026-12-09) */
     var view = document.getElementById('view-game'), bg = th.background || b.background;
     var useTheme = CM.settings.get('modeTheme');
     view.style.setProperty('--mode-bg', bg || '');
