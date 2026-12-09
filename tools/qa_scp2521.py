@@ -1,12 +1,15 @@
 """QA for SCP-2521 (zOxwjTm3cB4) at phone sizes, touch.
-Opens #/play/zOxwjTm3cB4 and checks the opponent, the board, Staunty pieces, Noname on e4 and the 8 aura squares, then:
-  A. real taps e2-e3 (into the aura): the pawn slides, then vanishes; Stockfish replies; one Noname, never on a piece
+Opens #/play/zOxwjTm3cB4 and checks the opponent, the board, Staunty pieces, Noname on e4, no aura drawn on the board and
+no horror-cinema layer (the video has neither; 2026-12-09), the video's last-move / selected / dot colours, then:
+  A. real taps e2-e3 (into the aura): the pawn slides and lands FIRST, then shrinks (vanish fx); Stockfish replies
   B. the aura after a move erases pieces of BOTH colours, pawns and a rook, and leaves everything outside it
-  C. kings: one king in the aura loses for that side; both kings is a draw
-  D. the hop: with the counter at 1, Black's move makes Noname step to an EMPTY neighbour (the sprite slides), the aura then
-     erases what is around its new square, and a new counter of 2..5 starts; with no empty neighbour it stays
+  C. kings: one king in the aura loses for that side (its square turns red, the kingburst confetti plays); both = draw
+  D. the hop: with the counter at 1, Black's move makes Noname step to an EMPTY neighbour (a quick glide, never a jump),
+     what is around its new square is gone at once (no shrink, video 2:38), and a new counter of 2..5 starts
   E. nothing can take Noname or pass through it
-  F. no check rule: a king left in check is taken (the game ends), and the player may leave their king in check
+  F. no check rule: a king left in check is taken (the game ends), and the player may leave their king in check; an
+     attacked king sits on a red square
+  H. the selection look of the video's 3:32 frame: magenta wash, 22 % grey dots, the capture ring inside the square
   G. random play for N rounds with real taps; after each settled round no piece stands next to Noname, one Noname, no overflow
 Screenshots: start, the vanish mid-way, the hop, the king loss. Fails on any console error.
   python3 tools/qa_scp2521.py [--out /tmp/qa_scp2521] [--rounds 12] [--sizes 390x844,360x780] [--port 8875] [--base URL]"""
@@ -32,9 +35,14 @@ SETUP = r'''(spec) => { const g = CM.gameUI.controller, c = g.ctx;
   for (let i = 0; i < 64; i++) c.set(i, null);
   spec.forEach(([sq, t, col, ab]) => c.set(c.sq(sq), g.V.piece(t, col, { m: 1 })));
   c.refresh(); }'''
+# the squares (by name) that carry the mode's red tint (attacked king / lost king)
+REDSQ = r'''() => [...document.querySelectorAll('.board .sq-tint')].filter(t => (t.getAttribute('style') || '').includes('255,20,40'))
+  .map(t => (t.closest('.sq').getAttribute('aria-label') || '').split(' ')[0]).sort()'''
 # samples Noname's sprite translate every animation frame (a hop that teleports never shows a moving sprite) and counts vanish fx
-SAMPLER = r'''() => { window.__qaMove = 0; window.__qaVan = 0; window.__qaSamp = true;
+SAMPLER = r'''() => { window.__qaMove = 0; window.__qaVan = 0; window.__qaKb = 0; window.__qaT0 = performance.now(); window.__qaVanAt = -1; window.__qaSamp = true;
   const tick = () => { if (!window.__qaSamp) return;
+    if (window.__qaVanAt < 0 && document.querySelector('.fx-abl-vanish')) window.__qaVanAt = performance.now() - window.__qaT0;
+    window.__qaKb = Math.max(window.__qaKb, document.querySelectorAll('.fx-abl-kingburst i').length);
     document.querySelectorAll('.pc').forEach(el => { if (!(el.getAttribute('src') || '').includes('noname')) return; const m = new DOMMatrix(getComputedStyle(el).transform);
       if (Math.abs(m.m41) > 2 || Math.abs(m.m42) > 2) window.__qaMove++; });
     window.__qaVan = Math.max(window.__qaVan, document.querySelectorAll('.fx-abl-vanish').length);
@@ -126,12 +134,16 @@ with sync_playwright() as p:
         info = pg.evaluate("""() => { const g = CM.gameUI.controller, im = [...document.querySelectorAll('.pc')].map(e => e.getAttribute('src') || '');
           return { opp: g.opponent && g.opponent.name, rating: g.opponent && g.opponent.rating, light: g.spec.theme.light, dark: g.spec.theme.dark,
             staunty: im.filter(s => s.includes('/staunty/')).length, nn: im.filter(s => s.includes('noname')).length,
-            tint: document.querySelectorAll('.board .sq-tint').length, check: g.V.rules.check }; }""")
+            tint: document.querySelectorAll('.board .sq-tint').length, check: g.V.rules.check, cine: document.querySelectorAll('.cine').length,
+            hl: getComputedStyle(document.documentElement).getPropertyValue('--hl-last').trim(), sel: getComputedStyle(document.documentElement).getPropertyValue('--hl-sel').trim(),
+            dot: getComputedStyle(document.documentElement).getPropertyValue('--dot-size').trim() }; }""")
         s0 = pg.evaluate(SNAP); log.append((size, 'start', info, s0['rab'], s0['status'], s0['n']))
         if info['opp'] != 'Stockfish' or info['rating'] != 3600: fails.append(f'{size}: opponent {info["opp"]} {info["rating"]}')
         if info['staunty'] != 32: fails.append(f'{size}: {info["staunty"]} Staunty pieces drawn (want 32)')
         if info['nn'] != 1: fails.append(f'{size}: Noname sprite drawn {info["nn"]} times')
-        if info['tint'] != 8: fails.append(f'{size}: {info["tint"]} aura squares tinted (want 8)')
+        if info['tint'] != 0: fails.append(f'{size}: {info["tint"]} squares tinted at the start (the video draws no aura)')
+        if info['cine']: fails.append(f'{size}: {info["cine"]} horror-cinema elements (the video has no title card / vignette / grain)')
+        if info['hl'].replace(' ', '') != 'rgba(198,220,71,.5)' or info['sel'].replace(' ', '') != 'rgba(255,70,230,.2)' or info['dot'] != '22%': fails.append(f'{size}: board colours {info["hl"]} / {info["sel"]} / {info["dot"]}')
         if info['check'] != 'none': fails.append(f'{size}: rules.check {info["check"]}')
         if s0['rab'] != [['e4', 'n']]: fails.append(f'{size}: start Noname {s0["rab"]}')
         if not 2 <= s0['n'] <= 5: fails.append(f'{size}: start counter {s0["n"]}')
@@ -139,16 +151,18 @@ with sync_playwright() as p:
         pg.screenshot(path=os.path.join(args.out, f'{size}_start.png'))
 
         # A. real taps e2-e3: the pawn steps into the aura, slides there, vanishes; Stockfish replies
-        tap('e2'); tap('e3')
-        pg.evaluate(SAMPLER); pg.wait_for_timeout(700); pg.screenshot(path=os.path.join(args.out, f'{size}_A_vanish.png'))
+        tap('e2'); pg.evaluate(SAMPLER); tap('e3')
+        pg.wait_for_timeout(700); pg.screenshot(path=os.path.join(args.out, f'{size}_A_vanish.png'))
         pg.wait_for_timeout(900)
-        van = pg.evaluate('window.__qaVan'); pg.evaluate('window.__qaSamp = false')
+        van = pg.evaluate('window.__qaVan'); vanAt = pg.evaluate('window.__qaVanAt'); pg.evaluate('window.__qaSamp = false')
+        ams = pg.evaluate('CM.settings.animMs()')
+        if van >= 1 and vanAt < ams: fails.append(f'{size} A: the erase started {vanAt:.0f} ms after the tap, before the {ams} ms slide landed')
         settle()
         sA = pg.evaluate(SNAP); check_invariants(f'{size} A', sA)
         if sA['at'].get('e3') or sA['at'].get('e2'): fails.append(f'{size} A: e2/e3 not empty after the pawn went into the aura: {sA["at"].get("e3")} {sA["at"].get("e2")}')
         if sum(1 for x in sA['b'] if x) not in (32, 31): fails.append(f'{size} A: piece count {sum(1 for x in sA["b"] if x)} (32 pieces + Noname - the vanished pawn = 32)')
         if van < 1: fails.append(f'{size} A: no vanish animation seen')
-        log.append((size, 'A', sA['rab'], van, sA['status']))
+        log.append((size, 'A', sA['rab'], van, round(vanAt), sA['status']))
         pg.screenshot(path=os.path.join(args.out, f'{size}_A_after.png'))
 
         # B. the aura erases both colours, pawns and rooks, keeps what is outside; kings stay put at a distance
@@ -172,15 +186,20 @@ with sync_playwright() as p:
             open_mode()
             spec = [['d4', 'S25', 'n'], ['a2', 'P', 'w'], ['a7', 'P', 'b']]
             spec += [['e3', 'K', 'w'], ['h8', 'K', 'b']] if want_w == 'b' else [['e1', 'K', 'w'], ['c5', 'K', 'b']]
-            pg.evaluate(SETUP, spec); pg.wait_for_timeout(300); run('w'); pg.wait_for_timeout(1500)
+            pg.evaluate(SETUP, spec); pg.wait_for_timeout(300); run('w'); kb = pg.evaluate('window.__qaKb'); pg.wait_for_timeout(1500)
             sC = pg.evaluate(SNAP)
             if not sC['over'] or sC['over'].get('w') != want_w: fails.append(f'{size} C: {name} erased -> {sC["over"]}')
+            if kb < 20: fails.append(f'{size} C: {name}: kingburst had {kb} flecks (want 28)')
+            red = pg.evaluate(REDSQ)
+            if red != kings: fails.append(f'{size} C: {name}: red squares {red} after the king was lost (want {kings})')
             log.append((size, 'C', name, sC['over']))
             pg.screenshot(path=os.path.join(args.out, f'{size}_C_{name.split()[0]}.png'))
         open_mode()
-        pg.evaluate(SETUP, [['d4', 'S25', 'n'], ['e3', 'K', 'w'], ['c5', 'K', 'b'], ['a2', 'P', 'w']]); pg.wait_for_timeout(300); run('w'); pg.wait_for_timeout(1500)
+        pg.evaluate(SETUP, [['d4', 'S25', 'n'], ['e3', 'K', 'w'], ['c5', 'K', 'b'], ['a2', 'P', 'w']]); pg.wait_for_timeout(300); run('w'); kb3 = pg.evaluate('window.__qaKb'); pg.wait_for_timeout(1500)
         sC3 = pg.evaluate(SNAP)
         if not sC3['over'] or sC3['over'].get('w') != 'd': fails.append(f'{size} C: both kings erased -> {sC3["over"]}')
+        if kb3 < 40: fails.append(f'{size} C: both kings: {kb3} kingburst flecks (want 2 x 28)')
+        if pg.evaluate(REDSQ) != ['c5', 'e3']: fails.append(f'{size} C: both kings: red squares {pg.evaluate(REDSQ)}, want c5 e3')
         log.append((size, 'C', 'both', sC3['over']))
 
         # D. the hop: counter 1 + a Black move -> Noname steps to an empty neighbour (slides), the aura works there, a new counter 2..5
@@ -193,7 +212,8 @@ with sync_playwright() as p:
         if opts != sorted(ring('d4')): fails.append(f'{size} D: hop options {opts}, want all 8 empty neighbours')
         sD = pg.evaluate(SNAP)
         if sD['rab'] != [['e5', 'n']]: fails.append(f'{size} D: Noname {sD["rab"]}, want e5')
-        if mv < 6: fails.append(f'{size} D: Noname sprite seen moving in only {mv} frames (teleport?)')
+        if mv < 2: fails.append(f'{size} D: Noname sprite seen moving in only {mv} frames (teleport?)')
+        if van: fails.append(f'{size} D: {van} vanish fx after the hop (the video clears the new neighbours at once)')
         if sD['at'].get('f6'): fails.append(f'{size} D: f6 (next to e5) was not erased')
         if not sD['at'].get('g6') or not sD['at'].get('c2'): fails.append(f'{size} D: a piece outside the aura was erased')
         if not 2 <= sD['n'] <= 5: fails.append(f'{size} D: new counter {sD["n"]}')
@@ -221,13 +241,35 @@ with sync_playwright() as p:
         pg.evaluate(SETUP, [['e1', 'K', 'w'], ['e8', 'R', 'b'], ['h7', 'K', 'b'], ['a2', 'P', 'w'], ['h4', 'S25', 'n']])
         pg.wait_for_timeout(300)
         legalF = pg.evaluate("(() => { const g = CM.gameUI.controller; return g.moves.filter(m => m.c === g.human).length; })()")
+        redF = pg.evaluate(REDSQ)
+        if redF != ['e1']: fails.append(f'{size} F: red squares {redF} with the white king attacked by the e8 rook (want e1)')
         tap('a2'); tap('a3')
         try: pg.wait_for_function('CM.gameUI.controller.over', timeout=30000)
         except Exception: fails.append(f'{size} F: Black did not take the king left in check')
         sF = pg.evaluate(SNAP)
         if not sF['over'] or sF['over'].get('w') != 'b': fails.append(f'{size} F: {sF["over"]}')
-        log.append((size, 'F', legalF, sF['over']))
+        redFe = pg.evaluate(REDSQ)
+        if redFe != ['e1']: fails.append(f'{size} F: red squares {redFe} after Black took the king on e1 (want e1)')
+        log.append((size, 'F', legalF, sF['over'], redFe))
         pg.screenshot(path=os.path.join(args.out, f'{size}_F_end.png'))
+
+        # H. the video's 3:32 selection look (knight g5 selected): magenta wash, small grey dots, a capture ring on f7 INSIDE
+        #    the square (the board's default ring is clipped away), nothing tinted red
+        open_mode()
+        pg.evaluate(SETUP, [['h1', 'K', 'w'], ['f8', 'K', 'b'], ['e5', 'S25', 'n'], ['g5', 'N', 'w'], ['f7', 'P', 'b'], ['g7', 'P', 'b'], ['e7', 'B', 'b'], ['g3', 'P', 'w'], ['a2', 'P', 'w']])
+        pg.wait_for_timeout(300); tap('g5'); pg.wait_for_timeout(400)
+        sel = pg.evaluate('''() => { const q = [...document.querySelectorAll('.board .sq')], nm = e => (e.getAttribute('aria-label') || '').split(' ')[0];
+          const s = q.find(e => e.classList.contains('is-sel')), c = q.filter(e => e.classList.contains('is-target-cap')), d = q.filter(e => e.classList.contains('is-target'));
+          const ca = c[0] && getComputedStyle(c[0], '::after'), da = d[0] && getComputedStyle(d[0], '::after');
+          return { sel: s && nm(s), selBg: s && getComputedStyle(s, '::before').backgroundColor, cap: c.map(nm), dots: d.map(nm).sort(),
+            capBg: ca ? ca.backgroundImage : '', dotW: da ? parseFloat(da.width) / d[0].getBoundingClientRect().width : 0 }; }''')
+        if sel['sel'] != 'g5' or sel['selBg'].replace(' ', '') != 'rgba(255,70,230,0.2)': fails.append(f'{size} H: selected {sel["sel"]} {sel["selBg"]}')
+        if sel['cap'] != ['f7'] or 'closest-side' not in sel['capBg']: fails.append(f'{size} H: capture ring {sel["cap"]} {sel["capBg"][:60]}')
+        if sel['dots'] != ['e4', 'e6', 'f3', 'h3', 'h7']: fails.append(f'{size} H: dots {sel["dots"]}')
+        if not 0.2 <= sel['dotW'] <= 0.24: fails.append(f'{size} H: dot width {sel["dotW"]:.3f} of a square (want 0.22)')
+        log.append((size, 'H', sel['sel'], sel['cap'], len(sel['dots']), round(sel['dotW'], 3)))
+        pg.evaluate('() => document.activeElement && document.activeElement.blur()')
+        pg.screenshot(path=os.path.join(args.out, f'{size}_H_select.png'))
 
         # G. random play
         open_mode()
