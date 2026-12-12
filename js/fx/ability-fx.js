@@ -308,29 +308,29 @@
   };
 
   /* resultburst: { at, color, count, streamers, radius (squares), duration_ms } - Chess.com's win burst as the Blorne
-     video shows it at 3:20 (Wxicoona1IY, frame 3:20 + 6 frames): `count` (34) small white flecks, squares and dots of
-     8-13 % of a square, and `streamers` (7) long thin curved white ribbons fly out of the square at once, the flecks
+     video shows it at 3:20 (Wxicoona1IY, frame 3:20 + 6 frames): `count` (44) small white flecks, squares and dots of
+     10-16 % of a square, and `streamers` (8) long thin curved white ribbons fly out of the square at once, the flecks
      reach 1-`radius` (4) squares in the first ~180 ms (cubic-bezier(.08,.85,.2,1)) and drift a little further as they
-     fade; each ribbon is an arc stroke drawn out and away from the square, then fades. One-shot (~1.1 s), nothing
+     fade; each ribbon is an arc stroke drawn out and away from the square, then fades. One-shot (~1.4 s), nothing
      stays on the board; the square tints and labels belong to the mode. Reduced motion: nothing is drawn. Added
      2026-12-11 for the Blorne hunt (Wxicoona1IY); no other mode uses it. */
   P.fx_resultburst = function (e, info) {
     var at = this._resolve(e.at || 'to', info); if (typeof at !== 'number' || this.reduced()) return;
     var host = this._tile(this.layer, at, 'fx-abl-resultburst', { overflow: 'visible', zIndex: 5, pointerEvents: 'none' }); if (!host) return;
-    var sq = this._sqpx(), n = e.count || 34, dur = e.duration_ms || 1100, R = e.radius || 4, col = e.color || '#ffffff', jobs = [];
+    var sq = this._sqpx(), n = e.count || 44, dur = e.duration_ms || 1400, R = e.radius || 4, col = e.color || '#ffffff', jobs = [];
     for (var k = 0; k < n; k++) {
       var a = (Math.PI * 2 * k / n) + (Math.random() - 0.5) * 0.5, d = (0.9 + Math.random() * (R - 0.9)) * sq, dot = k % 3 === 0;
-      var w = (dot ? 9 : 8) + Math.random() * 4.5, rot = Math.random() * 540 - 270;
+      var w = (dot ? 11 : 10) + Math.random() * 5, rot = Math.random() * 540 - 270;
       var f = document.createElement('i');
       Object.assign(f.style, { position: 'absolute', left: '50%', top: '50%', width: w + '%', height: w + '%', borderRadius: dot ? '50%' : '1px', background: col });
       host.appendChild(f);
       var dx = Math.cos(a) * d, dy = Math.sin(a) * d;
       jobs.push(anim(f, [{ transform: 'translate(-50%,-50%) rotate(0deg)', opacity: 1 },
-        { transform: 'translate(calc(-50% + ' + (dx * 0.86).toFixed(1) + 'px),calc(-50% + ' + (dy * 0.86).toFixed(1) + 'px)) rotate(' + (rot * 0.6).toFixed(0) + 'deg)', opacity: 1, offset: 0.2 },
+        { transform: 'translate(calc(-50% + ' + (dx * 0.86).toFixed(1) + 'px),calc(-50% + ' + (dy * 0.86).toFixed(1) + 'px)) rotate(' + (rot * 0.6).toFixed(0) + 'deg)', opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.7 },
         { transform: 'translate(calc(-50% + ' + dx.toFixed(1) + 'px),calc(-50% + ' + (dy + 0.25 * sq).toFixed(1) + 'px)) rotate(' + rot.toFixed(0) + 'deg)', opacity: 0 }],
       { duration: dur * (0.8 + Math.random() * 0.2), easing: 'cubic-bezier(.08,.85,.2,1)', fill: 'both' }));
     }
-    var NS = 'http://www.w3.org/2000/svg', m = e.streamers == null ? 7 : e.streamers;
+    var NS = 'http://www.w3.org/2000/svg', m = e.streamers == null ? 8 : e.streamers;
     for (var j = 0; j < m; j++) {
       var b = (Math.PI * 2 * (j + Math.random() * 0.6) / m), L = (1.6 + Math.random() * 1.6) * sq, bend = (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.35) * L;
       var x0 = Math.cos(b) * 0.4 * sq, y0 = Math.sin(b) * 0.4 * sq, x1 = Math.cos(b) * (0.4 * sq + L), y1 = Math.sin(b) * (0.4 * sq + L);
@@ -339,9 +339,9 @@
       svg.setAttribute('width', '1'); svg.setAttribute('height', '1');
       Object.assign(svg.style, { position: 'absolute', left: '50%', top: '50%', overflow: 'visible' });
       pth.setAttribute('d', 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1));
-      Object.assign(pth.style, { fill: 'none', stroke: col, strokeWidth: Math.max(2, sq * 0.075).toFixed(1) + 'px', strokeLinecap: 'round', strokeDasharray: (len * 0.55).toFixed(0) + ' ' + (len * 2).toFixed(0), strokeDashoffset: (len * 0.55).toFixed(0) });
+      Object.assign(pth.style, { fill: 'none', stroke: col, strokeWidth: Math.max(2.5, sq * 0.11).toFixed(1) + 'px', strokeLinecap: 'round', strokeDasharray: (len * 0.55).toFixed(0) + ' ' + (len * 2).toFixed(0), strokeDashoffset: (len * 0.55).toFixed(0) });
       svg.appendChild(pth); host.appendChild(svg);
-      jobs.push(anim(pth, [{ strokeDashoffset: (len * 0.55).toFixed(0), opacity: 1 }, { strokeDashoffset: '0', opacity: 1, offset: 0.3 }, { strokeDashoffset: (-len * 0.6).toFixed(0), opacity: 0 }],
+      jobs.push(anim(pth, [{ strokeDashoffset: (len * 0.55).toFixed(0), opacity: 1 }, { strokeDashoffset: '0', opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.65 }, { strokeDashoffset: (-len * 0.6).toFixed(0), opacity: 0 }],
         { duration: dur * (0.75 + Math.random() * 0.25), delay: Math.random() * 50, easing: 'cubic-bezier(.12,.8,.3,1)', fill: 'both' }));
     }
     return Promise.all(jobs).then(function () { host.remove(); });

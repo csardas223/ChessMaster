@@ -96,7 +96,7 @@
         'background:rgba(16,15,14,.42);-webkit-backdrop-filter:blur(14px) brightness(.62);backdrop-filter:blur(14px) brightness(.62);animation:bln-in 150ms linear both;cursor:pointer}' +
       '.bln-card__disc{width:min(52vw,46vh,300px);aspect-ratio:1;animation:bln-disc 900ms cubic-bezier(.2,.9,.3,1.15) both}' +
       '.bln-card__disc img{width:100%;height:100%;display:block;animation:bln-wob 3.2s ease-in-out 900ms infinite alternate}' +
-      '.bln-card__word{display:flex;gap:.48em;color:#c302f8;font:300 clamp(28px,7.4vw,54px)/1 var(--font);letter-spacing:0}' +
+      '.bln-card__word{display:flex;gap:.5em;color:#c302f8;font:400 clamp(38px,11.5vw,76px)/1 var(--font);letter-spacing:0}' +
       '.bln-card__word span{opacity:0;animation:bln-letter 220ms linear both}' +
       '@keyframes bln-in{from{opacity:0}to{opacity:1}}' +
       '@keyframes bln-disc{0%{transform:translateY(6%) scale(.35);opacity:.18}70%{transform:translateY(0) scale(1.04);opacity:1}100%{transform:scale(1);opacity:1}}' +
@@ -108,9 +108,12 @@
       '.bln-mark{position:absolute;pointer-events:none}' +
       '.bln-mark__disc{position:absolute;width:44%;aspect-ratio:1;right:-18%;top:-18%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
       '.bln-mark.is-r .bln-mark__disc{right:2%}.bln-mark.is-t .bln-mark__disc{top:2%}' +
-      '.bln-mark__pill{position:absolute;left:50%;top:-6%;transform:translate(-50%,-50%);padding:.28em .62em;border-radius:999px;background:#fff;' +
+      '.bln-mark__disc.is-big{animation:bln-disc-in 1600ms cubic-bezier(.5,0,.3,1) both}' +
+      '@keyframes bln-disc-in{0%{transform:translate(-62%,62%) scale(1.75);opacity:0}6%{opacity:1}72%{transform:translate(-62%,62%) scale(1.75)}100%{transform:none}}' +
+      '.reduce-motion .bln-mark__disc.is-big{animation:none}@media (prefers-reduced-motion: reduce){.bln-mark__disc.is-big{animation:none}}' +
+      '.bln-mark__pill{position:absolute;left:84%;top:-2%;transform:translate(-50%,-50%);padding:.28em .62em;border-radius:999px;background:#fff;' +
         'font:800 clamp(10px,3.2cqw,17px)/1.15 var(--font);white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.25);animation:bln-pill 1600ms linear both}' +
-      '.bln-mark.is-t .bln-mark__pill{top:auto;bottom:-6%;transform:translate(-50%,50%)}' +
+      '.bln-mark.is-t .bln-mark__pill{top:auto;bottom:-4%;transform:translate(-50%,50%)}.bln-mark.is-r .bln-mark__pill{left:30%}' +
       '@keyframes bln-pill{0%{opacity:0}6%{opacity:1}82%{opacity:1}100%{opacity:0}}' +
       '.bln-mark__pill.is-lose{color:#e42d32}.bln-mark__pill.is-win{color:#5d9a2f}.bln-mark__pill.is-draw{color:#666}' +
       '.bln-tint{position:absolute;inset:0;pointer-events:none;animation:bln-tint 1600ms linear both}' +
@@ -131,13 +134,13 @@
       '.bln-end.is-on{opacity:1}' +
       '.bln-end__bg{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity 700ms ease-out;filter:brightness(.55) saturate(.9)}' +
       '.bln-end.is-call .bln-end__bg{opacity:1}' +
-      '.bln-call{position:relative;width:min(78vw,300px);padding:22px 18px 18px;border-radius:var(--r-lg);background:#9e1f24;' +
+      '.bln-call{position:relative;display:flex;flex-direction:column;width:min(70vw,38vh,280px);aspect-ratio:9/17;padding:22px 16px 18px;border-radius:var(--r-lg);background:#b8281f;' +
         'box-shadow:0 18px 50px rgba(0,0,0,.6);color:#fff;text-align:center;opacity:0;transform:translateY(24px) scale(.96);transition:opacity 420ms ease-out,transform 520ms cubic-bezier(.2,.9,.3,1.1)}' +
       '.bln-end.is-call .bln-call{opacity:1;transform:none}' +
       '.bln-call.is-buzz{animation:bln-buzz 620ms linear 2}' +
       '@keyframes bln-buzz{0%,100%{translate:0 0}10%{translate:-2px 0}20%{translate:2px 0}30%{translate:-2px 1px}40%{translate:2px 0}50%{translate:-1px 0}60%{translate:2px -1px}70%{translate:-2px 0}80%{translate:1px 0}90%{translate:-1px 0}}' +
-      '.bln-call__n{margin:0 0 12px;font:800 30px/1.1 var(--font)}' +
-      '.bln-call__p{display:block;width:72%;margin:0 auto 16px;aspect-ratio:360/368;object-fit:contain}' +
+      '.bln-call__n{margin:0 0 10px;font:800 26px/1.1 var(--font)}' +
+      '.bln-call__p{display:block;flex:1;min-height:0;width:100%;margin:0 auto 14px;object-fit:contain;object-position:50% 100%}' +
       '.bln-call__b{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
       '.bln-call .btn{width:100%}' +
       '.bln-call .bln-decline{--bd:#5c1013;background:#d8343a !important}' +
@@ -174,12 +177,12 @@
     var lose = w === me ? bot : me, kind = /resign/.test(why) ? 'Resign' : /time/.test(why) ? 'Timeout' : /mate/.test(why) ? 'Checkmate' : 'Resign';
     return { win: kingSq(ctx, w), lose: kingSq(ctx, lose), kind: kind, t: performance.now() };
   }
-  function markHTML(ctx, o, sq, disc, pill, cls) {
+  function markHTML(ctx, o, sq, disc, pill, cls, big) {
     if (sq == null || sq < 0) return '';
     var g = ctx.geo, flip = o.flip, dr = flip ? g.ranks - 1 - g.row(sq) : g.row(sq), dc = flip ? g.files - 1 - g.col(sq) : g.col(sq);
     var edge = (dc === g.files - 1 ? ' is-r' : '') + (dr === 0 ? ' is-t' : '');
     return '<div class="bln-mark' + edge + '" data-bln-mark="' + esc(g.name(sq)) + '" style="left:' + (dc / g.files * 100) + '%;top:' + (dr / g.ranks * 100) + '%;width:' + (100 / g.files) + '%;height:' + (100 / g.ranks) + '%">' +
-      (disc ? '<img class="bln-mark__disc" src="' + disc + '" alt="" draggable="false">' : '') +
+      (disc ? '<img class="bln-mark__disc' + (big ? ' is-big' : '') + '" src="' + disc + '" alt="" draggable="false">' : '') +
       (pill ? '<span class="bln-mark__pill ' + cls + '">' + esc(pill) + '</span>' : '') + '</div>';
   }
 
@@ -327,7 +330,7 @@
         if (r.draw) html = markHTML(ctx, o, r.a, null, fresh ? 'Draw' : null, 'is-draw') + markHTML(ctx, o, r.b, null, fresh ? 'Draw' : null, 'is-draw');
         else {
           var disc = r.kind === 'Checkmate' ? DIR + 'checkmate.svg' : DIR + 'resign.svg';
-          html = markHTML(ctx, o, r.lose, disc, fresh ? r.kind : null, 'is-lose') + markHTML(ctx, o, r.win, DIR + 'victory.svg', fresh ? 'Winner' : null, 'is-win');
+          html = markHTML(ctx, o, r.lose, disc, fresh ? r.kind : null, 'is-lose', fresh) + markHTML(ctx, o, r.win, DIR + 'victory.svg', fresh ? 'Winner' : null, 'is-win');
         }
         return { key: ['bln', r.t, fresh ? 1 : 0, o.flip ? 1 : 0].join('|'), html: html };
       },
