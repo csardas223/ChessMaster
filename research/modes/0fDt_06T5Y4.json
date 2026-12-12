@@ -1,0 +1,84 @@
+{
+ "id": "0fDt_06T5Y4",
+ "title": "Chess, But Talking Dog John Has a Request",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "rule_twist_game",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=0fDt_06T5Y4",
+  "date": "2026-12-12",
+  "duration_s": 478,
+  "views": 4343,
+  "views_as_of": "2026-12-12 ~8:50 ET",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "summary": "Two games as White against Talking Dog John (Black, rating shown as ???). Every few moves John interrupts with an iOS-style permission card. Allowed, the request is carried out and counts as his turn; some cards have two Allow buttons (no choice). A request can leave his own king in check, so you can allow it and take the king.",
+ "sources": [
+  "YouTube watch page transcript (web_fetch, 2026-12-12)",
+  "1080p60 paused player stills 0:16-7:58 (browser, 2026-12-12), described in the run notes",
+  "thumbnail maxresdefault and auto-thumbnails maxres1-3: research/ref/0fDt_06T5Y4/",
+  "iwantcheckmate.com: no Talking Dog John page in its challenge list (main-Or4F-sFC.js, 2026-12-12)"
+ ],
+ "observed": [
+  {
+   "t": "0:38-0:50",
+   "what": "Request 1: 'Talking Dog John would like to move your king to b5.' / 'Your king looks uncomfortable on e1. Please allow me to move it. Thanks.' Two 'Allow' buttons (no choice). The king slides to b5 (check, red square)."
+  },
+  {
+   "t": "1:40-1:55",
+   "what": "Request 2: remove your rook on a1: 'I need a little more space. Please allow me to remove this piece. Thanks.' Two Allow buttons. The rook is gone."
+  },
+  {
+   "t": "2:35",
+   "what": "Request 3: 'would like to capture your pawn on a2.' / 'Please allow me to move my bishop on f8 to a2. Thanks.' Buttons Don't Allow / Allow. Disallowed: John plays an ordinary move (Nb4-like development, a2 pawn kept)."
+  },
+  {
+   "t": "3:47",
+   "what": "'move your king to c7' / 'Your king looks uncomfortable on d2.' Allowed; White is checkmated next move (game 1 lost)."
+  },
+  {
+   "t": "1:04",
+   "what": "'the pop-ups count as Jon's turn'."
+  },
+  {
+   "t": "5:42",
+   "what": "After the second move 'the dog cannot make requests more than every second move'."
+  },
+  {
+   "t": "7:10",
+   "what": "'It has to happen within five moves that the talking dog makes a request.'"
+  },
+  {
+   "t": "5:55",
+   "what": "'remove your bishop on c6' offered with a choice while his king is in check; disallowed, John has to take the bishop himself."
+  },
+  {
+   "t": "7:25-7:38",
+   "what": "'remove your rook on f1' allowed with his king in check, White captures the king (a knight takes on e8)."
+  },
+  {
+   "t": "7:44-7:58",
+   "what": "The final position stays about 10 s, then a hard cut to a low-angle montage of the creator's characters on a blue sky (end card = auto-thumbnail maxres3)."
+  },
+  {
+   "t": "layout",
+   "what": "Board left (Chess.com-style brown, coordinates inside the squares, olive last move, red check, magenta annotation arrows are the creator's pen), right panel: 'Talking Dog John (???)' with the dog icon, 'iwantcheckmate' with the US flag and the purple king avatar."
+  },
+  {
+   "t": "card",
+   "what": "Centred over the board: dark rounded card (~28 px radius) over a blurred, dimmed board, the app icon with a blue hand badge top-left, bold white title (2-3 lines), grey body, two dark pill buttons."
+  }
+ ],
+ "inferred": [
+  "Request odds: none before his 3rd turn, none on consecutive turns, p = 0.2 / 0.35 / 0.5 at gaps of 2 / 3 / 4 turns, certain at 5 (the video only gives 'every second move at most' and 'within five').",
+  "Which cards have no choice: 40 % of king-move and removal cards (the video's first two cards had two Allow buttons, all later ones a Don't Allow); capture cards always have a choice.",
+  "King-move target = any empty square (b5, c7 are the only two shown); removal never takes the king ('any other piece').",
+  "John's strength: the site's built-in search at depth 3, playing its 2nd or 3rd best move half the time (the video: 'not a particularly strong chess player').",
+  "Disallowed capture: John plays his ordinary move (the video shows him taking the bishop himself once).",
+  "The end card shows after a win only, for ~3.5 s (the video holds the final position ~10 s first)."
+ ],
+ "not_built": [
+  "The auto-thumbnail maxres1 shows a card 'would like to take all your pieces off the board. But leave the king. I have a little surprise for him later.' This was not found in any frame of the final 7:58 cut (2026-12-12), so it is not built; check again if the video is re-uploaded."
+ ]
+}

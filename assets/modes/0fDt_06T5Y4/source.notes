@@ -1,0 +1,8 @@
+Chess, But Talking Dog John Has a Request (0fDt_06T5Y4, iwantcheckmate, 2026-12-12). Art sources, all read 2026-12-12:
+- popup-icon.png: the Talking Dog John app icon with its blue hand badge, cut from the video's own YouTube thumbnail
+  (https://i.ytimg.com/vi/0fDt_06T5Y4/maxresdefault.jpg, 1280x720, region 80..346 x 72..336, rounded-corner alpha mask; copy in research/ref/0fDt_06T5Y4/).
+- john.png: the dog's face from the same icon (92..238 x 84..230, rounded mask, 256 px), the avatar the video's chat row shows (maxres2).
+- endcard.jpg: the video's last frame (7:44-7:58, hard cut to the low-angle character montage), YouTube auto-thumbnail maxres3.jpg, re-encoded q82.
+- thumb.jpg: the video's own YouTube thumbnail, 640x360.
+- dog_*.mp3: our own 'dog' sound set (tools/sfx/modes_dog.py), CC0 sources only; nobody has listened to it yet.
+The card layout, wording and buttons are rebuilt in CSS from the 0:38 / 2:35 / 5:55 frames and the thumbnail; no code or font copied.

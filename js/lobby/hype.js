@@ -22,19 +22,20 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: 'Rx3xiYu9mTI',   /* Blorne Move Challenge (Short, video 2026-12-11); replaced Stockfish -100 (v_RumEOi10w, 2026-12-09; its art stays in assets/lobby/featured-v_RumEOi10w*) */
+    id: '0fDt_06T5Y4',   /* Talking Dog John (video 2026-12-12); replaced the Blorne Move Challenge (Rx3xiYu9mTI, 2026-12-11; its art stays in assets/lobby/featured-Rx3xiYu9mTI*) */
     eyebrow: 'New mode',
-    title: 'Can YOU Get a Blorne Move?',   /* the video's title (RSS) */
-    teaser: 'Lewy challenges you to play a Blorne move. Six puzzles where the normal move is walking and the answer breaks chess: move his pawn, lift a tile, fuse two knights. Then the board turns into a QR code.',
-    meta: 'Challenges & Odds · vs Gotham Chess',
-    art: 'assets/lobby/featured-Rx3xiYu9mTI.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-Rx3xiYu9mTI-640.jpg',  /* 640x360 */
-    frames: [['assets/lobby/featured-Rx3xiYu9mTI-f1.jpg', 'assets/lobby/featured-Rx3xiYu9mTI-f1-640.jpg'],
-      ['assets/lobby/featured-Rx3xiYu9mTI-f2.jpg', 'assets/lobby/featured-Rx3xiYu9mTI-f2-640.jpg']],
+    title: 'Chess, But Talking Dog John Has a Request',   /* the video's title (RSS) */
+    teaser: 'Talking Dog John keeps interrupting with permission requests: move your king, remove a piece, capture another. Some you can turn down. Some you cannot. Each one uses up his turn.',
+    meta: 'Challenges & Odds · vs Talking Dog John',
+    art: 'assets/lobby/featured-0fDt_06T5Y4.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-0fDt_06T5Y4-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-0fDt_06T5Y4-f1.jpg', 'assets/lobby/featured-0fDt_06T5Y4-f1-640.jpg'],
+      ['assets/lobby/featured-0fDt_06T5Y4-f2.jpg', 'assets/lobby/featured-0fDt_06T5Y4-f2-640.jpg']],
     family: 'Challenges & Odds',
-    opponent: 'Gotham Chess', rating: 2500,
-    date: '2026-12-11'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    opponent: 'Talking Dog John', rating: '???',
+    date: '2026-12-12'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
+
 
 
 

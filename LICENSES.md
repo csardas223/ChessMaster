@@ -277,3 +277,9 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 | assets/modes/Rx3xiYu9mTI/qr.svg | Traced module by module from the Short's 1:10 frame (maxres3.jpg): the 29x29 QR code to https://lewylessons.com/ in the frame's colours; (c) iwantcheckmate, fan use. |
 | js/games/blorne-lessons.js | Our own code. The six puzzles (positions, offered moves, answers, Lewy's lines, badges) and the timings (180 ms slide, 280 ms speech, 3 s hold, 680 ms board slide) are the creator's lewylessons.com game data, read 2026-12-11 so the mode matches; no code was copied. |
 | assets/modes/Rx3xiYu9mTI/blq_*.mp3 | Made for this project by tools/sfx/modes_blq.py (set 'blq', registered in modes_v9.py) + make_v9.py from the CC0 1.0 clips already in tools/sfx/sources/ (Kenney footsteps / book / cloth / wood / punch / card; VSCO 2 CE cello, viola, violin; Freesound fs146932 wind) plus noise / sine layers; no new sources, no audio from the video. Released CC0 1.0. Nobody has listened to them yet. |
+
+## Chess, But Talking Dog John Has a Request (0fDt_06T5Y4, 2026-12-12)
+| Asset | Source / licence |
+| --- | --- |
+| assets/modes/0fDt_06T5Y4/popup-icon.png, john.png, thumb.jpg, endcard.jpg, assets/lobby/featured-0fDt_06T5Y4*.jpg, research/ref/0fDt_06T5Y4/*.jpg | Cut from the video's own YouTube thumbnail and auto-thumbnails (i.ytimg.com/vi/0fDt_06T5Y4/maxresdefault.jpg, maxres2.jpg, maxres3.jpg), (c) iwantcheckmate; the dog icon is the "Talking Dog John" app icon the video shows. Fan use, see assets/modes/0fDt_06T5Y4/source.notes. |
+| assets/modes/0fDt_06T5Y4/dog_*.mp3 | Our own 'dog' sound set (tools/sfx/modes_dog.py), built from CC0 recordings already listed in tools/sfx/sources.md (Kenney, VCSL, Freesound CC0). Not listened to by anyone yet. |
