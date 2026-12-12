@@ -22,18 +22,18 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: 'v_RumEOi10w',   /* Stockfish -100 Elo per point (video 2026-12-09); replaced SCP-990 (pZMbnxzzCus, 2026-12-08; its art stays in assets/lobby/featured-pZMbnxzzCus*) */
+    id: 'Rx3xiYu9mTI',   /* Blorne Move Challenge (Short, video 2026-12-11); replaced Stockfish -100 (v_RumEOi10w, 2026-12-09; its art stays in assets/lobby/featured-v_RumEOi10w*) */
     eyebrow: 'New mode',
-    title: 'Stockfish, But It Loses 100 ELO For Every 1 Point of Material I Lose',   /* the video's title (RSS) */
-    teaser: 'Stockfish starts at 3600 Elo and loses 100 for every point of material you give up. Lose a rook and it drops 500. Strip it down, then win.',
-    meta: 'Challenges & Odds · vs Stockfish',
-    art: 'assets/lobby/featured-v_RumEOi10w.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-v_RumEOi10w-640.jpg',  /* 640x360 */
-    frames: [['assets/lobby/featured-v_RumEOi10w-f1.jpg', 'assets/lobby/featured-v_RumEOi10w-f1-640.jpg'],
-      ['assets/lobby/featured-v_RumEOi10w-f2.jpg', 'assets/lobby/featured-v_RumEOi10w-f2-640.jpg']],
+    title: 'Can YOU Get a Blorne Move?',   /* the video's title (RSS) */
+    teaser: 'Lewy challenges you to play a Blorne move. Six puzzles where the normal move is walking and the answer breaks chess: move his pawn, lift a tile, fuse two knights. Then the board turns into a QR code.',
+    meta: 'Challenges & Odds · vs Gotham Chess',
+    art: 'assets/lobby/featured-Rx3xiYu9mTI.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-Rx3xiYu9mTI-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-Rx3xiYu9mTI-f1.jpg', 'assets/lobby/featured-Rx3xiYu9mTI-f1-640.jpg'],
+      ['assets/lobby/featured-Rx3xiYu9mTI-f2.jpg', 'assets/lobby/featured-Rx3xiYu9mTI-f2-640.jpg']],
     family: 'Challenges & Odds',
-    opponent: 'Stockfish', rating: 3600,
-    date: '2026-12-09'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    opponent: 'Gotham Chess', rating: 2500,
+    date: '2026-12-11'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
 
 
