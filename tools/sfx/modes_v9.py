@@ -872,6 +872,10 @@ def bmh_draw():
                   lufs=ST_LUFS - 1, att=0.5, pad_db=-12, hall_=(0.12, 1.0, 5000), seed=1114)
 
 
+# Chess, But I Try to Get a Blorne Move (Wxicoona1IY): the 'bln' set lives in modes_bln.py (it registers TONE['bln'])
+import modes_bln as BLN  # noqa: E402
+
+
 # ======================================================================= How Much is a Camel Worth? (lbGTc1ZP9kI): a
 # 23-second Short about the camel's value. Desert caravan: dry leather and hide, a muted frame drum, sand and cloth
 # on a gust of wind, an open cello fifth (bowed, never struck) for the big moments. No bells, no synth.
@@ -1842,6 +1846,7 @@ SETS = {
         'game-start': bmh_start, 'move-self': bmh_move_self, 'move-opponent': bmh_move_opponent, 'capture': bmh_capture,
         'move-check': bmh_move_check, 'castle': bmh_castle, 'promote': bmh_promote, 'victory': bmh_victory,
         'defeat': bmh_defeat, 'draw': bmh_draw, 'brilliant': bmh_brilliant}),
+    'Wxicoona1IY': ('Wxicoona1IY', 'bln', BLN.BOARD),
     'lbGTc1ZP9kI': ('lbGTc1ZP9kI', 'cml', {
         'game-start': cml_start, 'move-self': cml_move_self, 'move-opponent': cml_move_opponent, 'capture': cml_capture,
         'move-check': cml_move_check, 'castle': cml_castle, 'promote': cml_promote, 'victory': cml_victory,
@@ -1892,6 +1897,11 @@ for _id, (_dir, _pre, _ev) in SETS.items():
 for _n, _fn in (('jd_step', jd_step), ('jd_morph', jd_morph), ('jd_take', jd_take)):
     RECIPES[_n] = _fn
     OUT[_n] = 'assets/modes/OMs99DNAEHg/%s.mp3' % _n
+
+# the Blorne hunt's own cues (Wxicoona1IY): extra files wired by hand (names bln_reveal / bln_breath / bln_buzz)
+for _n, _fn in BLN.EXTRA:
+    RECIPES[_n] = _fn
+    OUT[_n] = 'assets/modes/Wxicoona1IY/%s.mp3' % _n
 
 # Noname's own cues (SCP-2521): extra files, wired by hand into the mode's sounds map (names nn_step / nn_vanish)
 for _n, _fn in (('nn_step', nn_step), ('nn_vanish', nn_vanish)):
