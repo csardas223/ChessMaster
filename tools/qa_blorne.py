@@ -232,8 +232,10 @@ with sync_playwright() as p:
             expect(size, 'C Decline closes the call, the card stays', s['end'] is None and s['over_open'], str(s['end']))
         else:
             tap_el('[data-bln-call="accept"]'); pg.wait_for_timeout(1500)
-            hs = pg.evaluate("[location.hash, !!document.getElementById('bln-end')]")
-            expect(size, 'C Accept opens the Short\'s challenge', hs[0].endswith('/play/Rx3xiYu9mTI') and not hs[1], str(hs))
+            # the router turns #/play/<id> into the share path once the mode has a slug (Rx3xiYu9mTI -> /play/blorne-move-challenge/)
+            hs = pg.evaluate("[location.hash, !!document.getElementById('bln-end'), location.pathname, (window.CM_DATA && CM_DATA.slugs || {})['Rx3xiYu9mTI'] || '']")
+            ok_nav = hs[0].endswith('/play/Rx3xiYu9mTI') or (hs[3] and hs[2].rstrip('/').endswith('/play/' + hs[3]))
+            expect(size, 'C Accept opens the Short\'s challenge', bool(ok_nav) and not hs[1], str(hs))
             pg.goto(root + '#/play/' + MODE, timeout=30000)
             pg.wait_for_function('window.CM && CM.gameUI && CM.gameUI.controller && CM.gameUI.controller.spec.id === "' + MODE + '"', timeout=30000)
             start_tap(); pg.wait_for_timeout(800); wrap_snd()
