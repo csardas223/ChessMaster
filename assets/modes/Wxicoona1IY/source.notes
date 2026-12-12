@@ -1,0 +1,19 @@
+Blorne Move Hunt (video Wxicoona1IY "Chess, But I Try to Get a Blorne Move", 2026-12-10)
+
+thumb.jpg (640x360): the video's own YouTube thumbnail, https://i.ytimg.com/vi/Wxicoona1IY/maxresdefault.jpg, LANCZOS q88
+  (original in research/ref/Wxicoona1IY/).
+blorne-card.png (414x414): the title card's magenta disc, CUT from the 1080p60 player frame at 0:05
+  (research/ref/Wxicoona1IY/frame-0005-title-card.jpg): disc centre (671, 314), radius 206.5 px in the 1344 px wide crop,
+  circle mask 3.5 px inside the rim (anti-aliased, 4x supersampled) so no blurred board shows at the edge. Not redrawn.
+blorne.png (160x160), victory.svg, checkmate.svg, lewy.png (360x368): the creator's own files from his Blorne challenge
+  site https://lewylessons.com/assets/ (the site the Short Rx3xiYu9mTI's QR code opens), fetched 2026-12-11, unchanged.
+  blorne.png = the review chip and board badge (#c302f8, the video's 3:28 chip); victory.svg = the green crown disc of the
+  winner's king (frame 3:20); checkmate.svg = the checkmate disc; lewy.png = Lewy on the incoming call (frame 3:49).
+resign.svg: ours: the creator's red (#e42d32, checkmate.svg) disc with Lucide's "flag" (ISC) filled white, as the video's
+  3:20 resign disc (a white flag on red).
+call-bg.jpg (960x540): the 1080p60 frame at 3:49 (the phone on wet concrete), scaled; shown darkened behind the call.
+Pieces: the site's Neo set (= chess.com Neo, what the video shows). Board: Chess.com Brown #edd6b0 / #b88762
+  (frame 1:59 squares (238,215,179) / (185,136,100)); last move rgba(255,255,51,.45) (frames 0:30, 1:59, 3:28).
+Player avatar: iwantcheckmate's magenta crown (assets/modes/uUXev8TPVak/iwantcheckmate.png, as at 3:28).
+AlexSleptsov04: no avatar file (his webcam photo is a real person's): initials chip + the Swiss flag (frame 3:28).
+Sounds: bln_*.mp3, tools/sfx/modes_bln.py set 'bln' (CC0 sources, LICENSES.md). Unheard.
