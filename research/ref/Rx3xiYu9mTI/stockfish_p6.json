@@ -1,0 +1,109 @@
+{
+ "p6_fen": "2r1r1k1/pb1nbpp1/1p1qp1p1/1BppN2P/3P1B2/2P1P3/PPQ2PP1/2KR3R w - - 0 1",
+ "p6_valid": true,
+ "p6_top": [
+  [
+   "b5d7",
+   "+811"
+  ],
+  [
+   "h5g6",
+   "+757"
+  ],
+  [
+   "e5f7",
+   "+752"
+  ]
+ ],
+ "p6_seq": [
+  [
+   "e5f7",
+   true,
+   "Nxf7"
+  ],
+  [
+   "g8f7",
+   true,
+   "Kxf7"
+  ],
+  [
+   "c2g6",
+   true,
+   "Qxg6+"
+  ],
+  [
+   "f7g8",
+   true,
+   "Kg8"
+  ],
+  [
+   "h5h6",
+   true,
+   "h6"
+  ],
+  [
+   "e7f6",
+   true,
+   "Bf6"
+  ],
+  [
+   "h6g7",
+   true,
+   "hxg7"
+  ],
+  [
+   "f6g7",
+   true,
+   "Bxg7"
+  ],
+  [
+   "h1h7",
+   true,
+   "Rh7"
+  ],
+  [
+   "e8e7",
+   true,
+   "Re7"
+  ],
+  [
+   "d1h1",
+   true,
+   "Rdh1"
+  ],
+  [
+   "g8f8",
+   true,
+   "Kf8"
+  ],
+  [
+   "h7h8",
+   true,
+   "Rh8+"
+  ],
+  [
+   "g7h8",
+   true,
+   "Bxh8"
+  ],
+  [
+   "h1h8",
+   true,
+   "Rxh8#"
+  ]
+ ],
+ "p6_final_mate": true,
+ "p6_final_fen": "2r2k1R/pb1nr3/1p1qp1Q1/1Bpp4/3P1B2/2P1P3/PP3PP1/2K5 b - - 0 8",
+ "p6_after_e5d7": [
+  "c5d4",
+  "+667"
+ ],
+ "p6_after_b5d7": [
+  "c5d4",
+  "+841"
+ ],
+ "p6_after_e5f7": [
+  "d6f4",
+  "+798"
+ ]
+}

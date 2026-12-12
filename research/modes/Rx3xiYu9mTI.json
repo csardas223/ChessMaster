@@ -1,0 +1,199 @@
+{
+ "id": "Rx3xiYu9mTI",
+ "title": "Can YOU Get a Blorne Move?",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "puzzle_challenge",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=Rx3xiYu9mTI",
+  "date": "2026-12-11",
+  "duration_s": 72,
+  "views": 186957,
+  "views_as_of": "2026-12-11 21:48 ET",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)",
+  "short": true
+ },
+ "summary": "Not regular chess. The Short shows a Chess.com-style 'Blorne Move Challenge' from 'Gotham Chess (2500)' (the GothamChess parody 'Lewy'): a challenge card, then a puzzle screen with '0/6 puzzles solved' and Lewy talking in a speech bubble over a puzzle position. iwantcheckmate reads it as a normal tactic (Bxd7 or Nxd7), Lewy scolds him for 'walking', he goes for Nxd7 and the board turns into a QR code for lewylessons.com: the creator's own six-puzzle 'Lewy Lessons' page, where the answer is never the normal chess move (move the opponent's pawn, lift a board tile, fuse two knights, run a pawn the whole file). The Short's position is puzzle 6 of that page.",
+ "sources": [
+  "YouTube watch page, transcript panel and description (browser, 2026-12-11 21:48 ET): research/ref/Rx3xiYu9mTI/transcript.md",
+  "YouTube auto-thumbnails maxres1/2/3 (1280x720 player frames, 0:04 / ~0:30 / 1:10) and the custom thumbnail maxresdefault: research/ref/Rx3xiYu9mTI/",
+  "YouTube storyboard L3 sheets M0-M8 (320x180 per tile, about 1 frame per second, the whole Short): research/ref/Rx3xiYu9mTI/storyboard-M*.jpg",
+  "The QR code in the 1:10 frame, decoded with OpenCV: https://lewylessons.com/",
+  "lewylessons.com index.html, style.css, game.js and assets, read 2026-12-11 (copies in /workspace/work/blorne_short_logs/lewy/, sandbox only; not in git)",
+  "iwantcheckmate.com: no Blorne / Lewy page in its challenge list (main JS, 2026-12-11)"
+ ],
+ "observed_in_short": [
+  {
+   "t": "0:00-0:01",
+   "what": "Chess.com-style game screen, board on the left in the start position, right panel: Lewy avatar 'Gotham Chess (2500)' + US flag at the top; a compact card 'Blorne Move Challenge / Lewy challenges you to play a Blorne move. / Join Challenge'; bottom 'iwantcheckmate' (purple crown avatar, blue diamond, US flag)."
+  },
+  {
+   "t": "0:02-0:06",
+   "what": "The same card enlarged as a modal over the blurred screen (maxres1): Lewy portrait on a dark rounded square, purple Blorne icon, bold white title, grey subtitle, green Join Challenge button, grey x."
+  },
+  {
+   "t": "0:07-0:14",
+   "what": "Back to the compact card in the panel over the start position."
+  },
+  {
+   "t": "0:15",
+   "what": "Puzzle position appears; the panel shows Lewy (bust cutout) and grey '0/6 puzzles solved'; ratings '(2500)' and '(2401)'; each player has a captured knight under the name."
+  },
+  {
+   "t": "0:10-0:13",
+   "what": "Transcript: 'Let's get started with puzzle number one.' (the Short calls this position puzzle one)."
+  },
+  {
+   "t": "0:22-0:28, 0:47, 0:54",
+   "what": "Orange annotation arrows (b5-d7, knight L e5-d7) and red squares (d7, later d6 too): iwantcheckmate's own right-click annotations."
+  },
+  {
+   "t": "0:29-0:31",
+   "what": "White speech bubble beside Lewy: 'You are walking when you should be running.' (maxres2: two lines 'You are walking / when you should be running.'). No move had been played."
+  },
+  {
+   "t": "0:54-1:03",
+   "what": "Second bubble: 'STOP. You are still walking. Run, my child, run.' Still no move played."
+  },
+  {
+   "t": "1:03-1:09",
+   "what": "'I'm going to go ahead and capture this free knight': e5 selected (yellow), legal dots and capture rings, the knight dragged toward d7."
+  },
+  {
+   "t": "1:10-1:12",
+   "what": "The board is replaced by a QR code in the board's colours (#eacfac / #a5765e sampled); panel unchanged except the Lewy row is gone; counter still 0/6. QR decodes to https://lewylessons.com/."
+  }
+ ],
+ "position_short": {
+  "fen": "2r1r1k1/pb1nbpp1/1p1qp1p1/1BppN2P/3P1B2/2P1P3/PPQ2PP1/2KR3R w - - 0 1",
+  "read_from": "maxres2 (0:30, 1080p) and storyboard M2-M6",
+  "matches": "lewylessons.com puzzle 6 exactly (all 30 pieces)"
+ },
+ "rules": [
+  "Six puzzles, played in the order of lewylessons.com (game.js). Only the moves a puzzle offers can be played (the page lists them per square); several are not chess moves.",
+  "P1 5x5: White Ka2 vs Qb5, Kc4. Answer Ka1 ('That's right. You should always be running.'); Ka3 = 'NO! That walks into checkmate. And you should never walk.' No Blorne badge.",
+  "P2 pawn walls: the answer is moving BLACK's pawn c3-c4 (Blorne badge).",
+  "P3 Qb8 + Kh1 vs Kc3, Rf2, Rd1: the a1 square is a loose tile; move it to the slot below h1, then the king walks off the board onto it (Kh1 -> 'h-1', Blorne badge).",
+  "P4 knights e4 + d2: move the e4 knight onto the d2 knight: they fuse into a knightrider (Blorne badge), which then takes the king on a8 along c4-b6-a8.",
+  "P5 a real middlegame: h2-h8, the pawn runs the whole file through the h-file and promotes to a queen (Blorne badge).",
+  "P6 the Short's position: a scripted sequence Nxf7! Kxf7 Qxg6+ Kg8 h6 Bf6 hxg7 Bxg7 Rh7 Re7 Rdh1 Kf8 Rh8+ Bxh8 Rxh8# (Blorne badge on every White move but the last two; Black's replies are the page's). Checkmate badge on the black king (f8), victory badge on the white king (c1), then five closing lines.",
+  "Any offered move that is not the answer: the piece moves, Lewy says the puzzle's next scolding line (the last one repeats), then the piece slides back and a taken piece returns.",
+  "A correct answer: Lewy's line for 3 s, then the next board slides in from the right (680 ms)."
+ ],
+ "numbers": {
+  "puzzles": 6,
+  "piece_slide_ms": 180,
+  "speech_in_out_ms": 280,
+  "speech_hold_ms": 3000,
+  "board_slide_ms": 680,
+  "board_gap": "8% of the board",
+  "closing_lines_ms": [
+   6000,
+   5000,
+   6000,
+   5000,
+   null
+  ],
+  "short_idle_lines_s": [
+   14,
+   39
+  ]
+ },
+ "win_condition": "Solve all six puzzles (the final one ends in checkmate).",
+ "rounds": "one run of six puzzles",
+ "player_side": "white",
+ "opponent": {
+  "name": "Gotham Chess",
+  "rating": 2500,
+  "avatar_description": "Lewy (GothamChess caricature, red hoodie) on black, maxres2 0:30; the panel bust is the same art as lewylessons.com assets/lewy.png"
+ },
+ "player": {
+  "name": "iwantcheckmate",
+  "rating": 2401,
+  "avatar_description": "purple square with a black king (the channel avatar, assets/avatars/iwantcheckmate.png), blue diamond and US flag beside the name"
+ },
+ "board": {
+  "files": 8,
+  "ranks": 8,
+  "light": "#edd7b2",
+  "dark": "#b38664",
+  "coords": true,
+  "notes": "sampled from maxres2 (0:30); rank numbers top-left of the a-file, file letters bottom-right of rank 1, each in the other square's colour. The QR frame uses lewylessons.com's own #eacfac / #aa7a5b (sampled #eacfac / #a5765e)."
+ },
+ "verification": {
+  "engine": "Stockfish 17.1 (official armv8 build), depth 20, research/ref/Rx3xiYu9mTI/stockfish_p6.json",
+  "p6_sequence_legal": true,
+  "p6_final_checkmate": true,
+  "p6_top_moves": "Bxd7 +8.1, hxg6 +7.6, Nxf7 +7.5 (Nxf7 is the creator's answer)",
+  "short_candidates": "after Nxd7 +6.7, after Bxd7 +8.4",
+  "other_puzzles": "P1-P5 are joke puzzles whose answers are not chess moves (5x5 board, moving the opponent's pawn, an off-board tile, a fused knightrider, a pawn jumping six squares), so no engine check applies; their positions and offered moves are the page's data"
+ },
+ "art": [
+  {
+   "what": "Lewy bust (speech row, modal portrait, top avatar)",
+   "frame": "0:04 / 0:30",
+   "source": "the creator's lewylessons.com assets/lewy.png (360x368), the same art as the Short's",
+   "file": "assets/modes/Rx3xiYu9mTI/lewy.png"
+  },
+  {
+   "what": "Top player avatar",
+   "frame": "0:30",
+   "source": "lewy.png composited on black like the frame",
+   "file": "assets/modes/Rx3xiYu9mTI/gotham_ava.png"
+  },
+  {
+   "what": "Blorne icon / badge",
+   "frame": "0:04 (card), page badge",
+   "source": "lewylessons.com assets/blorne.png",
+   "file": "assets/modes/Rx3xiYu9mTI/blorne.png"
+  },
+  {
+   "what": "Checkmate and victory badges",
+   "frame": "page only",
+   "source": "lewylessons.com assets/checkmate.svg, victory.svg",
+   "file": "assets/modes/Rx3xiYu9mTI/checkmate.svg"
+  },
+  {
+   "what": "QR code board",
+   "frame": "1:10",
+   "source": "traced module by module from maxres3 (29x29, decodes to https://lewylessons.com/)",
+   "file": "assets/modes/Rx3xiYu9mTI/qr.svg"
+  },
+  {
+   "what": "Pieces",
+   "frame": "0:30",
+   "source": "the app's piece set (Staunty default; the Short's set is a flat Neo-like set, the page's own PNGs); the knightrider is two knights of the chosen set, one behind the other, like the page's wnr.png",
+   "file": "assets/pieces/<set>/"
+  }
+ ],
+ "effects_and_pacing": [
+  "Piece slide 180 ms ease-out (page); a drag lands from where it was let go.",
+  "Speech bubble slides in from the left with a fade, 280 ms, holds 3 s, slides out the same way (page keyframes).",
+  "Next puzzle: the board track slides left by one board + 8% gap, 680 ms cubic-bezier(.45,0,.2,1) (page).",
+  "Selected square and last move: Chess.com yellow (Short 1:05); legal dots and capture rings (Short 1:05).",
+  "Blorne square #d59cde with the badge top-right, kept inside the board on the h-file / 8th rank (page CSS); cleared on the next move.",
+  "Modal: fades and scales in over a blurred board (Short 0:02).",
+  "QR: the board is replaced at once (Short 1:09 -> 1:10 is a cut; 120 ms fade here)."
+ ],
+ "sound": [
+  "Own 'blq' set (tools/sfx/modes_blq.py): game-start, move-self, move-opponent (Black's replies), capture, move-check, castle, promote (P5), victory (end), defeat, draw. Never extracted from the video. The Short's audio is narration over the screen recording; no correct/wrong stings are identifiable, so none were added."
+ ],
+ "inferred": [
+  "Puzzle order: the page's (5x5 first, the Short's position last). The Short calls its position 'puzzle number one' (0:10); the page, which the Short's QR links to, has it as puzzle 6 with the closing lines.",
+  "The counter counts solved puzzles; the Short only ever shows 0/6.",
+  "The Short's two lines for its position are said on a timer (14 s and 39 s after it appears) while the player has not moved; the Short shows them with no move played (0:29, 0:54), the page has other lines for wrong moves there.",
+  "The QR code comes after the last puzzle (in the Short it follows the start of Nxd7, a 'walking' move); it links to lewylessons.com.",
+  "Phone layout: the Short's right panel (Lewy row + counter) sits above the board; the player bars are the app's.",
+  "Not drawn: the US flags and blue diamond beside the names (the app's player bars have no flag for photo avatars).",
+  "Right-click red squares and right-drag orange arrows reproduce the Short's annotations on desktop (mouse only)."
+ ],
+ "transcript": "research/ref/Rx3xiYu9mTI/transcript.md",
+ "frames": [
+  "research/ref/Rx3xiYu9mTI/maxres1.jpg",
+  "research/ref/Rx3xiYu9mTI/maxres2.jpg",
+  "research/ref/Rx3xiYu9mTI/maxres3.jpg",
+  "research/ref/Rx3xiYu9mTI/maxresdefault.jpg",
+  "research/ref/Rx3xiYu9mTI/storyboard-M0.jpg ... M8.jpg"
+ ]
+}

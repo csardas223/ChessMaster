@@ -1,0 +1,8 @@
+Can YOU Get a Blorne Move? (Rx3xiYu9mTI, iwantcheckmate Short, 2026-12-11). Art sources, all read 2026-12-11:
+- lewy.png, blorne.png, checkmate.svg, victory.svg: the creator's own files from https://lewylessons.com/assets/ (the page the
+  Short's QR code links to), copied unchanged. (c) iwantcheckmate, fan use.
+- gotham_ava.png: lewy.png composited on black (256 px), like the "Gotham Chess" avatar in the Short's 0:30 frame.
+- qr.svg: traced module by module from the Short's 1:10 frame (YouTube auto-thumbnail maxres3.jpg, research/ref/Rx3xiYu9mTI/):
+  29x29 modules, colours sampled from the frame (#eacfac light, #a5765e dark); decodes to https://lewylessons.com/.
+- thumb.jpg: the video's own YouTube thumbnail (https://i.ytimg.com/vi/Rx3xiYu9mTI/maxresdefault.jpg), 640x360.
+- blq_*.mp3: our own 'blq' sound set (tools/sfx/modes_blq.py), CC0 sources only; nobody has listened to it yet.

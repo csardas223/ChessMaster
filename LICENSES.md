@@ -267,3 +267,13 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 |---|---|
 | assets/modes/v_RumEOi10w/thumb.jpg, assets/lobby/featured-v_RumEOi10w*.jpg, assets/og/new/v_RumEOi10w-new-*.jpg | The video's own YouTube thumbnail and two stills (i.ytimg.com/vi/v_RumEOi10w/maxresdefault.jpg, maxres2.jpg, maxres3.jpg; copies in research/ref/v_RumEOi10w/), (c) iwantcheckmate, fan use like every other mode thumbnail. The og image carries the owner's NEW tag. |
 | assets/modes/v_RumEOi10w/sfe_*.mp3 | Made for this project by tools/sfx/modes_v9.py (set 'sfe' + sfe_drop) + make_v9.py from the CC0 1.0 clips already in tools/sfx/sources/ (Kenney chips / metal / punch; VSCO 2 CE cello, viola; VCSL organ pipes; Freesound fs146932 wind, fs189779 boom) plus noise / sine layers; no new sources, no audio from the video. Released CC0 1.0. Nobody has listened to them yet. |
+
+## Blorne Move Challenge (Rx3xiYu9mTI, "Can YOU Get a Blorne Move?", 2026-12-11)
+
+| Asset | Source / licence |
+|---|---|
+| assets/modes/Rx3xiYu9mTI/thumb.jpg, assets/lobby/featured-Rx3xiYu9mTI*.jpg, assets/og/new/Rx3xiYu9mTI-new-*.jpg | The video's own YouTube thumbnail and stills (i.ytimg.com/vi/Rx3xiYu9mTI/maxresdefault.jpg, maxres1.jpg, maxres2.jpg; copies in research/ref/Rx3xiYu9mTI/), (c) iwantcheckmate, fan use like every other mode thumbnail. The og image carries the owner's NEW tag. |
+| assets/modes/Rx3xiYu9mTI/lewy.png, blorne.png, checkmate.svg, victory.svg | The creator's own files from https://lewylessons.com/assets/ (the page the Short's QR code links to), copied unchanged, read 2026-12-11; (c) iwantcheckmate, fan use. gotham_ava.png is lewy.png on black, like the Short's avatar. |
+| assets/modes/Rx3xiYu9mTI/qr.svg | Traced module by module from the Short's 1:10 frame (maxres3.jpg): the 29x29 QR code to https://lewylessons.com/ in the frame's colours; (c) iwantcheckmate, fan use. |
+| js/games/blorne-lessons.js | Our own code. The six puzzles (positions, offered moves, answers, Lewy's lines, badges) and the timings (180 ms slide, 280 ms speech, 3 s hold, 680 ms board slide) are the creator's lewylessons.com game data, read 2026-12-11 so the mode matches; no code was copied. |
+| assets/modes/Rx3xiYu9mTI/blq_*.mp3 | Made for this project by tools/sfx/modes_blq.py (set 'blq', registered in modes_v9.py) + make_v9.py from the CC0 1.0 clips already in tools/sfx/sources/ (Kenney footsteps / book / cloth / wood / punch / card; VSCO 2 CE cello, viola, violin; Freesound fs146932 wind) plus noise / sine layers; no new sources, no audio from the video. Released CC0 1.0. Nobody has listened to them yet. |
