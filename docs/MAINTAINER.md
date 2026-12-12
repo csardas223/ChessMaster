@@ -8,7 +8,9 @@ are in HANDOFF.md ("Owner's standing rules") and CONTRIBUTING.md. This file is t
 1. **New videos first.** Read the channel feed
    (`https://www.youtube.com/feeds/videos.xml?channel_id=UCLcvOp09qfzMdm4zl9z5Hhg`) and compare its ids with
    `data/videos.json`. For each new upload:
-   - Normal-chess or quiz video: add a data entry only (views from the video page).
+   - **Every upload gets its own playable mode, FEATURED with the NEW tag** (owner 2026-12-11: "When there is a video uploaded,
+     YOU MAKE THE MODE.", "It isnt regular chess if you look."). Look at the footage (stills, storyboard) before judging; a
+     QR code or link in a Short may point at the creator's own game (Rx3xiYu9mTI -> lewylessons.com).
    - Variant video: add it as coming soon with the **under construction template** (`templates/under-construction/`),
      which puts it in the lobby's hero slot by itself. Research it from the video (transcript, thumbnail, frames) into
      `research/modes/<id>.json` from `templates/new-mode/research.json`, build `data/modes/<id>.js` from
@@ -101,3 +103,4 @@ anything destructive). Open ones are listed in HANDOFF.md "Questions still open 
 - 2026-12-07: SCP-1875 (3YnsJ9oG6Ds) built from the transcript alone: the creator's page was not up, so the over-4000 jump (how often, which piece) is inferred (research JSON "inferred"). Re-check iwantcheckmate.com/challenges/scp-1875/ daily. Also SCP-2852's page still not published (checked 2026-12-07). Heavy suite: none (new-mode day).
 - 2026-12-08: SCP-990 (pZMbnxzzCus, 'the dream man') built from the transcript and stills: the creator's page was not up, so vision timing / type choice / non-adjacent squares are inferred (research JSON "inferred"). Re-check iwantcheckmate.com/challenges/scp-990/, scp-1875 and scp-2852 daily. Heavy suite: none (new-mode day). qa_ui had one flaky 'every piece set is drawn' fail, green on re-run.
 - 2026-12-09: Stockfish -100 Elo per point (v_RumEOi10w) built from the transcript and stills: no creator page, so the unfavourable-trade test, floor and low-Elo strength are inferred (research JSON). Re-check iwantcheckmate.com daily. Heavy suite: none (new-mode day). qa: python3 tools/qa_stockfish100.py (offline the card relabels to the built-in bot, the test accepts that).
+- 2026-12-11: Blorne Move Challenge (Rx3xiYu9mTI) built from the Short's stills/storyboard + the creator's lewylessons.com (decoded from the Short's QR code); FEATURED + NEW tag. Heavy suite: none (new-mode day). qa_ui 42/43 (the known skins check cooke/chessnut/mpchess).
