@@ -1,0 +1,130 @@
+{
+ "id": "Wxicoona1IY",
+ "title": "Chess, But I Try to Get a Blorne Move",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "challenge_normal_chess_plus_classification",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=Wxicoona1IY",
+  "date": "2026-12-10",
+  "duration_s": 244,
+  "views": 1046638,
+  "views_as_of": "2026-12-11 21:55 ET",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "correction": "An earlier run (commit b7a98496, 2026-12-10) listed this as 'normal chess, data entry only'. Wrong: the game is a normal 3|0 Chess.com game, but the video is a hunt for a new move classification, 'Blorne', that the creator invented for it (the intro title card, the magenta badge, the post-game review chip, the horror ending and the Lewy tie-in). The owner (2026-12-11): 'It isnt regular chess if you look.' This file is the second, frame-by-frame look.",
+ "summary": "iwantcheckmate plays one normal 3|0 Chess.com blitz game as White against AlexSleptsov04 (1972, Swiss flag) with one goal: get one move classified 'Blorne', a classification that does not exist on Chess.com (a magenta badge whose glyph is a question mark that splits into two ram-horn curls). He explains a Blorne has to sit between a Brilliant and a Blunder: a dynamic, attacking sacrifice that looks sound but is not 100 % sound, and that does not just lose the material. He tripled his pawns on purpose, castled long, sacrificed with Bxg6 and Rxg7 and ran his king to b3; the opponent blundered a rook and resigned. The post-game 'You Won!' card shows 1 Blorne, 10 Best and 1 Brilliant. 'Let's have a look at which one it was' - and the video cuts to black: panting, a night parking lot, a phone on wet concrete ringing with an incoming video call from 'Lewy', then the end screen pointing at the Short 'Can YOU Get a Blorne Move?'.",
+ "observed": {
+  "intro_title_card": "0:01.5-0:06.0 (1080p60 frame 0:05, research/ref/Wxicoona1IY/frame-0005-title-card.jpg; second-by-second notes): the board blurs and darkens and pushes in a little; a flat magenta disc (#c402f5 in the frame, the creator's own blorne.png is #c302f8) grows from small and translucent to full size and opacity with a slight rise (0:01.5-0:02.5), the white glyph (a question mark whose top splits into two outward curls, rounded-square dot, soft violet drop shadow) wobbles slowly in 3-D while it holds; the magenta word 'Blorne' (thin geometric sans, very wide tracking) fades in letter by letter under it (0:04.0-0:04.6); hard cut back to the sharp board at 0:06.0.",
+  "game": "a real Chess.com live game, 3|0 (both clocks 3:00 at 0:00, storyboard M00). He is White at the bottom: 'iwantcheckmate (2042)', blue diamond, US flag, his magenta crown avatar. Opponent at the top: 'AlexSleptsov04 (1972)', Swiss flag, a Christmas-tree flair, webcam photo avatar ('Opponent' placeholder with a grey silhouette until 0:09).",
+  "board": "Chess.com Brown: squares sampled from frame 1:59 at c8 / b8 = (238,215,179) / (185,136,100); Chess.com's own Brown theme is #edd6b0 / #b88762, used. Coordinates inside the edge squares (ranks top-left, files bottom-right). Pieces: Chess.com Neo (rounded flat Staunton with soft shadows).",
+  "last_move": "both squares yellow: (247,235,127) on light and (220,197,86) on dark (frames 0:30, 1:59, 3:28) = rgba(255,255,51,~.45) over the squares.",
+  "red_squares": "the red squares at 0:15 (d6), 2:22 (g7) and 2:25 (g7, under the king) are the creator's right-click square marks, like his orange arrows at 1:00 and 2:13-2:20 (annotation, not site UI). Not reproduced.",
+  "no_badges_during_play": "no classification badge, counter, eval bar or move list is visible at any time during the game (every still 0:06-3:20); the grades are only seen in the post-game card.",
+  "moves_quoted": "1.d4 d6 (0:09) 2.Bf4 ...g6 ...Bg7 ...Nf6 3.e3 c3 Nf3 Nbd2 (0:30) ...O-O (0:46) ...Bg4 ...e5 (0:40) Bd3 Qc2 O-O-O (0:50) ...Bxf3 gxf3 (0:54-1:07) h4 (1:11) ...d5 ...Nh5 ...Nxf4 exf4 (tripled f-pawns, 1:19-1:28) ...a5-a4 h5 ...a3 b3 (1:35) ...Qf6 hxg6 (1:43) Bxg6 (1:54, the move he hopes is a Blorne: 'Is it brilliant? Is it a blunder or is it blorne?') fxg6 Rxg6 (2:03) Rxg7+ Kxg7 Qh7+ Kf6 (2:14-2:30, 'this might be a double blorne move') ... queen for rook (2:30) f4 Nf3 Ne5 (2:39-2:49) ... king run Kb2-b3, Kxa3+ (3:09-3:15), the opponent blunders a rook and resigns (3:16-3:23).",
+  "resignation_fx": "3:20.0-3:21 (frame 3:20 + 6 frames, frame-0320-resign.jpg): the loser's king square (d7) turns solid red with a small red disc + white flag at its top-right corner and a white pill with red 'Resign' over it; the winner's king square (b2) turns green with a green disc + white crown and a white pill with green 'Winner'. A burst of white confetti (small squares and dots) and long thin curved white streamers flies out over the board for about a second.",
+  "review_card": "3:22-3:32 (frame-0328-review.jpg): Chess.com's dark result card centred on the board: trophy + 'You Won!', 'By Resignation', rating 2048 +6 and '#14 / 72 Trophies', the coach's bubble 'You stayed cool in the end and found a great capture. Want to review your best moments?', then three chips in a row: magenta Blorne disc '1' / 'Blorne', green star '10' / 'Best', teal '!!' '1' / 'Brilliant', a green 'Game Review' button, 'New 3 min' and 'Rematch'. The square tints are gone; the small red flag disc stays on the black king's corner and the green crown disc on the white king's corner; the player bars show 1966 -6 and 2048 +6.",
+  "ending": "3:32-3:34 the card darkens and blurs away; 3:34-3:35 two seconds of black (heavy panting on the soundtrack, transcript 3:37 / 3:47); 3:36-3:42 a handheld night clip of a wet parking lot under a street lamp (frame-0341-night.jpg); 3:43-3:49 a push-in on a phone face-up on wet concrete: an incoming video call, red screen, caller 'Lewy' (the 3-D cartoon man with glasses and a goatee in a red hoodie), Mute / Accept, 'slide to answer' (frame-0349-lewy-call.jpg); 3:50-4:04 an illustrated end card and YouTube's end screen with the Short 'Can YOU Get a Blorne Move?' (Rx3xiYu9mTI).",
+  "thumbnail": "maxresdefault.jpg: Lewy with the bubble 'Sorry, your move was B l o r n e' over three chips '1 Brilliant' (teal !!), '2 Blunder' (red ??), '1 Blorne' (magenta) and a green 'Game Review' bar."
+ },
+ "rules": [
+  "Normal chess, you are White, 3|0 clock, vs a 1972-rated opponent (0:09, stills).",
+  "The goal is to play at least one Blorne move (0:01 'I want to get one blorne').",
+  "A Blorne is between a Brilliant and a Blunder: an attacking sacrifice that looks sound but is not 100 % sound, and is not a total loss of material (0:18-0:41).",
+  "The grades are only shown after the game in the review card, with the Blorne count beside Best and Brilliant (3:23-3:32).",
+  "The opponent resigns a lost position (3:22 'We do in fact get the resignation')."
+ ],
+ "numbers": {
+  "clock": "3+0",
+  "opponent_rating": 1972,
+  "player_rating_shown": 2042,
+  "review_counts_in_video": {
+   "blorne": 1,
+   "best": 10,
+   "brilliant": 1
+  },
+  "rating_change": "+6 / -6"
+ },
+ "win_condition": "the hunt: one Blorne move in the game (shown on the review card); the game itself is a normal win / loss / draw",
+ "rounds": "one game in the video",
+ "player_side": "white",
+ "opponent": {
+  "name": "AlexSleptsov04",
+  "rating": 1972,
+  "flag": "ch",
+  "avatar_description": "webcam photo of a man in a blue shirt at a desk (0:09-3:32); not used (a real person's photo): initials chip + Swiss flag, as the Brilliant Move Hunt does for its real opponent"
+ },
+ "inferred": [
+  "THE BLORNE TEST. The video never shows how a move becomes Blorne (top comment: 'ended the video with absolutely zero added context'). From the narration: a move is Blorne when it is a piece sacrifice by the same test the review uses for Brilliant (CM.mirrorReview.isSacrifice: a piece worth at least a minor is left takeable at a profit, net of what the move took, and was not already hanging) but it is NOT sound enough for Brilliant: its expected-points loss is more than 0.02 (worse than Excellent) and at most 0.20 (not a Blunder) - i.e. the review would have called it Good, Inaccuracy, Mistake or Miss. Book moves never count.",
+  "the opponent: the site's Stockfish at UCI_Elo 1972 (built-in search where Stockfish cannot load), with the video's opening as its book: ...d6, ...g6, ...Bg7, ...Nf6, ...O-O, ...Bg4, ...e5, ...Nc6 (0:09-0:50), each only while legal and not much worse than the engine's choice (bot.book).",
+  "resignation: the opponent resigns at the start of its turn when it has been at least 5 points of material down after two White moves in a row, from move 15 on (the video's resignation came with White about +5, 'the opponent's tray +5' at 3:20). Chess.com humans resign by feel; this is a stand-in.",
+  "review card: our game-over card carries the video's three chips (Blorne, Best, Brilliant) under the result; the rating / trophies / coach bubble are Chess.com account features and are not shown.",
+  "the ending: when the game had a Blorne, the review card holds, then the screen goes black with heavy breathing and Lewy calls (the creator's own Lewy portrait from lewylessons.com, his Blorne challenge site that the Short's QR code opens); Accept opens the Short's challenge mode, Decline goes back to the board. The night clip itself (live action) is not reproduced; its frame at 3:49 is the call screen's backdrop. Without a Blorne there is no call.",
+  "the board shows which move was the Blorne once the card is closed (the magenta badge on that move's square, the move named in the status line) - the video cuts away before showing it."
+ ],
+ "art": [
+  {
+   "what": "intro title-card badge",
+   "frame": "0:05",
+   "source": "cut from the 1080p60 frame (circle mask)",
+   "file": "assets/modes/Wxicoona1IY/blorne-card.png"
+  },
+  {
+   "what": "Blorne chip / board badge",
+   "frame": "3:28 chip, 0:05 card",
+   "source": "the creator's own blorne.png from https://lewylessons.com/assets/blorne.png (his Blorne challenge site)",
+   "file": "assets/modes/Wxicoona1IY/blorne.png"
+  },
+  {
+   "what": "winner crown disc / checkmate disc",
+   "frame": "3:20, 3:28",
+   "source": "the creator's victory.svg / checkmate.svg from lewylessons.com/assets/",
+   "file": "assets/modes/Wxicoona1IY/victory.svg, checkmate.svg"
+  },
+  {
+   "what": "resign flag disc",
+   "frame": "3:20, 3:28",
+   "source": "ours: the creator's checkmate red #e42d32 disc with Lucide's flag (ISC) in white",
+   "file": "assets/modes/Wxicoona1IY/resign.svg"
+  },
+  {
+   "what": "Lewy (incoming call)",
+   "frame": "3:49",
+   "source": "the creator's lewy.png from lewylessons.com/assets/",
+   "file": "assets/modes/Wxicoona1IY/lewy.png"
+  },
+  {
+   "what": "call backdrop",
+   "frame": "3:49",
+   "source": "cut from the 1080p60 frame, darkened",
+   "file": "assets/modes/Wxicoona1IY/call-bg.jpg"
+  },
+  {
+   "what": "lobby card",
+   "frame": "thumbnail",
+   "source": "the video's own YouTube thumbnail maxresdefault.jpg",
+   "file": "assets/modes/Wxicoona1IY/thumb.jpg"
+  }
+ ],
+ "effects_and_pacing": [
+  "0:01.5-0:06 title card: blur + darken the board 150 ms, disc scales .35 -> 1.04 -> 1 and fades in over ~0.9 s with a small rise, glyph wobble while held, 'Blorne' letters fade in one after another from 2.5 s, hard cut out at ~4.3 s (the video's card lasts 4.4 s). Tap skips it. Shown once per page visit.",
+  "during play: no badges, nothing on the board but Chess.com's yellow last-move squares.",
+  "3:20 result: square tints + pills at once, the white confetti burst (~1.1 s, one-shot fx 'resultburst'), the tints fade after ~1.6 s leaving the corner discs.",
+  "3:22 the review card (our game-over modal) opens ~1.4 s after the result with the three chips.",
+  "3:32-3:50 (only with a Blorne): ~2.6 s after the card opens, fade to black 0.9 s, black with breathing 2.0 s, the call slides in on the wet-concrete backdrop with the phone buzzing."
+ ],
+ "sound": [
+  "own set 'bln' (tools/sfx/modes_v9.py + modes_bln.py): start, move, move-opponent, capture, check, castle, promote, victory, defeat, draw, bln_reveal (the Blorne chip), bln_breath (the black screen), bln_buzz (the phone). Never extracted from the video. Unheard."
+ ],
+ "transcript": "research/ref/Wxicoona1IY/transcript.md",
+ "frames": [
+  "research/ref/Wxicoona1IY/frame-*.jpg (1080p60 player, theater mode, controls hidden)",
+  "research/ref/Wxicoona1IY/storyboard-M00..M12.jpg (YouTube storyboard3_L3, 3x3 per sheet)",
+  "research/ref/Wxicoona1IY/maxres*.jpg"
+ ],
+ "web": [
+  "No meaning of 'Blorne' exists outside these videos (web search 2026-12-11: comments only, e.g. 'started this video wondering what the hell is a Blorne move and ended the video with absolutely zero added context'). The word appears as a classification only in iwantcheckmate's two videos and on lewylessons.com, the creator's Lewy puzzle page (the Short's QR code), whose game.js marks Blorne puzzle answers with assets/blorne.png."
+ ],
+ "check_of_the_test": "2026-12-11, the mode's own review pipeline with Stockfish 18 at depth 16 (blorne_main_logs/probe_grade.py) on the video's 1:54 position r4rk1/1pp3bp/2n1pqp1/3p4/3P1P2/pPPB1P2/P1QN1P2/2K3RR w (read from frame 1:59 with the bishop back on d3): Bxg6 = Mistake, expected-points loss 0.114, a bishop sacrifice -> Blorne. So the move he hoped was 'the move type we are hunting' grades Blorne under this test, which matches the video's '1 Blorne' (it cannot tell whether his card counted that move). Other moves there: Rxg6 Blunder 0.242 (not Blorne), Rxh7 Excellent 0.015 + sacrifice (Brilliant territory), f5 Inaccuracy 0.064 no sacrifice, Ne4 Mistake 0.183 + sacrifice (Blorne)."
+}
