@@ -229,8 +229,11 @@
   var FLAG_KEYS = Object.keys(FLAGS);
   /* flags given by p.flag only (not in the stable pick above, so existing personas keep theirs): Venezuela for ASBEL27 (3eP9gACPu-E, still maxres2) */
   FLAGS.ve = ['h', '#ffcc00', '#00247d', '#cf142b'];
+  /* Switzerland for AlexSleptsov04 (Wxicoona1IY, frame 3:28): a red field with a white cross (drawn in flagSvg) */
+  FLAGS.ch = ['x', '#da291c', '#fff'];
   function flagSvg(cc) {
     var f = FLAGS[cc]; if (!f) return '';
+    if (f[0] === 'x') return '<svg class="ava-flag" viewBox="0 0 12 8" aria-hidden="true"><rect width="12" height="8" fill="' + f[1] + '"/><rect x="5.2" y="1.6" width="1.6" height="4.8" fill="' + f[2] + '"/><rect x="3.6" y="3.2" width="4.8" height="1.6" fill="' + f[2] + '"/></svg>';
     var n = f.length - 1, r = '';
     for (var i = 0; i < n; i++) r += f[0] === 'v' ? '<rect x="' + (i * 12 / n) + '" y="0" width="' + (12 / n + 0.05) + '" height="8" fill="' + f[i + 1] + '"/>' : '<rect x="0" y="' + (i * 8 / n) + '" width="12" height="' + (8 / n + 0.05) + '" fill="' + f[i + 1] + '"/>';
     return '<svg class="ava-flag" viewBox="0 0 12 8" aria-hidden="true">' + r + '</svg>';
