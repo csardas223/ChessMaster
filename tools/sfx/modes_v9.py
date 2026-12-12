@@ -1805,6 +1805,9 @@ def sfe_drop():
     fall = smix((0, sub(70, 32, 0.1, 0.55, 0.5), -3), (0.02, contour(BP(cut(S('fs146932_wind', onset=False), 0.6, 0.1), 300, 2600), [(0, -40), (0.2, -16), (0.6, -44)]), -5))
     return master(lead(hall(smix((0, steps, -1), (0, fall, -1)), 0.08, 0.6, 2600, 0.02, 150, 2137)), UI_LUFS + 1.0, 's', max_len=0.9)
 
+# Can YOU Get a Blorne Move? (Rx3xiYu9mTI): the 'blq' set lives in modes_blq.py (it registers TONE['blq'])
+import modes_blq as BLQ  # noqa: E402
+
 SETS = {
     # id: (asset dir, prefix, {event: recipe or existing file})
     'Qkj02_53ZBk': ('Qkj02_53ZBk', 'sov', {
@@ -1874,6 +1877,7 @@ SETS = {
         'game-start': dm_start, 'move-self': dm_move_self, 'move-opponent': dm_move_opponent, 'capture': dm_capture,
         'move-check': dm_move_check, 'castle': dm_castle, 'promote': dm_promote, 'victory': dm_victory,
         'defeat': dm_defeat, 'draw': dm_draw, 'cine-hit': dm_cine_hit, 'jumpscare': dm_jumpscare}),
+    'Rx3xiYu9mTI': ('Rx3xiYu9mTI', 'blq', BLQ.BOARD),
 }
 
 SHORT = {'game-start': 'start', 'move-self': 'move', 'move-opponent': 'move_opp', 'capture': 'capture', 'move-check': 'check',
