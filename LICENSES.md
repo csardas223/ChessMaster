@@ -250,6 +250,17 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 | assets/modes/pZMbnxzzCus/dreamman-piece.png, dreamman.png | The dream man as the video draws him on e5: the head-and-shoulders photo cutout, cut from the same photo in the video's thumbnail (maxresdefault.jpg, registered on the e5 square of the still maxres2.jpg, grey correlation 0.99, and checked on the video's 1080p frames at 0:28 / 1:01 / 9:17), tile colours keyed out, the right ~13% of the head and the top of the hair (outside the thumbnail) completed by mirroring the photo's own left side and closing the outline to the silhouette traced from the frames; framed exactly like the video's square; (c) iwantcheckmate, fan use. Frames in research/ref/pZMbnxzzCus/frame-*.jpg. See assets/modes/pZMbnxzzCus/source.notes. |
 | assets/modes/pZMbnxzzCus/dm_*.mp3 | Made for this project by tools/sfx/modes_v9.py (set 'dm' + dm_vision, dm_strike) + make_v9.py from the CC0 1.0 clips already in tools/sfx/sources/ (Kenney soft / cloth / leather / punch; VSCO 2 CE cello, viola, violin; VCSL organ pipes; Freesound fs146932 wind, fs683101 / fs446010 whoosh, fs189779 boom) plus noise / sine layers; no new sources, no audio from the video. Released CC0 1.0. Nobody has listened to them yet. |
 
+## Blorne Move Hunt (Wxicoona1IY, "Chess, But I Try to Get a Blorne Move", 2026-12-10)
+
+| file | source |
+|---|---|
+| assets/modes/Wxicoona1IY/thumb.jpg, research/ref/Wxicoona1IY/maxres*.jpg | The video's own YouTube thumbnail and stills (i.ytimg.com/vi/Wxicoona1IY/maxresdefault.jpg, maxres1-3.jpg), (c) iwantcheckmate (the thumbnail shows his Lewy character), fan use like every other mode thumbnail. |
+| assets/modes/Wxicoona1IY/blorne-card.png, assets/modes/Wxicoona1IY/call-bg.jpg, research/ref/Wxicoona1IY/frame-*.jpg, storyboard-*.jpg | Cut from the video's own frames (YouTube player at 1080p60, 0:05 title card and 3:49 phone; YouTube storyboard sheets), (c) iwantcheckmate, fan use. The Blorne glyph is the creator's invention. Not redrawn. |
+| assets/modes/Wxicoona1IY/blorne.png, victory.svg, checkmate.svg, lewy.png | The creator's own files from his Blorne challenge site https://lewylessons.com/assets/ (opened by the QR code in the Short Rx3xiYu9mTI), (c) iwantcheckmate, fan use, unchanged. |
+| assets/modes/Wxicoona1IY/resign.svg | Ours: the creator's checkmate.svg red disc (#e42d32) with the Lucide "flag" icon (ISC licence, lucide.dev) filled white. CC0 for our part. |
+| js/fx/ability-fx.js fx_resultburst | Ours, written from the video's 3:20 frames (Chess.com's win confetti: white flecks + curved streamers); no Chess.com code. |
+| assets/modes/Wxicoona1IY/bln_*.mp3 | Made for this project by tools/sfx/modes_bln.py (set 'bln', registered in modes_v9.py) + make_v9.py from the CC0 1.0 clips already in tools/sfx/sources/ (Kenney: wood light / heavy, plank, chip lay / collide, punch, soft impact, card place / slide, book close; VSCO 2 CE: cello / viola / violin sustains, timpani; Freesound fs446010 back-whoosh, fs60013 whoosh, fs60027 swosh; tools/sfx/sources.md) plus band-limited noise (the breaths, the phone hum) and sine layers; no new sources, no Sonniss, no Lichess, no audio from the video. Released CC0 1.0. Nobody has listened to them yet. |
+
 ## Stockfish -100 Elo per point (v_RumEOi10w, "Stockfish, But It Loses 100 ELO For Every 1 Point of Material I Lose", 2026-12-09)
 
 | Asset | Source / licence |
