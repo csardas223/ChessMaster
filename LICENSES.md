@@ -283,3 +283,10 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 | --- | --- |
 | assets/modes/0fDt_06T5Y4/popup-icon.png, john.png, thumb.jpg, endcard.jpg, assets/lobby/featured-0fDt_06T5Y4*.jpg, research/ref/0fDt_06T5Y4/*.jpg | Cut from the video's own YouTube thumbnail and auto-thumbnails (i.ytimg.com/vi/0fDt_06T5Y4/maxresdefault.jpg, maxres2.jpg, maxres3.jpg), (c) iwantcheckmate; the dog icon is the "Talking Dog John" app icon the video shows. Fan use, see assets/modes/0fDt_06T5Y4/source.notes. |
 | assets/modes/0fDt_06T5Y4/dog_*.mp3 | Our own 'dog' sound set (tools/sfx/modes_dog.py), built from CC0 recordings already listed in tools/sfx/sources.md (Kenney, VCSL, Freesound CC0). Not listened to by anyone yet. |
+
+## Can I BEAT Evil Mittens? (bAH8qYUsPrE, 2026-12-14)
+| Asset | Source / licence |
+| --- | --- |
+| assets/modes/bAH8qYUsPrE/mittens.png, me.png, thumb.jpg, assets/lobby/featured-bAH8qYUsPrE*.jpg, research/ref/bAH8qYUsPrE/*.jpg | Cut from the video's own YouTube thumbnail and auto-thumbnails (i.ytimg.com/vi/bAH8qYUsPrE/maxresdefault.jpg, maxres1.jpg, maxres2.jpg, maxres3.jpg), (c) iwantcheckmate; fan use, see assets/modes/bAH8qYUsPrE/source.notes. |
+| assets/modes/bAH8qYUsPrE/gotham.svg | Our own vector redraw of the purple crown button the video shows (colour sampled from the frame). |
+| assets/modes/bAH8qYUsPrE/evm_*.mp3 | Our own 'evm' sound set (tools/sfx/modes_evm.py), built from CC0 recordings already listed in tools/sfx/sources.md. Not listened to by anyone yet. |

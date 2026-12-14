@@ -1,0 +1,61 @@
+{
+ "id": "bAH8qYUsPrE",
+ "title": "Can I BEAT Evil Mittens?",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "rule_twist_game",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=bAH8qYUsPrE",
+  "date": "2026-12-14",
+  "duration_s": 983,
+  "views": 6500,
+  "views_as_of": "2026-12-14 ~9:30 ET",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "summary": "Two games as White against Evil Mittens (3600), a Stockfish-strength cat. Once per game the player clicks 'evil Gotham' (a purple crown button) and one random Black piece is eliminated, any piece including the king. Win by beating Mittens. King-capture variant.",
+ "sources": [
+  "YouTube watch page transcript (web_fetch, 2026-12-14)",
+  "paused 1080p60 stills at 3, 14, 20, 100, 400, 553-562, 580, 720-745, 890-893, 940-960 s (browser, 2026-12-14)",
+  "thumbnail maxresdefault and auto-thumbnails maxres1-3: research/ref/bAH8qYUsPrE/",
+  "iwantcheckmate.com: no Evil Mittens page in its challenge list (main-Or4F-sFC.js, 2026-12-14)"
+ ],
+ "observed": [
+  {
+   "t": "0:00-0:11",
+   "what": "Rule: 'at any point during the game, I can click on evil Gotham and he will randomly eliminate one of Evil Mittens pieces. But I can only do this once. My goal is to defeat Evil Mittens.'"
+  },
+  {
+   "t": "0:14",
+   "what": "Layout: Chess.com board (cream/tan, Staunty pieces, olive last move, red check), opponent card 'Evil Mittens (3600)' + US flag with a Sphynx-cat avatar; player row with the creator's cartoon avatar, 'iwantcheckmate', US flag, Gem; a purple rounded-square button with a black king crown (no label, no counter)."
+  },
+  {
+   "t": "0:52",
+   "what": "'a 50-50 chance that the king gets eliminated' in a king-and-pawn ending: every piece, the king included, can be picked."
+  },
+  {
+   "t": "9:17",
+   "what": "Game 1: after the click the black queen (just moved d8-c7) is gone, no flash caught at 1 s steps; the player's avatar turns grey ('shocked') for several seconds, the button stays purple."
+  },
+  {
+   "t": "12:00",
+   "what": "King-capture variant: 'you have to account for the fact that a piece might disappear and leave the king in check ... the king should be able to get captured.' Game 1 ends with White's king taken."
+  },
+  {
+   "t": "14:48",
+   "what": "Game 2: a black bishop eliminated; ends with a ladder mate, the black king leaves the board; no result card, the stream freezes on the final board."
+  }
+ ],
+ "inferred": [
+  "uniform pick over all remaining black pieces (the narrator reasons that fewer pawns raises the odds of a major piece)",
+  "the button dims after use (the video keeps it purple)",
+  "a ~0.2 s vanish instead of an instant removal so it can be followed",
+  "Mittens' strength: the site's Stockfish at 3600 when it loads, the built-in bot otherwise",
+  "standard check rules (White cannot walk into check; the video's king-capture of a careless White king is not applied)",
+  "button allowed only on your own turn (the video clicks while it is his own move to play)"
+ ],
+ "not_built": [
+  "the grey 'shocked' avatar art (a CSS grey-out of the creator's avatar is used)",
+  "the outro montage (0:16:19)"
+ ]
+}

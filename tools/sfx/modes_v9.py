@@ -875,6 +875,7 @@ def bmh_draw():
 # Chess, But I Try to Get a Blorne Move (Wxicoona1IY): the 'bln' set lives in modes_bln.py (it registers TONE['bln'])
 import modes_bln as BLN  # noqa: E402
 import modes_dog as DOG  # noqa: E402   # Chess, But Talking Dog John Has a Request (0fDt_06T5Y4): the 'dog' set
+import modes_evm as EVM  # noqa: E402   # Can I BEAT Evil Mittens? (bAH8qYUsPrE): the 'evm' set
 
 
 # ======================================================================= How Much is a Camel Worth? (lbGTc1ZP9kI): a
@@ -1852,6 +1853,7 @@ SETS = {
         'defeat': bmh_defeat, 'draw': bmh_draw, 'brilliant': bmh_brilliant}),
     'Wxicoona1IY': ('Wxicoona1IY', 'bln', BLN.BOARD),
     '0fDt_06T5Y4': ('0fDt_06T5Y4', 'dog', DOG.BOARD),
+    'bAH8qYUsPrE': ('bAH8qYUsPrE', 'evm', EVM.BOARD),
     'lbGTc1ZP9kI': ('lbGTc1ZP9kI', 'cml', {
         'game-start': cml_start, 'move-self': cml_move_self, 'move-opponent': cml_move_opponent, 'capture': cml_capture,
         'move-check': cml_move_check, 'castle': cml_castle, 'promote': cml_promote, 'victory': cml_victory,
@@ -1913,6 +1915,11 @@ for _n, _fn in BLN.EXTRA:
 for _n, _fn in DOG.EXTRA:
     RECIPES[_n] = _fn
     OUT[_n] = 'assets/modes/0fDt_06T5Y4/%s.mp3' % _n
+
+# Evil Mittens' own cues (bAH8qYUsPrE): extra files wired by hand (names evm_arm / evm_zap / evm_gone)
+for _n, _fn in EVM.EXTRA:
+    RECIPES[_n] = _fn
+    OUT[_n] = 'assets/modes/bAH8qYUsPrE/%s.mp3' % _n
 
 # Noname's own cues (SCP-2521): extra files, wired by hand into the mode's sounds map (names nn_step / nn_vanish)
 for _n, _fn in (('nn_step', nn_step), ('nn_vanish', nn_vanish)):

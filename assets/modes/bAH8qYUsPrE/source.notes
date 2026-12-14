@@ -1,0 +1,9 @@
+Can I BEAT Evil Mittens? (bAH8qYUsPrE, iwantcheckmate, 2026-12-14). Art sources, all read 2026-12-14:
+- mittens.png: the Evil Mittens cat avatar cut from the video's own YouTube auto-thumbnail maxres1.jpg
+  (https://i.ytimg.com/vi/bAH8qYUsPrE/maxres1.jpg, 1280x720, region 780..832 x 36..88, 4x LANCZOS, rounded-corner alpha mask). Soft because the
+  frame shows it at 52 px; copy of the frame in research/ref/bAH8qYUsPrE/.
+- me.png: the creator's cartoon headshot from the same frame (766..846 x 532..612, 4x, rounded mask).
+- gotham.svg: the purple "evil Gotham" crown button redrawn as a vector from the same frame (square #a520c7 sampled from the frame,
+  black king crown with white outline); the video's own glyph is 52 px so it was traced by eye, not cut.
+- thumb.jpg and assets/lobby/featured-bAH8qYUsPrE*.jpg: the video's YouTube thumbnail (maxresdefault.jpg) and auto-thumbnails maxres1 / maxres2.
+- evm_*.mp3: our own 'evm' sound set (tools/sfx/modes_evm.py), CC0 sources only; nobody has listened to it yet.

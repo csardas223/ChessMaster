@@ -96,3 +96,4 @@ When you replace or delete a promo image (docs/media, assets/og, assets/lobby, R
 | 2026-12-08 | (Hark maint, archived from 95355842) | `assets/og/new/3YnsJ9oG6Ds-new-31818723.jpg` (SCP-1875's NEW-tagged link preview; untagged when SCP-990 became FEATURED; file in 2026-12-08_95355842/) |
 | 2026-12-11 | (Hark maint, archived from fffb2508) | `assets/og/new/v_RumEOi10w-new-2b5d0a97.jpg` (Stockfish -100's NEW-tagged link preview; untagged when the Blorne Move Challenge became FEATURED; file in 2026-12-11_fffb2508/) |
 | 2026-12-12 | (Hark maint, archived from 022f1751) | `assets/og/new/Rx3xiYu9mTI-new-90555546.jpg` (the Blorne Move Challenge's NEW-tagged link preview; untagged when Talking Dog John became FEATURED; file in 2026-12-12_022f1751/) |
+| 2026-12-14 | (Hark maint, archived from bd764302) | `assets/og/new/0fDt_06T5Y4-new-80abe4e2.jpg` (Talking Dog John's NEW-tagged link preview; untagged when Evil Mittens became FEATURED; file in 2026-12-14_bd764302/) |

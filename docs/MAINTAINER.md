@@ -45,6 +45,7 @@ are in HANDOFF.md ("Owner's standing rules") and CONTRIBUTING.md. This file is t
 
 | 2026-12-06 | (none; three new modes built) | qa_scp2521 / qa_alfil / qa_sergeant at 390 + 360 pass |
 | 2026-12-12 | (none; Talking Dog John built) | qa_dogjohn at 390 + 360 pass; qa_ui / qa_motion run after |
+| 2026-12-14 | (none; Evil Mittens built) | qa_mittens at 390 + 360 pass; qa_ui / qa_motion run after |
 
 Next in rotation: qa_fps3d, then qa_cine/cine.py on the horror ids, then qa_all.
 

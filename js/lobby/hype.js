@@ -22,18 +22,18 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: '0fDt_06T5Y4',   /* Talking Dog John (video 2026-12-12); replaced the Blorne Move Challenge (Rx3xiYu9mTI, 2026-12-11; its art stays in assets/lobby/featured-Rx3xiYu9mTI*) */
+    id: 'bAH8qYUsPrE',   /* Can I BEAT Evil Mittens? (video 2026-12-14); replaced Talking Dog John (0fDt_06T5Y4, 2026-12-12; its art stays in assets/lobby/featured-0fDt_06T5Y4*) */
     eyebrow: 'New mode',
-    title: 'Chess, But Talking Dog John Has a Request',   /* the video's title (RSS) */
-    teaser: 'Talking Dog John keeps interrupting with permission requests: move your king, remove a piece, capture another. Some you can turn down. Some you cannot. Each one uses up his turn.',
-    meta: 'Challenges & Odds · vs Talking Dog John',
-    art: 'assets/lobby/featured-0fDt_06T5Y4.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-0fDt_06T5Y4-640.jpg',  /* 640x360 */
-    frames: [['assets/lobby/featured-0fDt_06T5Y4-f1.jpg', 'assets/lobby/featured-0fDt_06T5Y4-f1-640.jpg'],
-      ['assets/lobby/featured-0fDt_06T5Y4-f2.jpg', 'assets/lobby/featured-0fDt_06T5Y4-f2-640.jpg']],
+    title: 'Can I BEAT Evil Mittens?',   /* the video's title (RSS) */
+    teaser: 'Chess against Evil Mittens, a 3600-rated cat. Once per game, Evil Gotham eliminates one of his pieces at random: a pawn, the queen, even the king. When do you press it?',
+    meta: 'Challenges & Odds · vs Evil Mittens',
+    art: 'assets/lobby/featured-bAH8qYUsPrE.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-bAH8qYUsPrE-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-bAH8qYUsPrE-f1.jpg', 'assets/lobby/featured-bAH8qYUsPrE-f1-640.jpg'],
+      ['assets/lobby/featured-bAH8qYUsPrE-f2.jpg', 'assets/lobby/featured-bAH8qYUsPrE-f2-640.jpg']],
     family: 'Challenges & Odds',
-    opponent: 'Talking Dog John', rating: '???',
-    date: '2026-12-12'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    opponent: 'Evil Mittens', rating: 3600,
+    date: '2026-12-14'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
 
 
