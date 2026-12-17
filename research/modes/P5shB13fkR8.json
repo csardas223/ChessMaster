@@ -1,0 +1,39 @@
+{
+ "id": "P5shB13fkR8",
+ "title": "Chess.com Made a NEW Move Type...",
+ "creator": "iwantcheckmate",
+ "category": "Challenges & Odds",
+ "kind": "challenge_normal_chess_plus_classification",
+ "playable": true,
+ "video": {
+  "url": "https://www.youtube.com/watch?v=P5shB13fkR8",
+  "date": "2026-12-16",
+  "duration_s": 788,
+  "views": 685000,
+  "views_as_of": "2026-12-17 08:45 ET",
+  "channel": "iwantcheckmate (UCLcvOp09qfzMdm4zl9z5Hhg)"
+ },
+ "summary": "Chess.com added a move classification called Tricky (violet disc, white '!?'). iwantcheckmate plays 3|0 games hoping to get one: game 1 as Black vs V-chess11 (2120, Egypt), game 2 as White (London) vs h1tman44 (2101, Nigeria), a third game is started. Every Game Review shows 0 Tricky moves, except a teaser review at 0:10 (1 Tricky).",
+ "observed": {
+  "intro": "0:03-0:06: the large '!?' disc (#7050e8-ish, blocky glyphs with square dots) centred over the blurred board (still maxres1.jpg).",
+  "game1": "0:34: Black view, V-chess11 (2120, Egypt flag) top, iwantcheckmate (2097, US flag, purple crown avatar) bottom, 3|0, White opened e4. Chess.com Brown board, yellow last move. 1:31: white Nc3, Nf3, Be2. Game over by his resignation (~4:28).",
+  "review_game1": "4:49 / 4:59 Game Review: Accuracy 92.6 vs 83.0; rows Brilliant 0/0, Great 3/0, Tricky 0/0, Book 6/5, Best 12/8, Excellent 10/13, Good -/3, Inaccuracy 1/2.",
+  "game2": "5:39: White view, h1tman44 (2101, Nigeria flag); 1.d4 d5 (transcript 5:47), ...Nd7; draw by insufficient material (11:01).",
+  "review_game2": "11:20 Accuracy 87.7 vs 84.9; Brilliant 0/0, Great 4/6, Tricky 0/0, Book 5/5, Best 50/39, Excellent 15/16, Good 0/4. 11:06 result card chips Great 4, Best 27, Excellent 24.",
+  "tricky_badge": "violet disc, white '!?', listed between Great and Book in the review, count digits in the badge colour.",
+  "thumbnail": "maxresdefault.jpg: the ginger cat card 'Wait, they made a TRICKY move?' over chips Brilliant 1, Blunder 2, Tricky 1 and a green Game Review button."
+ },
+ "quoted_definition": "0:15 'chess.com support page says it's a good move or an inaccuracy that puts your opponent in a hard spot. It's also a sacrifice or tactical threat that most players at your rating wouldn't play.'",
+ "inferred": [
+  "the Tricky test: grade Best/Excellent/Good/Inaccuracy (loss <= 0.10) AND a piece sacrifice by the review's isSacrifice, not Brilliant; tactical threats are not tested (checked: Traxler ...Bxf2+ grades Best, loss 0, a sacrifice, not sound enough for Brilliant = Tricky; Bxf7+ after ...Nd4 grades Good 0.03 = Tricky)",
+  "bots are Stockfish at the opponents' ratings, not humans; their book moves (white: e4 Nf3 Nc3 Be2; black: ...d5 ...Nd7)",
+  "grades hidden during play (the video shows none), review panel with your column only, accuracy = Chess.com's win% formula on your moves",
+  "the third game of the video is not a separate mode game",
+  "result pills / resign discs reused from the Blorne hunt (Chess.com's own)"
+ ],
+ "not_built": [
+  "the opponent column in the review, the 11:06 coach speech bubble, the teaser review at 0:10"
+ ],
+ "art": "assets/modes/P5shB13fkR8/ (source.notes), assets/ui/move-quality/tricky.svg",
+ "qa": "tools/qa_tricky.py (390x844 + 360x780, real taps, --sf-dir for Stockfish 18)"
+}

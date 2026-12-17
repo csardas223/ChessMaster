@@ -22,18 +22,18 @@
   var U = CM.util, L = CM.lobby;
   var H = CM.hype = { ids: {}, featured: null, open: false };
   var FEATURED = {
-    id: 'bAH8qYUsPrE',   /* Can I BEAT Evil Mittens? (video 2026-12-14); replaced Talking Dog John (0fDt_06T5Y4, 2026-12-12; its art stays in assets/lobby/featured-0fDt_06T5Y4*) */
+    id: 'P5shB13fkR8',   /* Chess.com Made a NEW Move Type... (video 2026-12-16); replaced Can I BEAT Evil Mittens? (bAH8qYUsPrE, 2026-12-14; its art stays in assets/lobby/featured-bAH8qYUsPrE*) */
     eyebrow: 'New mode',
-    title: 'Can I BEAT Evil Mittens?',   /* the video's title (RSS) */
-    teaser: 'Chess against Evil Mittens, a 3600-rated cat. Once per game, Evil Gotham eliminates one of his pieces at random: a pawn, the queen, even the king. When do you press it?',
-    meta: 'Challenges & Odds · vs Evil Mittens',
-    art: 'assets/lobby/featured-bAH8qYUsPrE.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
-    artSmall: 'assets/lobby/featured-bAH8qYUsPrE-640.jpg',  /* 640x360 */
-    frames: [['assets/lobby/featured-bAH8qYUsPrE-f1.jpg', 'assets/lobby/featured-bAH8qYUsPrE-f1-640.jpg'],
-      ['assets/lobby/featured-bAH8qYUsPrE-f2.jpg', 'assets/lobby/featured-bAH8qYUsPrE-f2-640.jpg']],
+    title: 'Chess.com Made a NEW Move Type...',   /* the video's title (RSS) */
+    teaser: 'Chess.com added a new move grade, the Tricky move (!?). Play the video\'s games as Black and as White and try to land one. A Tricky move is a good move that puts your opponent in a hard spot.',
+    meta: 'Challenges & Odds · vs V-chess11 and h1tman44',
+    art: 'assets/lobby/featured-P5shB13fkR8.jpg',          /* 1280x720, the video's own YouTube thumbnail (maxresdefault; assets/lobby/source.notes) */
+    artSmall: 'assets/lobby/featured-P5shB13fkR8-640.jpg',  /* 640x360 */
+    frames: [['assets/lobby/featured-P5shB13fkR8-f1.jpg', 'assets/lobby/featured-P5shB13fkR8-f1-640.jpg'],
+      ['assets/lobby/featured-P5shB13fkR8-f2.jpg', 'assets/lobby/featured-P5shB13fkR8-f2-640.jpg']],
     family: 'Challenges & Odds',
-    opponent: 'Evil Mittens', rating: 3600,
-    date: '2026-12-14'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
+    opponent: 'V-chess11', rating: 2120,
+    date: '2026-12-16'   /* the video's upload date: a coming-soon video uploaded later takes the hero slot (header, 2) */
   };
 
 

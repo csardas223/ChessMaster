@@ -290,3 +290,11 @@ m3-themes (2026-11-26): lila sets NOT taken: alpha, chess7, companion, leipzig, 
 | assets/modes/bAH8qYUsPrE/mittens.png, me.png, thumb.jpg, assets/lobby/featured-bAH8qYUsPrE*.jpg, research/ref/bAH8qYUsPrE/*.jpg | Cut from the video's own YouTube thumbnail and auto-thumbnails (i.ytimg.com/vi/bAH8qYUsPrE/maxresdefault.jpg, maxres1.jpg, maxres2.jpg, maxres3.jpg), (c) iwantcheckmate; fan use, see assets/modes/bAH8qYUsPrE/source.notes. |
 | assets/modes/bAH8qYUsPrE/gotham.svg | Our own vector redraw of the purple crown button the video shows (colour sampled from the frame). |
 | assets/modes/bAH8qYUsPrE/evm_*.mp3 | Our own 'evm' sound set (tools/sfx/modes_evm.py), built from CC0 recordings already listed in tools/sfx/sources.md. Not listened to by anyone yet. |
+
+## Chess.com Made a NEW Move Type... (P5shB13fkR8, 2026-12-16)
+| Asset | Source / licence |
+| --- | --- |
+| assets/modes/P5shB13fkR8/thumb.jpg, assets/lobby/featured-P5shB13fkR8*.jpg, research/ref/P5shB13fkR8/*.jpg | The video's own YouTube thumbnail and auto-thumbnails (i.ytimg.com/vi/P5shB13fkR8/maxresdefault.jpg, maxres1.jpg, maxres2.jpg), (c) iwantcheckmate; fan use, see assets/modes/P5shB13fkR8/source.notes. |
+| assets/modes/P5shB13fkR8/resign.svg, victory.svg, checkmate.svg | Copies of the Chess.com-style result discs already in assets/modes/Wxicoona1IY/ (the creator's own files, see its source.notes). |
+| assets/ui/move-quality/tricky.svg | Our own vector redraw of Chess.com's new "Tricky" badge, traced and colour-sampled from the video's still maxres1.jpg; CC0 like the other badges in that folder. |
+| assets/modes/P5shB13fkR8/trk_*.mp3 | Our own 'trk' sound set (tools/sfx/modes_trk.py), built from CC0 recordings already listed in tools/sfx/sources.md. Not listened to by anyone yet. |

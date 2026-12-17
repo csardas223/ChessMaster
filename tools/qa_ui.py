@@ -141,7 +141,7 @@ with sync_playwright() as p:
     for k in pset:
         pg.click(f'[data-pieces="{k}"]'); pg.wait_for_timeout(250)
         try:  # under box load an SVG set can take >250 ms to decode; wait up to 4 s before judging it
-            pg.wait_for_function("() => { const a = Array.from(document.querySelectorAll('#board img')); return a.length && a.every(i => i.complete && i.naturalWidth); }", timeout=4000)
+            pg.wait_for_function("(k) => { const a = Array.from(document.querySelectorAll('#board img')); return a.length && a.every(i => i.complete && i.naturalWidth) && a.some(i => (i.getAttribute('src') || '').includes(k)); }", arg=k, timeout=8000)   # the board keeps the old set until the new one has loaded (CM.settings.piecesShown), so wait for the swap
         except Exception: pass
         srcs = pg.evaluate('''() => Array.from(document.querySelectorAll('#board img')).map(i => [i.getAttribute('src'), i.complete && !!i.naturalWidth])''')
         if not srcs or not all(s[1] for s in srcs) or not any(k in (s[0] or '') for s in srcs): skin_bad.append([k, [s for s in srcs if not s[1]][:2] or srcs[:1]])

@@ -231,6 +231,9 @@
   FLAGS.ve = ['h', '#ffcc00', '#00247d', '#cf142b'];
   /* Switzerland for AlexSleptsov04 (Wxicoona1IY, frame 3:28): a red field with a white cross (drawn in flagSvg) */
   FLAGS.ch = ['x', '#da291c', '#fff'];
+  /* Egypt for V-chess11 and Nigeria for h1tman44 (P5shB13fkR8, stills 0:34 and 5:39) */
+  FLAGS.eg = ['h', '#ce1126', '#fff', '#000'];
+  FLAGS.ng = ['v', '#008751', '#fff', '#008751'];
   function flagSvg(cc) {
     var f = FLAGS[cc]; if (!f) return '';
     if (f[0] === 'x') return '<svg class="ava-flag" viewBox="0 0 12 8" aria-hidden="true"><rect width="12" height="8" fill="' + f[1] + '"/><rect x="5.2" y="1.6" width="1.6" height="4.8" fill="' + f[2] + '"/><rect x="3.6" y="3.2" width="4.8" height="1.6" fill="' + f[2] + '"/></svg>';

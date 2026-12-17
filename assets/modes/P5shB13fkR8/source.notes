@@ -1,0 +1,11 @@
+Tricky Move Hunt (video P5shB13fkR8 "Chess.com Made a NEW Move Type...", 2026-12-16)
+
+thumb.jpg (640x360): the video's own YouTube thumbnail, https://i.ytimg.com/vi/P5shB13fkR8/maxresdefault.jpg, LANCZOS q84
+  (original in research/ref/P5shB13fkR8/).
+resign.svg, victory.svg, checkmate.svg: Chess.com's result discs, copies of assets/modes/Wxicoona1IY/ (the creator's own
+  Blorne-challenge files, unchanged).
+assets/ui/move-quality/tricky.svg: the "!?" badge, redrawn as a vector for Chess Master from the video's still maxres1.jpg
+  (the intro disc at ~0:04): glyph outlines traced from the still (a tapered "!" and a blocky "?" with square dots), disc
+  colour sampled from the still (#7050e8), ring and shadow in the style of our other move-quality badges. CC0 like them.
+Sounds (trk_*.mp3): our own 'trk' set (tools/sfx/modes_trk.py), built from CC0 recordings already listed in tools/sfx/sources.md.
+  Not listened to by anyone yet.
