@@ -136,6 +136,8 @@ for (const file of files) {
   const m = report.perMode[id] = { ok: true };
   try {
     const sb = freshEngine();
+    /* a seeded Math.random per mode (inside the engine's vm context): a mode with a random start (TsA-ro0GZ0I's horde) must not make the sweep flaky, CI run 317 */
+    sb.__seeded = rngFactory(id.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 17)); vm.runInContext('Math.random = __seeded', sb);
     const CM2 = sb.CM;
     const collected = [];
     sb.CM.mode = (s) => { collected.push(s); return s; };
